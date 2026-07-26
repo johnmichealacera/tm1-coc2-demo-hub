@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>COC 1 Demo Hub — CSS NC II UC3</title>
+<style>
+:root {
+  --ground: #121a26;
+  --surface: #1a2433;
+  --surf2: #243043;
+  --text: #d5e0ec;
+  --muted: #7a8fa6;
+  --accent: #0079ff;
+  --accent-dim: rgba(0, 121, 255, 0.14);
+  --ok: #00c896;
+  --warn: #f59e0b;
+  --danger: #ff6b6b;
+  --border: #304258;
+  --fd: "Trebuchet MS", "Gill Sans MT", sans-serif;
+  --fb: "Segoe UI", system-ui, Arial, sans-serif;
+  --fm: Consolas, "Courier New", monospace;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  min-height: 100vh;
+  background:
+    radial-gradient(900px 420px at 10% -10%, rgba(0, 121, 255, 0.18), transparent 55%),
+    radial-gradient(700px 380px at 95% 0%, rgba(0, 200, 150, 0.12), transparent 50%),
+    var(--ground);
+  color: var(--text);
+  font-family: var(--fb);
+  line-height: 1.5;
+}
+.wrap { max-width: 1120px; margin: 0 auto; padding: 2rem 1.5rem 3.5rem; }
+
+.hero {
+  display: grid;
+  gap: 1.25rem;
+  margin-bottom: 2rem;
+  padding: 1.75rem;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: linear-gradient(155deg, rgba(36, 48, 67, 0.95), rgba(26, 36, 51, 0.92));
+}
+.eyebrow {
+  font-family: var(--fm);
+  font-size: 0.62rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.hero h1 {
+  font-family: var(--fd);
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  color: #fff;
+  line-height: 1.15;
+}
+.hero p { color: var(--muted); max-width: 58ch; font-size: 0.92rem; }
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+.chip {
+  font-family: var(--fm);
+  font-size: 0.62rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 0.35rem 0.7rem;
+  color: var(--muted);
+  background: rgba(0, 0, 0, 0.15);
+}
+.chip strong { color: var(--text); font-weight: 600; }
+.actions { display: flex; flex-wrap: wrap; gap: 0.55rem; }
+.btn {
+  border: 1px solid var(--border);
+  background: var(--surf2);
+  color: var(--text);
+  border-radius: 7px;
+  padding: 0.55rem 0.95rem;
+  font-family: var(--fd);
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.btn:hover { border-color: var(--accent); color: #fff; }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+.btn.primary:hover { opacity: 0.92; }
+.btn.ghost { background: transparent; }
+.btn.warn { border-color: rgba(245, 158, 11, 0.45); color: var(--warn); }
+
+.section { margin-bottom: 2rem; }
+.section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.85rem;
+}
+.section-head h2 {
+  font-family: var(--fd);
+  font-size: 1.05rem;
+  color: #fff;
+}
+.section-head span {
+  font-family: var(--fm);
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.flow {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.65rem;
+}
+@media (max-width: 900px) { .flow { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 560px) { .flow { grid-template-columns: 1fr; } }
+
+.flow-step {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  padding: 0.9rem 1rem;
+  text-decoration: none;
+  color: inherit;
+  transition: border-color 0.15s, transform 0.15s;
+}
+.flow-step:hover {
+  border-color: var(--accent);
+  transform: translateY(-1px);
+}
+.flow-num {
+  font-family: var(--fm);
+  font-size: 0.58rem;
+  letter-spacing: 0.12em;
+  color: var(--accent);
+  margin-bottom: 0.35rem;
+}
+.flow-title { font-family: var(--fd); font-size: 0.9rem; font-weight: 700; color: #fff; margin-bottom: 0.25rem; }
+.flow-desc { font-size: 0.75rem; color: var(--muted); line-height: 1.45; }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+}
+@media (max-width: 900px) { .grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 560px) { .grid { grid-template-columns: 1fr; } }
+
+.card {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+  padding: 1.1rem 1.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  min-height: 168px;
+}
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+.badge {
+  font-family: var(--fm);
+  font-size: 0.55rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0.22rem 0.5rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  color: var(--muted);
+}
+.badge.live { color: var(--ok); border-color: rgba(0, 200, 150, 0.35); background: rgba(0, 200, 150, 0.1); }
+.badge.print { color: var(--warn); border-color: rgba(245, 158, 11, 0.35); background: rgba(245, 158, 11, 0.1); }
+.badge.slide { color: var(--accent); border-color: rgba(0, 121, 255, 0.35); background: var(--accent-dim); }
+.card h3 { font-family: var(--fd); font-size: 0.98rem; color: #fff; }
+.card p { font-size: 0.78rem; color: var(--muted); flex: 1; }
+.card-actions { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+.card-actions .btn { font-size: 0.76rem; padding: 0.42rem 0.75rem; }
+
+.panel {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+  padding: 1.15rem 1.25rem;
+}
+.panel h3 { font-family: var(--fd); font-size: 0.95rem; color: #fff; margin-bottom: 0.45rem; }
+.panel p, .panel li { font-size: 0.8rem; color: var(--muted); }
+.panel ul { margin: 0.6rem 0 0 1.1rem; display: grid; gap: 0.35rem; }
+.kbd {
+  font-family: var(--fm);
+  font-size: 0.68rem;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 0.08rem 0.35rem;
+  color: var(--text);
+  background: var(--surf2);
+}
+.toast {
+  position: fixed;
+  bottom: 1.25rem;
+  right: 1.25rem;
+  background: #162033;
+  border: 1px solid rgba(0, 200, 150, 0.4);
+  color: var(--ok);
+  padding: 0.7rem 1rem;
+  border-radius: 8px;
+  font-family: var(--fm);
+  font-size: 0.72rem;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: 0.25s;
+  pointer-events: none;
+  z-index: 50;
+}
+.toast.show { opacity: 1; transform: none; }
+.foot {
+  margin-top: 2rem;
+  text-align: center;
+  font-family: var(--fm);
+  font-size: 0.6rem;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <div class="eyebrow">TESDA TM1 · COC 1 · Facilitate Training Sessions</div>
+    <h1>Demo Hub — Setting-up Computer Servers</h1>
+    <p>
+      Projector-ready control center for your REPM demonstration. Open any form, edit live,
+      and everything autosaves in this browser so you can show updated monitoring tools to the panel.
+    </p>
+    <div class="meta">
+      <div class="chip"><strong>Trainer</strong> · John Micheal Acera</div>
+      <div class="chip"><strong>Qualification</strong> · CSS NC II · UC3</div>
+      <div class="chip"><strong>Demo</strong> · 5 min prep + 30 min facilitation</div>
+    </div>
+    <div class="actions">
+      <a class="btn primary" href="demo-kit.html">Start Orientation Slides</a>
+      <a class="btn" href="form-achievement.html">Open Achievement Chart</a>
+      <button type="button" class="btn" id="btn-seed">Seed Demo Trainees</button>
+      <button type="button" class="btn ghost" id="btn-export">Export Data</button>
+      <button type="button" class="btn ghost" id="btn-import">Import Data</button>
+      <button type="button" class="btn warn" id="btn-clear">Clear Saved Data</button>
+      <input type="file" id="import-file" accept="application/json,.json" hidden>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="section-head">
+      <h2>Recommended demo flow</h2>
+      <span>Matches COC1-DEMO-FLOW.md</span>
+    </div>
+    <div class="flow">
+      <a class="flow-step" href="demo-kit.html">
+        <div class="flow-num">01 · Orientation</div>
+        <div class="flow-title">Slides + CBT</div>
+        <div class="flow-desc">Cover, principles, roles, LO overview — project this first.</div>
+      </a>
+      <a class="flow-step" href="form-achievement.html">
+        <div class="flow-num">02 · Monitoring</div>
+        <div class="flow-title">Achievement Chart</div>
+        <div class="flow-desc">Live C / NYC / IP updates after pre-test and assessment.</div>
+      </a>
+      <a class="flow-step" href="form-training-matrix.html">
+        <div class="flow-num">03 · Schedule</div>
+        <div class="flow-title">Training Matrix</div>
+        <div class="flow-desc">Session-by-session LO tabs — mark pending / current / done.</div>
+      </a>
+      <a class="flow-step" href="form-progress.html">
+        <div class="flow-num">04 · Per trainee</div>
+        <div class="flow-title">Progress Chart</div>
+        <div class="flow-desc">Activity-level tracker when the panel asks for detail.</div>
+      </a>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <h2>All forms</h2>
+      <span>Click Open · use Present on each page</span>
+    </div>
+    <div class="grid" id="form-grid"></div>
+  </section>
+
+  <section class="section" style="display:grid;grid-template-columns:1.2fr 1fr;gap:0.75rem">
+    <div class="panel">
+      <h3>How to present to the panel</h3>
+      <ul>
+        <li>Serve this folder locally (<span class="kbd">npm run demo</span> from the project root), then open <span class="kbd">http://localhost:4173/forms/</span>.</li>
+        <li>Keep three browser tabs ready: <strong>Slides</strong>, <strong>Achievement</strong>, <strong>Matrix</strong>.</li>
+        <li>On any form, click <strong>Present</strong> (or <span class="kbd">Ctrl+Shift+P</span>) to hide the top bar for projector mode. <span class="kbd">Esc</span> exits.</li>
+        <li>Attendance + Self-Assessment still need ink signatures for TESDA evidence — use digital copies to demonstrate, print if required.</li>
+        <li>Click cells on Achievement / Matrix / Progress to cycle status live while narrating.</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h3>Keyboard &amp; data</h3>
+      <ul>
+        <li><span class="kbd">Present</span> — fullscreen-ready view</li>
+        <li><span class="kbd">Print</span> — browser print / PDF</li>
+        <li><span class="kbd">Export</span> — download all saved form JSON</li>
+        <li><span class="kbd">Import</span> — restore from a previous export</li>
+        <li><span class="kbd">Seed</span> — loads Santos &amp; Reyes sample trainees</li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="foot">TESDA TM1 COC 1 · Surigao Education Center · CSS NC II UC3: Set-up Computer Servers · Trainer: John Micheal Acera</div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="js/demo-store.js"></script>
+<script>
+const FORMS = [
+  {
+    title: "Orientation Slides",
+    desc: "CBT intro, 10 principles, roles, LO cards, house rules — demo-kit deck.",
+    href: "demo-kit.html",
+    badge: "slide",
+    badgeLabel: "Slides",
+  },
+  {
+    title: "Achievement Chart",
+    desc: "Master C / NYC / IP grid across all LO tasks. Primary projected monitoring tool.",
+    href: "form-achievement.html",
+    badge: "live",
+    badgeLabel: "Live edit",
+  },
+  {
+    title: "Progress Chart",
+    desc: "Per-trainee activity tracker for self-study, video, and demonstration.",
+    href: "form-progress.html",
+    badge: "live",
+    badgeLabel: "Live edit",
+  },
+  {
+    title: "Training Activity Matrix",
+    desc: "Session schedule by LO with status chips for pending / current / done.",
+    href: "form-training-matrix.html",
+    badge: "live",
+    badgeLabel: "Live edit",
+  },
+  {
+    title: "Attendance Sheet",
+    desc: "Session attendance — demonstrate digitally; print for ink signatures.",
+    href: "form-attendance.html",
+    badge: "print",
+    badgeLabel: "Print + ink",
+  },
+  {
+    title: "Self-Assessment Check",
+    desc: "Form 1.1 YES/NO readiness check before institutional assessment.",
+    href: "form-self-assessment.html",
+    badge: "print",
+    badgeLabel: "Print + ink",
+  },
+  {
+    title: "Data Gathering Instrument",
+    desc: "Learner profile and learning styles for training delivery adjustments.",
+    href: "form-dgi.html",
+    badge: "print",
+    badgeLabel: "Print",
+  },
+  {
+    title: "Materials Inventory",
+    desc: "Pre-session tools, materials, and equipment checklist.",
+    href: "form-materials.html",
+    badge: "live",
+    badgeLabel: "Live edit",
+  },
+  {
+    title: "Training Evaluation",
+    desc: "End-of-session feedback on trainer, facilities, and methods.",
+    href: "form-evaluation.html",
+    badge: "print",
+    badgeLabel: "Anonymous",
+  },
+  {
+    title: "COC 1 Cheat Sheet",
+    desc: "35-minute timer strip and phase cues for your facilitation.",
+    href: "../CHEAT-SHEET-COC1-DEMO.html",
+    badge: "slide",
+    badgeLabel: "Reference",
+  },
+];
+
+const grid = document.getElementById("form-grid");
+FORMS.forEach((f) => {
+  const el = document.createElement("article");
+  el.className = "card";
+  el.innerHTML = `
+    <div class="card-top">
+      <h3>${f.title}</h3>
+      <span class="badge ${f.badge}">${f.badgeLabel}</span>
+    </div>
+    <p>${f.desc}</p>
+    <div class="card-actions">
+      <a class="btn primary" href="${f.href}">Open</a>
+      <a class="btn" href="${f.href}" target="_blank" rel="noopener">New tab</a>
+    </div>
+  `;
+  grid.appendChild(el);
+});
+
+function toast(msg) {
+  const t = document.getElementById("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  setTimeout(() => t.classList.remove("show"), 2200);
+}
+
+document.getElementById("btn-seed").addEventListener("click", () => {
+  const names = ["Santos, Maria A.", "Reyes, Jose B."];
+  const blankActs = () => [
+    [0,0,0,0,0,0],
+    [0,0,0,0,0,0,0,0],
+    [0,0,0,0,0],
+  ];
+  DemoStore.set("achievement-custom", {
+    names: [...names, ...Array(13).fill("")],
+    matrix: [
+      [3, 3, 3, 1, 1, 0, 0, 0, 0, 0],
+      [3, 2, 1, 0, 0, 0, 0, 0, 0, 0],
+      ...Array.from({ length: 13 }, () => Array(10).fill(0)),
+    ],
+    metaFields: [
+      "Computer Systems Servicing NC II",
+      "UC3: Set-up Computer Servers",
+      "John Micheal Acera",
+      "Surigao Education Center",
+      new Date().toLocaleDateString(),
+    ],
+  });
+  DemoStore.set("attendance-custom", {
+    metaFields: [],
+    rows: [
+      { name: names[0], sig: "", timeIn: "08:00", timeOut: "", remarks: "", status: "Present" },
+      { name: names[1], sig: "", timeIn: "08:05", timeOut: "", remarks: "", status: "Present" },
+    ],
+  });
+  DemoStore.set("progress-custom", {
+    currentTrainee: 0,
+    trainees: names.map((name, i) => ({
+      name,
+      id: "TRN-00" + (i + 1),
+      loStates: i === 0 ? [3, 1, 0] : [2, 0, 0],
+      actStates: blankActs(),
+      dates: { started: {}, finished: {} },
+      notes: {},
+    })),
+  });
+  toast("Demo trainees seeded — open Achievement / Attendance / Progress");
+});
+
+document.getElementById("btn-export").addEventListener("click", () => {
+  const blob = new Blob([JSON.stringify(DemoStore.exportAll(), null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `coc1-demo-data-${new Date().toISOString().slice(0, 10)}.json`;
+  a.click();
+  URL.revokeObjectURL(a.href);
+  toast("Exported saved form data");
+});
+
+document.getElementById("btn-import").addEventListener("click", () => {
+  document.getElementById("import-file").click();
+});
+
+document.getElementById("import-file").addEventListener("change", async (e) => {
+  const file = e.target.files?.[0];
+  if (!file) return;
+  try {
+    const data = JSON.parse(await file.text());
+    DemoStore.importAll(data);
+    toast("Import complete — reload open form tabs");
+  } catch {
+    toast("Import failed — invalid JSON");
+  }
+  e.target.value = "";
+});
+
+document.getElementById("btn-clear").addEventListener("click", () => {
+  if (!confirm("Clear all saved COC 1 demo form data in this browser?")) return;
+  DemoStore.clearAll();
+  toast("All saved demo data cleared");
+});
+</script>
+</body>
+</html>

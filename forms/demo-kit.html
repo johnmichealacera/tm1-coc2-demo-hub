@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CSS NC II — UC3 | Training Demo Kit</title>
+<style>
+:root {
+  --ground:       #1A2332;
+  --surface:      #243043;
+  --surface-2:    #2D3D52;
+  --text:         #C8D6E5;
+  --text-muted:   #7A8FA6;
+  --accent:       #0079FF;
+  --accent-dim:   rgba(0,121,255,0.12);
+  --success:      #00C896;
+  --success-dim:  rgba(0,200,150,0.12);
+  --danger:       #FF6B6B;
+  --border:       #304258;
+  --font-d: "Trebuchet MS","Gill Sans MT","Gill Sans",sans-serif;
+  --font-b: "Segoe UI",system-ui,-apple-system,Arial,sans-serif;
+  --font-m: "Consolas","Courier New",monospace;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:var(--ground);color:var(--text);font-family:var(--font-b);overflow:hidden}
+
+/* ── NAV ── */
+.app{display:flex;flex-direction:column;height:100vh}
+.main-nav{display:flex;align-items:stretch;background:var(--surface);border-bottom:1px solid var(--border);padding:0 1.5rem;height:50px;flex-shrink:0;gap:0}
+.nav-brand{display:flex;align-items:center;gap:0.6rem;margin-right:auto;font-family:var(--font-m);font-size:0.68rem;color:var(--text-muted);letter-spacing:0.04em;white-space:nowrap}
+.nav-brand strong{color:var(--text);font-size:0.8rem}
+.nav-tab{display:flex;align-items:center;padding:0 1.25rem;color:var(--text-muted);cursor:pointer;border:none;background:none;border-bottom:2px solid transparent;font-family:var(--font-m);font-size:0.68rem;letter-spacing:0.1em;text-transform:uppercase;transition:color .15s,border-color .15s;flex-shrink:0}
+.nav-tab:hover{color:var(--text)}
+.nav-tab.active{color:var(--accent);border-bottom-color:var(--accent)}
+
+/* ── LAYOUT ── */
+.content{flex:1;overflow:hidden;position:relative}
+.tab-panel{display:none;height:100%}
+.tab-panel.active{display:flex;flex-direction:column}
+
+/* ══════════════════════════════
+   SLIDE DECK
+══════════════════════════════ */
+.slides-wrap{flex:1;overflow:hidden;position:relative}
+.slide{display:none;flex-direction:column;justify-content:center;align-items:center;height:100%;padding:2.5rem 4rem;text-align:center;animation:sIn .28s ease-out}
+.slide.active{display:flex}
+@keyframes sIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){.slide{animation:none}}
+
+/* slide text helpers */
+.eyebrow{font-family:var(--font-m);font-size:0.65rem;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin-bottom:1.25rem}
+.s-tag{font-family:var(--font-m);font-size:0.62rem;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);border:1px solid var(--accent-dim);padding:.25rem .7rem;border-radius:3px;margin-bottom:1.25rem;display:inline-block}
+.s-title{font-family:var(--font-d);font-size:clamp(1.9rem,3.5vw,3.2rem);font-weight:700;color:#fff;line-height:1.1;margin-bottom:1rem;max-width:820px}
+.s-sub{font-size:clamp(.875rem,1.6vw,1.1rem);color:var(--text-muted);max-width:600px;line-height:1.65;margin-bottom:2rem}
+.s-h2{font-family:var(--font-d);font-size:clamp(1.5rem,2.8vw,2.4rem);font-weight:700;color:#fff;margin-bottom:1.25rem;line-height:1.15}
+.s-meta{display:flex;gap:1.75rem;font-family:var(--font-m);font-size:.68rem;color:var(--text-muted);letter-spacing:.07em}
+.s-meta span{display:flex;align-items:center;gap:.4rem}
+.s-dot{width:5px;height:5px;border-radius:50%;background:var(--accent);display:inline-block}
+
+/* compare */
+.c-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;width:100%;max-width:880px;text-align:left}
+.c-card{background:var(--surface);border:1px solid var(--border);border-radius:7px;padding:1.5rem}
+.c-card.hi{border-color:var(--accent);background:var(--accent-dim)}
+.c-label{font-family:var(--font-m);font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:var(--text-muted);margin-bottom:.875rem}
+.c-card.hi .c-label{color:var(--accent)}
+.c-list{list-style:none;display:flex;flex-direction:column;gap:.5rem}
+.c-list li{font-size:.85rem;color:var(--text);display:flex;align-items:flex-start;gap:.5rem}
+.c-list li::before{content:"—";color:var(--text-muted);flex-shrink:0}
+.c-card.hi .c-list li::before{content:"→";color:var(--accent)}
+
+/* principles */
+.p-grid{display:grid;grid-template-columns:1fr 1fr;gap:.9rem;width:100%;max-width:880px;text-align:left}
+.p-card{background:var(--surface);border:1px solid var(--border);border-radius:6px;padding:1.1rem 1.25rem;display:flex;align-items:flex-start;gap:.875rem}
+.p-num{font-family:var(--font-m);font-size:1.4rem;font-weight:700;color:var(--accent);line-height:1;flex-shrink:0;min-width:2.2rem}
+.p-text{font-size:.82rem;line-height:1.5;color:var(--text)}
+
+/* LO cards */
+.lo-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1.1rem;width:100%;max-width:900px}
+.lo-card{background:var(--surface);border:1px solid var(--border);border-radius:7px;padding:1.5rem;text-align:left}
+.lo-badge{font-family:var(--font-m);font-size:.6rem;letter-spacing:.14em;color:var(--accent);margin-bottom:.4rem}
+.lo-title{font-family:var(--font-d);font-size:.95rem;font-weight:600;color:#fff;margin-bottom:.5rem;line-height:1.3}
+.lo-desc{font-size:.78rem;color:var(--text-muted);line-height:1.5}
+
+/* roles */
+.r-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;max-width:820px;width:100%;text-align:left}
+.r-card{background:var(--surface);border:1px solid var(--border);border-radius:7px;padding:1.5rem}
+.r-card.hi{border-color:var(--accent)}
+.r-title{font-family:var(--font-d);font-size:1rem;font-weight:700;color:#fff;margin-bottom:.875rem}
+.r-card.hi .r-title{color:var(--accent)}
+.r-list{list-style:none;display:flex;flex-direction:column;gap:.45rem}
+.r-list li{font-size:.82rem;color:var(--text);display:flex;align-items:flex-start;gap:.45rem}
+.r-list li::before{content:"▸";color:var(--accent);flex-shrink:0;margin-top:.05em}
+
+/* methods */
+.m-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem;max-width:860px;width:100%}
+.m-card{background:var(--surface);border:1px solid var(--border);border-radius:7px;padding:1.4rem}
+.m-icon{width:44px;height:44px;border-radius:50%;background:var(--accent-dim);border:1px solid var(--accent);display:flex;align-items:center;justify-content:center;margin:0 auto .875rem;font-size:1.2rem}
+.m-name{font-family:var(--font-d);font-size:.9rem;font-weight:600;color:#fff;margin-bottom:.4rem}
+.m-desc{font-size:.78rem;color:var(--text-muted);line-height:1.5}
+
+/* areas */
+.areas{display:flex;align-items:center;gap:.5rem;max-width:900px;width:100%;justify-content:center;flex-wrap:wrap}
+.area-node{background:var(--surface);border:1px solid var(--border);border-radius:7px;padding:1.1rem 1.25rem;text-align:center;flex:1;min-width:130px}
+.area-num{font-family:var(--font-m);font-size:.6rem;color:var(--accent);letter-spacing:.1em;margin-bottom:.4rem}
+.area-name{font-size:.82rem;font-weight:600;color:#fff;line-height:1.3}
+.area-arr{color:var(--text-muted);font-size:1.25rem;flex-shrink:0}
+
+/* assessment overview */
+.a-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;max-width:780px;width:100%;text-align:left}
+.a-card{background:var(--surface);border:1px solid var(--border);border-radius:7px;padding:1.5rem}
+.a-type{font-family:var(--font-m);font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:.6rem}
+.a-title{font-family:var(--font-d);font-size:1.05rem;font-weight:700;color:#fff;margin-bottom:.75rem}
+.a-val{font-family:var(--font-m);font-size:2rem;font-weight:700;color:var(--success);line-height:1;margin-bottom:.2rem}
+.a-label{font-size:.76rem;color:var(--text-muted);margin-bottom:.75rem}
+.a-note{font-size:.78rem;color:var(--text-muted);line-height:1.5}
+
+/* house rules */
+.hr-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;max-width:800px;text-align:left}
+.hr-card{background:var(--surface);border:1px solid var(--border);border-radius:7px;padding:1.25rem;display:flex;flex-direction:column;gap:.45rem}
+.hr-item{font-size:.83rem;color:var(--text);display:flex;align-items:flex-start;gap:.45rem}
+.hr-item::before{content:"▸";color:var(--accent);flex-shrink:0;margin-top:.05em}
+
+/* slide nav bar */
+.slide-nav{display:flex;align-items:center;justify-content:space-between;padding:.65rem 2rem;background:var(--surface);border-top:1px solid var(--border);flex-shrink:0}
+.sn-btn{display:flex;align-items:center;gap:.4rem;background:none;border:1px solid var(--border);border-radius:5px;color:var(--text-muted);cursor:pointer;padding:.45rem 1.1rem;font-family:var(--font-m);font-size:.65rem;letter-spacing:.08em;text-transform:uppercase;transition:all .15s}
+.sn-btn:hover:not(:disabled){border-color:var(--accent);color:var(--accent)}
+.sn-btn:disabled{opacity:.3;cursor:not-allowed}
+.sn-dots{display:flex;gap:5px;align-items:center}
+.sn-dot{width:5px;height:5px;border-radius:50%;background:var(--border);cursor:pointer;transition:background .15s,transform .15s}
+.sn-dot.active{background:var(--accent);transform:scale(1.4)}
+.sn-counter{font-family:var(--font-m);font-size:.65rem;color:var(--text-muted);letter-spacing:.08em;margin-left:.75rem}
+
+/* ══════════════════════════════
+   PRE-ASSESSMENT
+══════════════════════════════ */
+.pa-panel{flex:1;overflow-y:auto;padding:2rem 3rem}
+.pa-head{margin-bottom:2rem;max-width:680px}
+.pa-head h2{font-family:var(--font-d);font-size:1.6rem;font-weight:700;color:#fff;margin-bottom:.4rem}
+.pa-head p{color:var(--text-muted);font-size:.875rem;line-height:1.6}
+.score-box{display:none;background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:1.75rem 2rem;max-width:680px;margin-bottom:2rem;text-align:center}
+.score-box.show{display:block}
+.score-num{font-family:var(--font-m);font-size:3.2rem;font-weight:700;line-height:1;margin-bottom:.3rem}
+.score-lbl{font-size:.8rem;color:var(--text-muted);margin-bottom:.75rem}
+.score-verdict{font-family:var(--font-d);font-size:1.05rem;font-weight:700;margin-bottom:.4rem}
+.score-verdict.pass{color:var(--success)}
+.score-verdict.fail{color:var(--danger)}
+.score-advice{font-size:.82rem;color:var(--text-muted)}
+.q-list{display:flex;flex-direction:column;gap:1.75rem;max-width:680px}
+.q-item{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:1.5rem}
+.q-num{font-family:var(--font-m);font-size:.6rem;letter-spacing:.15em;color:var(--accent);margin-bottom:.65rem}
+.q-text{font-size:.9rem;color:#fff;line-height:1.6;margin-bottom:1.1rem;font-weight:500}
+.opts{display:flex;flex-direction:column;gap:.45rem}
+.opt{display:flex;align-items:flex-start;gap:.7rem;padding:.65rem .9rem;border:1px solid var(--border);border-radius:5px;cursor:pointer;transition:all .15s;font-size:.84rem;color:var(--text)}
+.opt:hover{border-color:var(--accent);background:var(--accent-dim)}
+.opt input{accent-color:var(--accent);margin-top:2px;flex-shrink:0}
+.opt.correct{border-color:var(--success);background:var(--success-dim);color:var(--success)}
+.opt.wrong{border-color:var(--danger);background:rgba(255,107,107,.1);color:var(--danger)}
+.submit-btn{display:block;margin:2rem 0;padding:.8rem 2.25rem;background:var(--accent);color:#fff;border:none;border-radius:6px;font-family:var(--font-d);font-size:.9rem;font-weight:600;cursor:pointer;transition:opacity .15s}
+.submit-btn:hover{opacity:.88}
+.submit-btn:disabled{opacity:.4;cursor:not-allowed}
+
+/* ══════════════════════════════
+   PROGRESS TRACKER
+══════════════════════════════ */
+.tr-panel{flex:1;overflow-y:auto;padding:2rem 3rem}
+.tr-head{margin-bottom:1.75rem}
+.tr-head h2{font-family:var(--font-d);font-size:1.6rem;font-weight:700;color:#fff;margin-bottom:.35rem}
+.tr-head p{color:var(--text-muted);font-size:.875rem}
+.tbl-wrap{overflow-x:auto;border-radius:8px;border:1px solid var(--border)}
+.tbl{width:100%;border-collapse:collapse;background:var(--surface)}
+.tbl th{padding:.8rem 1.1rem;text-align:left;font-family:var(--font-m);font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;color:var(--text-muted);border-bottom:1px solid var(--border);white-space:nowrap}
+.tbl th.ctr{text-align:center}
+.tbl td{padding:.85rem 1.1rem;border-bottom:1px solid var(--border);vertical-align:middle}
+.tbl tr:last-child td{border-bottom:none}
+@keyframes rowPulse{0%{background:rgba(0,200,150,.22)}100%{background:rgba(0,200,150,.05)}}
+.tbl tr.done{animation:rowPulse .6s ease-out forwards}
+@media(prefers-reduced-motion:reduce){.tbl tr.done{animation:none;background:rgba(0,200,150,.05)}}
+.t-name{font-weight:500;color:#fff;font-size:.88rem}
+.lo-cell{text-align:center}
+.lo-btn{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;border:1.5px solid var(--border);cursor:pointer;background:transparent;color:var(--text-muted);font-size:.75rem;font-family:var(--font-m);transition:all .2s}
+.lo-btn:hover{border-color:var(--success);color:var(--success)}
+.lo-btn.yes{background:var(--success-dim);border-color:var(--success);color:var(--success)}
+.badge{display:inline-flex;align-items:center;gap:.35rem;padding:.25rem .65rem;border-radius:20px;font-family:var(--font-m);font-size:.58rem;letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--border);color:var(--text-muted);white-space:nowrap}
+.badge.all{border-color:var(--success);color:var(--success);background:var(--success-dim);font-weight:700}
+.badge-dot{width:5px;height:5px;border-radius:50%;background:currentColor}
+.summary{display:flex;gap:1.25rem;margin-top:1.5rem;flex-wrap:wrap}
+.stat{background:var(--surface);border:1px solid var(--border);border-radius:7px;padding:.875rem 1.25rem;text-align:center;min-width:110px}
+.stat-val{font-family:var(--font-m);font-size:1.9rem;font-weight:700;color:#fff;line-height:1;margin-bottom:.2rem}
+.stat-val.ac{color:var(--accent)}
+.stat-val.ok{color:var(--success)}
+.stat-lbl{font-size:.72rem;color:var(--text-muted)}
+.add-row{display:flex;gap:.65rem;margin-top:1.5rem;align-items:center}
+.add-input{flex:1;max-width:260px;padding:.55rem .875rem;background:var(--surface);border:1px solid var(--border);border-radius:5px;color:var(--text);font-family:var(--font-b);font-size:.84rem;outline:none;transition:border-color .15s}
+.add-input:focus{border-color:var(--accent)}
+.add-input::placeholder{color:var(--text-muted)}
+.btn-p{padding:.55rem 1.1rem;background:var(--accent);border:none;border-radius:5px;color:#fff;font-family:var(--font-d);font-size:.8rem;font-weight:600;cursor:pointer;transition:opacity .15s}
+.btn-p:hover{opacity:.88}
+.btn-o{padding:.5rem 1.1rem;border:1px solid var(--border);border-radius:5px;background:none;color:var(--text-muted);font-family:var(--font-m);font-size:.65rem;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;transition:all .15s}
+.btn-o:hover{border-color:var(--accent);color:var(--accent)}
+.tr-actions{display:flex;gap:.875rem;margin-top:1rem}
+</style>
+</head>
+<body>
+<div class="app">
+
+<!-- NAV -->
+<nav class="main-nav">
+  <div class="nav-brand">
+    <span>CSS NC II</span>
+    <strong>UC3 · Setting-up Computer Servers</strong>
+    <span style="color:var(--border);margin:0 .25rem">|</span>
+    <span>ELC724333</span>
+  </div>
+  <button class="nav-tab active" onclick="switchTab('orientation',this)">Orientation</button>
+  <button class="nav-tab" onclick="switchTab('preassessment',this)">Pre-Assessment</button>
+  <button class="nav-tab" onclick="switchTab('tracker',this)">Progress Tracker</button>
+</nav>
+
+<div class="content">
+
+<!-- ══ TAB 1: SLIDES ══ -->
+<div class="tab-panel active" id="tab-orientation">
+  <div class="slides-wrap">
+
+    <!-- S1 COVER -->
+    <div class="slide active" data-s="1" style="background:linear-gradient(155deg,#1A2332 0%,#1A3050 100%)">
+      <div class="eyebrow">Computer Systems Servicing NC II · Electronics Sector</div>
+      <h1 class="s-title">Setting-up<br>Computer Servers</h1>
+      <p class="s-sub">Unit of Competency 3 · ELC724333<br>Nominal Duration: 33 Hours</p>
+      <div class="s-meta">
+        <span><span class="s-dot"></span>Trainer: John Micheal Acera</span>
+        <span><span class="s-dot"></span>3 Learning Outcomes</span>
+        <span><span class="s-dot"></span>Written &amp; Practical Exam</span>
+      </div>
+    </div>
+
+    <!-- S2 WELCOME -->
+    <div class="slide" data-s="2">
+      <div class="s-tag">Welcome to CBT</div>
+      <h2 class="s-h2">This is not a traditional classroom.</h2>
+      <p class="s-sub" style="margin-bottom:0">You are here to demonstrate what you can do — not just answer questions. You move at your own pace, practice on real equipment, and are assessed when you are ready. The trainer guides. You lead your own learning.</p>
+    </div>
+
+    <!-- S3 TRADITIONAL vs CBT -->
+    <div class="slide" data-s="3">
+      <div class="s-tag">Training Approach</div>
+      <h2 class="s-h2" style="margin-bottom:1.25rem">How is CBT different?</h2>
+      <div class="c-grid">
+        <div class="c-card">
+          <div class="c-label">Traditional Training</div>
+          <ul class="c-list">
+            <li>Teacher sets the pace for everyone</li>
+            <li>Assessed at a fixed schedule</li>
+            <li>Graded on a percentage scale</li>
+            <li>Focus on covering the curriculum</li>
+            <li>One-size-fits-all delivery</li>
+          </ul>
+        </div>
+        <div class="c-card hi">
+          <div class="c-label">Competency-Based Training (CBT)</div>
+          <ul class="c-list">
+            <li>You progress at your own pace</li>
+            <li>Assessed when you are ready</li>
+            <li>Result: Competent or Not Yet Competent</li>
+            <li>Focus on what you can actually do</li>
+            <li>Individualized, self-paced learning</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- S4 PRINCIPLES 1–5 -->
+    <div class="slide" data-s="4">
+      <div class="s-tag">CBT Principles · 01–05</div>
+      <div class="p-grid">
+        <div class="p-card"><div class="p-num">01</div><div class="p-text">Training is based on curriculum developed from competency standards.</div></div>
+        <div class="p-card"><div class="p-num">02</div><div class="p-text">Learning is competency-based — you must demonstrate mastery, not just knowledge.</div></div>
+        <div class="p-card"><div class="p-num">03</div><div class="p-text">Training delivery is individualized and self-paced.</div></div>
+        <div class="p-card"><div class="p-num">04</div><div class="p-text">Training is based on work that must actually be performed in the workplace.</div></div>
+        <div class="p-card" style="grid-column:span 2"><div class="p-num">05</div><div class="p-text">Training materials are directly tied to the competency standards and curriculum.</div></div>
+      </div>
+    </div>
+
+    <!-- S5 PRINCIPLES 6–10 -->
+    <div class="slide" data-s="5">
+      <div class="s-tag">CBT Principles · 06–10</div>
+      <div class="p-grid">
+        <div class="p-card"><div class="p-num">06</div><div class="p-text">Assessment is based on evidence of performance to workplace standards.</div></div>
+        <div class="p-card"><div class="p-num">07</div><div class="p-text">Training has both on-the-job and off-the-job components.</div></div>
+        <div class="p-card"><div class="p-num">08</div><div class="p-text">The system allows Recognition of Prior Learning (RPL) for existing competencies.</div></div>
+        <div class="p-card"><div class="p-num">09</div><div class="p-text">The system allows trainees to enter and exit at different points in the program.</div></div>
+        <div class="p-card" style="grid-column:span 2"><div class="p-num">10</div><div class="p-text">Approved training programs are nationally accredited by TESDA.</div></div>
+      </div>
+    </div>
+
+    <!-- S6 ROLES -->
+    <div class="slide" data-s="6">
+      <div class="s-tag">Roles in CBT</div>
+      <h2 class="s-h2" style="margin-bottom:1.25rem">Who does what?</h2>
+      <div class="r-grid">
+        <div class="r-card">
+          <div class="r-title">Your Trainer</div>
+          <ul class="r-list">
+            <li>Delivers orientation and explains the CBLM</li>
+            <li>Demonstrates tasks before you practice</li>
+            <li>Prepares and manages learning resources</li>
+            <li>Observes and evaluates your performance</li>
+            <li>Provides feedback on your self-checks</li>
+            <li>Signs off on your competency rating</li>
+          </ul>
+        </div>
+        <div class="r-card hi">
+          <div class="r-title">You, the Trainee</div>
+          <ul class="r-list">
+            <li>Read Information Sheets independently</li>
+            <li>Answer Self-Checks and compare with Answer Keys</li>
+            <li>Watch trainer demonstrations closely</li>
+            <li>Perform Task Sheets on real equipment</li>
+            <li>Self-assess using Performance Criteria Checklists</li>
+            <li>Tell the trainer when you are ready for assessment</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- S7 METHODS -->
+    <div class="slide" data-s="7">
+      <div class="s-tag">How You Will Learn</div>
+      <h2 class="s-h2" style="margin-bottom:1.25rem">Training methods for this module</h2>
+      <div class="m-grid">
+        <div class="m-card">
+          <div class="m-icon">📖</div>
+          <div class="m-name">Self-Study</div>
+          <div class="m-desc">Read Information Sheets in the CBLM. Answer Self-Checks. Compare your answers with the Answer Key.</div>
+        </div>
+        <div class="m-card">
+          <div class="m-icon">🎬</div>
+          <div class="m-name">Video Viewing</div>
+          <div class="m-desc">Watch video presentations on server configuration, user access, and network service setup.</div>
+        </div>
+        <div class="m-card">
+          <div class="m-icon">🖥️</div>
+          <div class="m-name">Demonstration</div>
+          <div class="m-desc">Observe the trainer, then perform the same task independently on a live Windows Server machine.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- S8 LEARNING OUTCOMES -->
+    <div class="slide" data-s="8">
+      <div class="s-tag">UC3 · ELC724333</div>
+      <h2 class="s-h2" style="margin-bottom:1.25rem">Three things you will be able to do</h2>
+      <div class="lo-grid">
+        <div class="lo-card">
+          <div class="lo-badge">LO1 · 9.5 HRS</div>
+          <div class="lo-title">Set-up User Access</div>
+          <div class="lo-desc">Create user accounts, configure access levels, and perform security checks in accordance with the NOS and network access policies.</div>
+        </div>
+        <div class="lo-card">
+          <div class="lo-badge">LO2 · 12 HRS</div>
+          <div class="lo-title">Configure Network Services</div>
+          <div class="lo-desc">Install required modules, configure DNS, DHCP, and file sharing, then verify and troubleshoot all network services.</div>
+        </div>
+        <div class="lo-card">
+          <div class="lo-badge">LO3 · 11.5 HRS</div>
+          <div class="lo-title">Testing, Documentation &amp; Pre-deployment</div>
+          <div class="lo-desc">Conduct pre-deployment checks, perform operational security verification, and prepare server handover documentation.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- S9 ASSESSMENT -->
+    <div class="slide" data-s="9">
+      <div class="s-tag">Assessment</div>
+      <h2 class="s-h2" style="margin-bottom:1.25rem">Two ways you prove competency</h2>
+      <div class="a-grid">
+        <div class="a-card">
+          <div class="a-type">Written Examination</div>
+          <div class="a-title">Covers all 3 Learning Outcomes</div>
+          <div class="a-val">75%</div>
+          <div class="a-label">minimum score to pass</div>
+          <div class="a-note">Tests your knowledge of user access concepts, network services, pre-deployment procedures, and documentation standards.</div>
+        </div>
+        <div class="a-card">
+          <div class="a-type">Practical Examination</div>
+          <div class="a-title">Hands-on, Live on Windows Server</div>
+          <div class="a-val" style="font-size:1.35rem;margin-top:.6rem">Satisfactory</div>
+          <div class="a-label">rating required on every task in the PCC</div>
+          <div class="a-note">You perform each task from LO1, LO2, and LO3 live. Rated using the Performance Criteria Checklist (PCC).</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- S10 WORKSTATION AREAS -->
+    <div class="slide" data-s="10">
+      <div class="s-tag">Learning Environment</div>
+      <h2 class="s-h2" style="margin-bottom:1.5rem">Your workstation areas</h2>
+      <div class="areas">
+        <div class="area-node"><div class="area-num">AREA 01</div><div class="area-name">Learning Resource Area</div></div>
+        <div class="area-arr">→</div>
+        <div class="area-node"><div class="area-num">AREA 02</div><div class="area-name">Practical Work Area</div></div>
+        <div class="area-arr">→</div>
+        <div class="area-node"><div class="area-num">AREA 03</div><div class="area-name">Institutional Assessment Area</div></div>
+        <div class="area-arr">→</div>
+        <div class="area-node"><div class="area-num">AREA 04</div><div class="area-name">RPL / Prior Learning Area</div></div>
+      </div>
+      <p style="margin-top:1.5rem;font-size:.78rem;color:var(--text-muted);max-width:580px">Study in Area 01, practice hands-on in Area 02, and get formally assessed in Area 03. Area 04 is for trainees applying for Recognition of Prior Learning.</p>
+    </div>
+
+    <!-- S11 HOUSE RULES -->
+    <div class="slide" data-s="11">
+      <div class="s-tag">House Rules</div>
+      <h2 class="s-h2" style="margin-bottom:1.25rem">Rules of the training floor</h2>
+      <div class="hr-grid">
+        <div class="hr-card">
+          <div class="hr-item">Sign the attendance sheet at the start of every session</div>
+          <div class="hr-item">Handle equipment with care — report any damage immediately</div>
+          <div class="hr-item">No food or drinks near any computer or equipment</div>
+          <div class="hr-item">Keep your workstation clean and organized at all times</div>
+        </div>
+        <div class="hr-card">
+          <div class="hr-item">Mobile phones on silent mode during sessions</div>
+          <div class="hr-item">Respect other trainees' right to learn without interruption</div>
+          <div class="hr-item">Complete all Self-Checks before moving to the next topic</div>
+          <div class="hr-item">Inform the trainer when you are ready to be assessed</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- S12 BEGIN -->
+    <div class="slide" data-s="12">
+      <div class="s-tag">Ready</div>
+      <h2 class="s-h2">Your path to competency<br>starts now.</h2>
+      <p class="s-sub">Before training begins, take the pre-assessment to identify where you are starting from. Your results determine whether you proceed directly to training, or apply for Recognition of Prior Learning (RPL).</p>
+      <button class="btn-p" style="padding:.8rem 2rem;font-size:.9rem" onclick="switchTab('preassessment',document.querySelectorAll('.nav-tab')[1])">Open Pre-Assessment →</button>
+    </div>
+
+  </div><!-- /slides-wrap -->
+
+  <!-- slide nav -->
+  <div class="slide-nav">
+    <button class="sn-btn" id="prevBtn" onclick="changeSlide(-1)" disabled>← Prev</button>
+    <div style="display:flex;align-items:center;gap:.875rem">
+      <div class="sn-dots" id="sn-dots"></div>
+      <span class="sn-counter" id="sn-counter">01 / 12</span>
+    </div>
+    <button class="sn-btn" id="nextBtn" onclick="changeSlide(1)">Next →</button>
+  </div>
+</div><!-- /tab-orientation -->
+
+<!-- ══ TAB 2: PRE-ASSESSMENT ══ -->
+<div class="tab-panel" id="tab-preassessment">
+  <div class="pa-panel">
+    <div class="pa-head">
+      <h2>Pre-Assessment Check</h2>
+      <p>This 10-item questionnaire checks your existing knowledge of server setup concepts. Answer every question, then submit to see your results. Your score helps the trainer assign you to the right starting point in training.</p>
+    </div>
+
+    <div class="score-box" id="scoreBox">
+      <div class="score-num" id="scoreNum" style="color:var(--success)">0/10</div>
+      <div class="score-lbl">correct answers</div>
+      <div class="score-verdict" id="scoreVerdict"></div>
+      <div class="score-advice" id="scoreAdvice"></div>
+    </div>
+
+    <div class="q-list">
+
+      <div class="q-item">
+        <div class="q-num">QUESTION 01 / 10</div>
+        <div class="q-text">DNS stands for Domain Name System. What does it primarily resolve?</div>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="q1" value="A"> MAC addresses to domain names</label>
+          <label class="opt"><input type="radio" name="q1" value="B" data-ok="1"> Domain names to IP addresses</label>
+          <label class="opt"><input type="radio" name="q1" value="C"> Port numbers to service names</label>
+          <label class="opt"><input type="radio" name="q1" value="D"> IP addresses to subnet masks</label>
+        </div>
+      </div>
+
+      <div class="q-item">
+        <div class="q-num">QUESTION 02 / 10</div>
+        <div class="q-text">In Windows Server, which built-in account has full administrative control over the system?</div>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="q2" value="A"> Root</label>
+          <label class="opt"><input type="radio" name="q2" value="B"> Superuser</label>
+          <label class="opt"><input type="radio" name="q2" value="C" data-ok="1"> Administrator</label>
+          <label class="opt"><input type="radio" name="q2" value="D"> SYSTEM</label>
+        </div>
+      </div>
+
+      <div class="q-item">
+        <div class="q-num">QUESTION 03 / 10</div>
+        <div class="q-text">DHCP automatically assigns what to devices that join a network?</div>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="q3" value="A"> Domain names</label>
+          <label class="opt"><input type="radio" name="q3" value="B"> MAC addresses</label>
+          <label class="opt"><input type="radio" name="q3" value="C" data-ok="1"> IP addresses</label>
+          <label class="opt"><input type="radio" name="q3" value="D"> Usernames and passwords</label>
+        </div>
+      </div>
+
+      <div class="q-item">
+        <div class="q-num">QUESTION 04 / 10</div>
+        <div class="q-text">Which Windows Server role enables shared file access across a local network?</div>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="q4" value="A"> DNS Server</label>
+          <label class="opt"><input type="radio" name="q4" value="B"> DHCP Server</label>
+          <label class="opt"><input type="radio" name="q4" value="C" data-ok="1"> File and Storage Services</label>
+          <label class="opt"><input type="radio" name="q4" value="D"> Web Server (IIS)</label>
+        </div>
+      </div>
+
+      <div class="q-item">
+        <div class="q-num">QUESTION 05 / 10</div>
+        <div class="q-text">Before a configured server can be handed over for production use, what must be completed?</div>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="q5" value="A"> Formatting the hard drive</label>
+          <label class="opt"><input type="radio" name="q5" value="B" data-ok="1"> Pre-deployment testing and documentation</label>
+          <label class="opt"><input type="radio" name="q5" value="C"> Installing all available Windows updates</label>
+          <label class="opt"><input type="radio" name="q5" value="D"> Adding all user accounts first</label>
+        </div>
+      </div>
+
+      <div class="q-item">
+        <div class="q-num">QUESTION 06 / 10</div>
+        <div class="q-text">What does a Performance Criteria Checklist (PCC) evaluate?</div>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="q6" value="A"> How quickly the task was finished</label>
+          <label class="opt"><input type="radio" name="q6" value="B" data-ok="1"> Whether the task output meets specified standards</label>
+          <label class="opt"><input type="radio" name="q6" value="C"> The number of errors made during practice</label>
+          <label class="opt"><input type="radio" name="q6" value="D"> Trainee attendance and punctuality</label>
+        </div>
+      </div>
+
+      <div class="q-item">
+        <div class="q-num">QUESTION 07 / 10</div>
+        <div class="q-text">What document is used to formally transfer a configured server to the client or IT department?</div>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="q7" value="A"> Task Sheet</label>
+          <label class="opt"><input type="radio" name="q7" value="B"> Self-Check answer form</label>
+          <label class="opt"><input type="radio" name="q7" value="C" data-ok="1"> Technical Handover Documentation</label>
+          <label class="opt"><input type="radio" name="q7" value="D"> Information Sheet</label>
+        </div>
+      </div>
+
+      <div class="q-item">
+        <div class="q-num">QUESTION 08 / 10</div>
+        <div class="q-text">When managing multiple users on Windows Server, permissions are most efficiently controlled using:</div>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="q8" value="A"> Individual user account settings only</label>
+          <label class="opt"><input type="radio" name="q8" value="B" data-ok="1"> Security groups and Group Policy</label>
+          <label class="opt"><input type="radio" name="q8" value="C"> The Control Panel exclusively</label>
+          <label class="opt"><input type="radio" name="q8" value="D"> Direct registry edits</label>
+        </div>
+      </div>
+
+      <div class="q-item">
+        <div class="q-num">QUESTION 09 / 10</div>
+        <div class="q-text">In CBT, a person who already possesses a skill before training can formally apply for:</div>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="q9" value="A"> Direct enrollment bypass</label>
+          <label class="opt"><input type="radio" name="q9" value="B"> Full exemption from the qualification</label>
+          <label class="opt"><input type="radio" name="q9" value="C" data-ok="1"> Recognition of Prior Learning (RPL)</label>
+          <label class="opt"><input type="radio" name="q9" value="D"> Advanced Learner status</label>
+        </div>
+      </div>
+
+      <div class="q-item">
+        <div class="q-num">QUESTION 10 / 10</div>
+        <div class="q-text">Which best describes the CBLM (Competency-Based Learning Material)?</div>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="q10" value="A"> A textbook written by the trainer for lectures</label>
+          <label class="opt"><input type="radio" name="q10" value="B"> A grading record kept by the school registrar</label>
+          <label class="opt"><input type="radio" name="q10" value="C" data-ok="1"> A self-paced package containing Information Sheets, Self-Checks, Task Sheets, and Answer Keys</label>
+          <label class="opt"><input type="radio" name="q10" value="D"> A government-issued training permit from TESDA</label>
+        </div>
+      </div>
+
+    </div><!-- /q-list -->
+
+    <button class="submit-btn" id="submitBtn" onclick="submitAssessment()">Submit Assessment</button>
+  </div>
+</div><!-- /tab-preassessment -->
+
+<!-- ══ TAB 3: TRACKER ══ -->
+<div class="tab-panel" id="tab-tracker">
+  <div class="tr-panel">
+    <div class="tr-head">
+      <h2>Progress Tracker</h2>
+      <p>Track each trainee's competency status per Learning Outcome. Click the circle to toggle Competent / Not Yet Competent.</p>
+    </div>
+    <div class="tbl-wrap">
+      <table class="tbl">
+        <thead>
+          <tr>
+            <th style="width:190px">Trainee</th>
+            <th class="ctr">LO1 · User Access</th>
+            <th class="ctr">LO2 · Network Services</th>
+            <th class="ctr">LO3 · Testing &amp; Docs</th>
+            <th>Status</th>
+            <th style="width:40px"></th>
+          </tr>
+        </thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+    <div class="summary" id="summary"></div>
+    <div class="add-row">
+      <input class="add-input" id="nameInput" placeholder="Add trainee name…" onkeydown="if(event.key==='Enter')addTrainee()">
+      <button class="btn-p" onclick="addTrainee()">Add Trainee</button>
+    </div>
+    <div class="tr-actions">
+      <button class="btn-o" onclick="resetTracker()">Reset All</button>
+      <button class="btn-o" onclick="markAll()">Mark All Competent (Demo)</button>
+    </div>
+  </div>
+</div><!-- /tab-tracker -->
+
+</div><!-- /content -->
+</div><!-- /app -->
+
+<script>
+// ── TABS ──
+function switchTab(name, btn) {
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + name).classList.add('active');
+  btn.classList.add('active');
+}
+
+// ── SLIDES ──
+const TOTAL = 12;
+let cur = 1;
+
+function buildDots() {
+  const c = document.getElementById('sn-dots');
+  for (let i = 1; i <= TOTAL; i++) {
+    const d = document.createElement('div');
+    d.className = 'sn-dot' + (i === 1 ? ' active' : '');
+    d.onclick = () => goTo(i);
+    c.appendChild(d);
+  }
+}
+
+function goTo(n) {
+  document.querySelector('.slide.active').classList.remove('active');
+  document.querySelector('[data-s="' + n + '"]').classList.add('active');
+  cur = n;
+  document.getElementById('prevBtn').disabled = cur === 1;
+  document.getElementById('nextBtn').disabled = cur === TOTAL;
+  document.getElementById('sn-counter').textContent =
+    String(cur).padStart(2,'0') + ' / ' + String(TOTAL).padStart(2,'0');
+  document.querySelectorAll('.sn-dot').forEach((d,i) => d.classList.toggle('active', i+1 === cur));
+}
+
+function changeSlide(d) {
+  const n = cur + d;
+  if (n < 1 || n > TOTAL) return;
+  goTo(n);
+}
+
+document.addEventListener('keydown', e => {
+  if (!document.getElementById('tab-orientation').classList.contains('active')) return;
+  if (e.key === 'ArrowRight' || e.key === 'ArrowDown') changeSlide(1);
+  if (e.key === 'ArrowLeft'  || e.key === 'ArrowUp')   changeSlide(-1);
+});
+
+buildDots();
+
+// ── PRE-ASSESSMENT ──
+function submitAssessment() {
+  let correct = 0, allAnswered = true;
+  for (let i = 1; i <= 10; i++) {
+    const sel = document.querySelector('input[name="q'+i+'"]:checked');
+    if (!sel) { allAnswered = false; continue; }
+    const okInput = document.querySelector('input[name="q'+i+'"][data-ok="1"]');
+    sel.parentElement.classList.add(sel === okInput ? 'correct' : 'wrong');
+    if (sel === okInput) { correct++; okInput.parentElement.classList.add('correct'); }
+    else okInput.parentElement.classList.add('correct');
+    document.querySelectorAll('input[name="q'+i+'"]').forEach(x => x.disabled = true);
+  }
+  if (!allAnswered) { alert('Please answer all questions before submitting.'); return; }
+  const pct = Math.round(correct / 10 * 100);
+  const pass = pct >= 75;
+  document.getElementById('scoreNum').textContent = correct + '/10';
+  document.getElementById('scoreNum').style.color = pass ? 'var(--success)' : 'var(--danger)';
+  const v = document.getElementById('scoreVerdict');
+  v.textContent = pass ? 'Strong baseline — proceed to training' : 'More preparation needed';
+  v.className = 'score-verdict ' + (pass ? 'pass' : 'fail');
+  document.getElementById('scoreAdvice').textContent = pass
+    ? 'You scored ' + pct + '%. You may also discuss RPL eligibility with the trainer.'
+    : 'You scored ' + pct + '%. Training will develop the knowledge and skills you need.';
+  document.getElementById('scoreBox').classList.add('show');
+  document.getElementById('scoreBox').scrollIntoView({behavior:'smooth',block:'start'});
+  const btn = document.getElementById('submitBtn');
+  btn.disabled = true; btn.textContent = 'Submitted';
+}
+
+// ── TRACKER ──
+const DEFAULT_TRAINEES = [
+  {name:'Maria Santos', lo:[false,false,false]},
+  {name:'Jose Reyes',   lo:[false,false,false]},
+  {name:'Ana Cruz',     lo:[false,false,false]},
+  {name:'Pedro Lim',    lo:[false,false,false]},
+  {name:'Rosa Bautista',lo:[false,false,false]},
+];
+let trainees = DEFAULT_TRAINEES.map(t => ({name:t.name, lo:[...t.lo]}));
+
+function esc(s){ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;') }
+
+function renderTracker() {
+  const tbody = document.getElementById('tbody');
+  tbody.innerHTML = '';
+  trainees.forEach((t, ti) => {
+    const allDone = t.lo.every(v => v);
+    const tr = document.createElement('tr');
+    if (allDone) tr.classList.add('done');
+    // name
+    const ntd = document.createElement('td');
+    ntd.innerHTML = '<span class="t-name">'+esc(t.name)+'</span>';
+    tr.appendChild(ntd);
+    // LO cells
+    t.lo.forEach((done, li) => {
+      const td = document.createElement('td');
+      td.className = 'lo-cell';
+      const btn = document.createElement('button');
+      btn.className = 'lo-btn' + (done ? ' yes' : '');
+      btn.textContent = done ? '✓' : '○';
+      btn.title = done ? 'Mark as Not Yet Competent' : 'Mark as Competent';
+      btn.onclick = () => { trainees[ti].lo[li] = !trainees[ti].lo[li]; renderTracker(); };
+      td.appendChild(btn); tr.appendChild(td);
+    });
+    // status
+    const std = document.createElement('td');
+    const count = t.lo.filter(v=>v).length;
+    std.innerHTML = allDone
+      ? '<span class="badge all"><span class="badge-dot"></span>Competent</span>'
+      : '<span class="badge"><span class="badge-dot"></span>' + count + '/3 LOs</span>';
+    tr.appendChild(std);
+    // remove
+    const rtd = document.createElement('td');
+    const rb = document.createElement('button');
+    rb.className = 'btn-o'; rb.style.padding='.2rem .5rem'; rb.textContent = '×';
+    rb.onclick = () => { trainees.splice(ti,1); renderTracker(); };
+    rtd.appendChild(rb); tr.appendChild(rtd);
+    tbody.appendChild(tr);
+  });
+  renderSummary();
+}
+
+function renderSummary() {
+  const total = trainees.length;
+  const comp  = trainees.filter(t => t.lo.every(v=>v)).length;
+  const prog  = trainees.filter(t => t.lo.some(v=>v) && !t.lo.every(v=>v)).length;
+  const none  = total - comp - prog;
+  document.getElementById('summary').innerHTML =
+    stat(total,'ac','Trainees') + stat(comp,'ok','Competent') + stat(prog,'ac','In Progress') + stat(none,'','Not Started');
+}
+
+function stat(v, cls, lbl) {
+  return '<div class="stat"><div class="stat-val '+cls+'">'+v+'</div><div class="stat-lbl">'+lbl+'</div></div>';
+}
+
+function addTrainee() {
+  const inp = document.getElementById('nameInput');
+  const name = inp.value.trim();
+  if (!name) return;
+  trainees.push({name, lo:[false,false,false]});
+  inp.value = '';
+  renderTracker();
+}
+
+function resetTracker() {
+  trainees = DEFAULT_TRAINEES.map(t => ({name:t.name, lo:[...t.lo]}));
+  renderTracker();
+}
+
+function markAll() {
+  trainees.forEach(t => { t.lo = [true,true,true]; });
+  renderTracker();
+}
+
+renderTracker();
+</script>
+<script src="js/demo-store.js"></script>
+<script src="js/demo-shell.js"></script>
+</body>
+</html>

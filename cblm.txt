@@ -1,0 +1,1604 @@
+Templates
+
+
+
+
+
+
+
+   Sector           :                TVET
+
+
+  Qualification Title:       TRAINING METHODOLOGY I
+
+  Unit of Competency:   Plan Training Session
+
+
+  Module Title:                Planning Training Session
+
+Technical Education & Skills Development Authority
+NATIONAL TVET TRAINERS ACADEMY
+Marikina City
+
+ 
+
+Plan Training Session 
+Sample Data Gathering Instrument for Trainee’s Characteristics
+Please answer the following instrument according to the characteristics described below.  Encircle the letter of your choice that best describes you as a learner.  Blank spaces are provided for some data that need your response.
+Characteristics of learners
+Language, literacy and numeracy (LL&N) 	Average grade in:
+English 
+a.	95 and above
+b.	90 to 94
+c.	85 to 89
+d.	80 to 84
+a.	75 to 79	Average grade in:
+Math
+a.	95 and above
+b.	90 to 94
+c.	85 to 89
+d.	80 to 84
+e.	75 to 79
+Cultural and language background 	Ethnicity/culture:
+a.	Ifugao
+b.	Igorot
+c.	Ibanag
+d.	Gaddang
+e.	Muslim
+f.	Ibaloy
+g.	Others( please specify)_____________
+Education & general knowledge 	Highest Educational Attainment:
+a.	High School Level
+b.	High School Graduate
+c.	College Level
+d.	College Graduate
+e.	with units in Master’s degree
+f.	Masteral Graduate
+g.	With units in Doctoral Level
+h.	Doctoral Graduate
+Sex	a.	Male
+b.	Female
+Age	Your age: _____
+Physical ability 	1.	Disabilities(if any)_____________________
+2.	Existing Health Conditions (Existing illness if any)
+a.	None
+b.	Asthma
+c.	Heart disease
+d.	Anemia
+e.	Hypertension
+f.	Diabetes
+g.	Others(please specify) ___________________
+Previous experience with the topic	TM Certificates
+a.	TQ certified
+b.	TM graduate
+c.	TM trainer
+d.	TM lead trainer
+Number of years as a competency trainer ______
+Previous learning experience	List down trainings related to TM
+___________________________
+___________________________
+___________________________
+Training Level completed	National Certificates acquired and NC level
+___________________________
+___________________________
+Special courses	Other courses related to TM
+a.	Units in education
+b.	Master’s degree units in education
+c.	Others(please specify) _________________________
+Learning styles	a.	Visual - The visual learner takes mental pictures of information given, so in order for this kind of learner to retain information, oral or written, presentations of new information must contain diagrams and drawings, preferably in color. The visual learner can't concentrate with a lot of activity around him and will focus better and learn faster in a quiet study environment.
+b.	Kinesthetic - described as the students in the classroom, who have problems sitting still and who often bounce their legs while tapping their fingers on the desks. They are often referred to as hyperactive students with concentration issues.
+c.	Auditory- a learner who has the ability to remember speeches and lectures in detail but has a hard time with written text. Having to read long texts is pointless and will not be retained by the auditory learner unless it is read aloud.
+d.	Activist - Learns by having a go
+e.	Reflector - Learns most from activities where they can watch, listen and then review what has happened. 
+f.	Theorist - Learns most when ideas are linked to existing theories and concepts.
+g.	Pragmatist - Learns most from learning activities that are directly relevant to their situation.
+Other needs	a.	Financially challenged
+b.	Working student
+c.	Solo parent
+d.	Others(please specify) ___________________________
+ 
+FORM 1.1 SELF-ASSESSMENT CHECK
+
+INSTRUCTIONS:  This Self-Check Instrument will give the trainer necessary data or information which is essential in planning training sessions.  Please check the appropriate box of your answer to the questions below.
+CORE COMPETENCIES		
+CAN I…?	YES	NO
+1.	 PERFORM NURSERY OPERATIONS
+1.1 Prepare nursery tools, farm implements and simple
+equipment		
+1. 2 Maintain nursery facilities		
+		
+2.	 PLANT CROPS
+ 		
+		
+		
+		
+		
+3.	
+		
+		
+		
+4.	
+		
+		
+5.	
+		
+		
+
+
+ 
+Evidences/Proof of Current Competencies (Sample)
+
+Form 1.2:    Evidence of Current Competencies acquired related to Job/Occupation 
+
+Current competencies	Proof/Evidence	Means of validating
+1. PERFORM NURSERY OPERATIONS
+   1.1 Prepare nursery tools, farm implements and simple
+equipment	•	Certificate of Competency
+•	Certificate of Employment
+•	Certificate of Training
+	•	Demonstration of skills
+•	Oral Questioning
+•	Written Examination
+•	Validation of Certificate
+		
+		
+		
+
+
+  
+ 
+Identifying Training Gaps
+
+From the accomplished Self-Assessment Check (Form 1.1) and the evidences of current competencies (Form 1.2), the Trainer will be able to identify what the training needs of the prospective trainee are. 
+
+Form 1.3 Summary of Current Competencies Versus Required Competencies (Sample)
+
+Required Units of Competency/Learning Outcomes based on CBC	Current Competencies	Training Gaps/Requirements
+1.	 1. PERFORM NURSERY OPERATIONS
+Prepare nursery tools, farm implements and simple
+equipment	Prepare nursery tools, farm implements and simple
+equipment	
+		
+		
+		
+Required Units of Competency/Learning Outcomes based on CBC	Current Competencies	Training Gaps/Requirements
+2.	 
+		
+		
+3.	
+		
+		
+		
+4.	
+		
+		
+
+
+
+
+
+Using Form No.1.4, convert the Training Gaps into a Training Needs/ Requirements. Refer to the CBC in identifying the Module Title or Unit of Competency of the training needs identified.
+
+Form No. 1.4: Training Needs (Sample)
+
+Training Needs
+(Gap)	Module Title/Module of Instruction	Duration
+Perform Nursery Work	Performing Nursery Work	24 hours
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+MODULES OF INSTRUCTION: 	CORE COMPETENCIES
+
+	Unit of Competency:	INSTALL ELECTRICAL PROTECTIVE DEVICES FOR
+					DISTRIBUTION, POWER, LIGHTING, AUXILIARY,
+					LIGHTNING PROTECTION AND GROUNDING SYSTEMS
+
+	Modules Title:		INSTALLING ELECTRICAL PROTECTIVE DEVICES FOR
+					DISTRIBUTION, POWER, LIGHTING, AUXILIARY,
+					LIGHTNING PROTECTION AND GROUNDING SYSTEMS
+	
+	Module Descriptor: 	This module covers the knowledge, skills and attitudes on
+					planning and preparing work, installing electrical protective
+					devices, lightning fixture and auxiliary outlet and notifying
+					completion of work for distribution, power, lighting, auxiliary,
+					lightning protection and grounding systems
+	
+	Nominal Duration:	36 Hours 	
+         
+	Summary of Learning Outcomes: 
+
+	LO1.  Plan and prepare work
+
+	LO2.  Install electrical protective devices
+
+Details of Learning Outcomes: 
+
+LO1. Plan and prepare work
+Assessment Criteria	Contents	Conditions	Methodologies	Assessment          Methods
+1.	Instructions for the preparation
+of the work activity are
+communicated and confirmed
+to ensure clear understanding
+2.	Tools, equipment and PPE
+needed to install electrical
+wiring are identified, checked
+to ensure they work correctly
+as intended and are safe to
+use in accordance with
+established procedures
+3.	Materials needed for work are
+obtained in accordance with
+established procedures.	•	Protective Devices
+•		The trainees shall be provided with the following:
+•	Workplace location
+•	Tools and equipment appropriate for installation of
+electrical protection systems
+•	Materials relevant to the proposed activity
+•	Drawings and specifications relevant to the task	•	Lecture/ Discussion
+•	Self-study
+•	Audio-visual presentation
+•	Demonstration	•	Demonstration with oral questioning 
+•	Written exam
+
+LO2. 
+Assessment Criteria	Contents	Conditions	Methodologies	Assessment          Methods
+1.		•		The trainees shall be provided with the following:
+•		•		•	
+
+
+
+
+
+
+
+
+
+
+ 
+             In template form, the session plan will look like this. This plan is learner centered
+SESSION PLAN
+Sector			: Tourism
+Qualification Title	:  
+Unit of Competency	: 
+Module Title		:
+Nominal Duration	: 
+Learning Outcomes: 
+LO1. 
+LO2. 
+A.  INTRODUCTION
+     
+B. LEARNING ACTIVITIES
+
+
+
+
+
+
+
+
+LO 1:  Undertake nursery production work
+Learning Content	Methods	Presentation	Practice	Feedback	Resources	Time
+Methods of planting	Self-study
+
+
+
+or
+
+Lecture/Discussion
+
+
+
+
+
+
+Audio-visual presentation
+
+
+
+
+Demonstration	Read the Information Sheet 1.1-1 on Methods of planting
+
+
+Listen to the trainer on the topic discussion of the Information Sheet 1.1-1 on Methods of planting
+
+
+Watch the audio-video presentation on How to sow seeds
+
+Observe the trainer performing Task sheet 1.1-1 on Sowing of squash seeds
+
+	Answer the Self-check 1.1-1
+
+
+Answer the Self-check 1.1-1
+
+
+
+
+
+
+Perform Task sheet 1.1-1 on Sowing of squash seeds
+	Compare the answer key 1.1-1
+
+
+Compare the answer key 1.1-1
+
+
+
+
+
+
+Check performance through performance criteria Checklist 1.1-1	Information Sheet
+
+
+
+
+
+LCD Projector, Laptop
+
+
+
+
+
+LCD Projector, Laptop
+
+
+
+Hand trowel, PPE, dibbler, squash seeds	30 mins
+
+
+
+30 mins
+
+
+
+
+
+15 mins
+
+
+2 hours
+						
+LO 2:
+						
+C. ASSESSMENT PLAN
+●	Written Test 
+●	Performance Test
+D. TEACHER’S SELF-REFLECTION OF THE SESSION 
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+	 
+(Qualification Title)
+COMPETENCY-BASED LEARNING MATERIALS
+	
+List of Competencies
+
+No.	Unit of Competency	Module Title	Code
+1.			
+2.			
+3.			
+4.			
+5.			
+6.			
+
+
+ 
+MODULE CONTENT
+
+UNIT OF COMPETENCY	
+MODULE TITLE			
+		
+MODULE DESCRIPTOR:
+ 
+NOMINAL DURATION:  
+
+LEARNING OUTCOMES:  
+ At the end of this module you MUST be able to:
+1.	 
+2.	 
+3.	 
+4.	
+
+ASSESSMENT CRITERIA: 
+1.	 
+2.	 
+3.	 
+4.	 
+5.	 
+6.	
+ 
+  
+LEARNING OUTCOME NO. 4 
+(LO Title)
+
+Contents: 
+1.	   
+2.	 
+3.	 
+4.	 
+5.	 
+Assessment Criteria
+1.	  
+2.	 
+3.	 
+4.	 
+
+Conditions
+The participants will have access to:
+1.	 
+2.	 
+3.	 
+Assessment Method:
+1.	 
+2.	 
+3.	  
+ 
+Learning Experiences
+Learning Outcome 1
+(LO TITLE)
+ 
+Learning Activities	Special Instructions
+ 	
+
+ 	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+
+ 
+Information Sheet _______
+(Title)
+
+Learning Objectives:
+After reading this INFORMATION SHEET, YOU MUST be able to:
+1.
+2. 
+
+(Introductory Paragraph)
+
+(Body) 
+
+
+ 
+Self- Check  ______
+
+(Type of Test) :  (Instruction)
+ 
+ANSWER KEY ____
+
+ 1.
+2.
+3.
+4. 
+
+TASK SHEET _____
+Title:                            
+Performance Objective: 	Given (condition), ,you should be able to (performance) following (standard).
+Supplies/Materials	:	 
+Equipment			:	 
+Steps/Procedure:
+1.	 
+2.	 
+3.	 4.	
+
+Assessment Method: 
+
+   
+ 
+Performance Criteria Checklist ______
+
+CRITERIA
+Did you….	YES	NO
+1.			
+2.			
+3.			
+4.			
+5.			
+6.			
+7.			
+8.			
+9.			
+10.			
+11.			
+ 
+
+
+JOB SHEET _____
+Title:                            
+Performance Objective: 	Given (condition), ,you should be able to (performance) following (standard).
+Supplies/Materials	:	 
+Equipment			:	 
+Steps/Procedure:
+5.	 
+6.	 
+7.	 8.	
+
+Assessment Method: 
+
+   
+ 
+Performance Criteria Checklist ______
+
+CRITERIA
+Did you….	YES	NO
+1.			
+2.			
+3.			
+4.			
+5.			
+6.			
+7.			
+8.			
+9.			
+10.			
+11.			
+ 
+
+Evidence Plan
+
+Competency standard: 	
+Unit of competency:	
+Ways in which evidence will be collected: 
+[tick the column]	Observation & Questioning	Demonstration & Questioning	Third party Report	Portfolio	Written exam
+The evidence must show that the trainee…					
+●						
+●						
+●	 					
+●						
+●						
+●						
+●						
+●						
+●						
+●						
+●						
+●						
+●						
+NOTE:  *Critical aspects of competency
+
+ 
+
+
+TABLE OF SPECIFICATION
+
+
+
+Objectives/ Content area/Topics	KNOWLEDGE	COMPREHENSION	APPLICATION	SYNTHESIS	# of items/
+% of test
+ 					
+ 					
+ 					
+ 					
+ 					
+TOTAL					50
+ 
+
+
+ 
+
+Performance Test
+
+Specific Instruction for the Candidate
+Qualification	Housekeeping NC II
+Unit of Competency	Clean and Prepare Rooms for Incoming Guests
+General Instruction:
+Given the necessary materials, tools and equipment, as per Industry Standard and in 35 minutes, you will be able to Clean and Prepare Rooms for Incoming Guests
+
+Specific Instruction:
+1.	Perform Bed making:
+a.	Using Traditional/Blanket (5 minutes)
+b.	Using Quilt/Duvet (5 minutes)
+2.	Perform Bed Room Cleaning in 10 minutes
+a.	Removal of soiled items
+b.	Dusting
+c.	Vacuum Cleaning
+d.	Mini-bar cleaning
+e.	Replenishing items
+3.	Perform Bathroom Cleaning in 10 minutes
+a.	Removal of soiled items
+b.	Cleaning shower area
+c.	Cleaning WC area
+d.	Replenishing items
+4.	Cleaning Balcony in 5 minutes
+
+
+
+
+QUESTIONING TOOL WITH POSSIBLE ANSWERS
+Questions to probe the candidate’s underpinning knowledge	Satisfactory response
+Extension/Reflection Questions 	Yes	No
+1.  	❑		❑	
+2.  COMMON QUESTIONS	❑		❑	
+Safety Questions		
+5.  	❑		❑	
+6.  	❑		❑	
+Contingency Questions		
+9.  	❑		❑	
+10.  	❑		❑	
+Job Role/Environment Questions	❑		❑	
+13.  	❑		❑	
+14.  	❑		❑	
+Rules and Regulations	❑		❑	
+17.  	❑		❑	
+18.  	❑		❑	
+The candidate’s underpinning knowledge was:	❑	Satisfactory	❑	Not Satisfactory
+ 
+Templates for Inventory of Training Resources
+Resources for presenting instruction
+●	Print Resources	As per TR	As per Inventory	Remarks
+			
+			
+			
+●	Non Print Resources	As per TR	As per Inventory	Remarks
+			
+			
+			
+
+Resources for Skills practice of Competency #1 ______________________________
+●	Supplies and Materials	As per TR	As per Inventory	Remarks
+			
+			
+			
+●	Tools	As per TR	As per Inventory	Remarks
+			
+			
+			
+●	Equipment	As per TR	As per Inventory	Remarks
+			
+			
+			
+
+Note:  In the remarks section, remarks may include for repair, for replenishment, for reproduction, for maintenance etc.
+
+
+
+
+Supervise Work-Based Learning
+
+
+
+FORM 1.1 SELF-ASSESSMENT CHECK
+
+INSTRUCTIONS:  This Self-Check Instrument will give the trainer necessary data or information which is essential in planning training sessions.  Please check the appropriate box of your answer to the questions below.
+CORE COMPETENCIES		
+CAN I…?	YES	NO
+1.	 
+		
+		
+		
+2.	 
+ 		
+		
+		
+		
+		
+3.	
+		
+		
+		
+4.	
+		
+		
+5.	
+		
+		
+
+
+ 
+Evidences/Proof of Current Competencies (Sample)
+
+Form 1.2:    Evidence of Current Competencies acquired related to Job/Occupation 
+
+Current competencies	Proof/Evidence	Means of validating
+		
+		
+		
+		
+
+
+  
+ 
+Identifying Training Gaps
+
+From the accomplished Self-Assessment Check (Form 1.1) and the evidences of current competencies (Form 1.2), the Trainer will be able to identify what the training needs of the prospective trainee are. 
+
+Form 1.3 Summaries of Current Competencies Versus Required Competencies (Sample)
+
+Required Units of Competency/Learning Outcomes based on CBC	Current Competencies	Training Gaps/Requirements
+1.	 
+		
+		
+		
+		
+Required Units of Competency/Learning Outcomes based on CBC	Current Competencies	Training Gaps/Requirements
+2.	 
+		
+		
+3.	
+		
+		
+		
+4.	
+		
+		
+
+
+
+
+
+
+Using Form No.1.4, convert the Training Gaps into a Training Needs/ Requirements. Refer to the CBC in identifying the Module Title or Unit of Competency of the training needs identified.
+
+Form No. 1.4: Training Needs (Sample)
+
+Gaps	Module Title/Module of Instruction	Duration (hours)
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+ 
+TRAINING PLAN
+
+
+
+Qualification: ____________________________
+Trainees’ Training Requirements	Training Activity/Task	Mode of Training	Staff	Facilities/Tools and Equipment	Venue	Assessment Method	Date and Time
+
+
+
+
+
+
+
+
+
+
+							
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Technical Education and Skills Development Authority
+PTC-SDN
+
+TRAINEE’S RECORD BOOK
+
+
+
+
+   
+Trainee’s No._______________
+
+
+NAME:  
+
+QUALIFICATION:TM I( COC 2)
+
+TRAINING DURATION :____________________________
+
+TRAINER: ROSA D. ECOBEN
+
+
+
+
+
+
+Instructions:
+	This Trainees’ Record Book (TRB) is intended to serve as record of all accomplishment/task/activities while undergoing training in the industry. It will eventually become evidence that can be submitted for portfolio assessment and for whatever purpose it will serve you. It is therefore important that all its contents are viably entered by both the trainees and instructor.
+	The Trainees’ Record Book contains all the required competencies in your chosen qualification. All you have to do is to fill in the column “Task Required” and “Date Accomplished” with all the activities in accordance with the training program and to be taken up in the school and with the guidance of the instructor. The instructor will likewise indicate his/her remarks on the “Instructors Remarks” column regarding the outcome of the task accomplished by the trainees. Be sure that the trainee will personally accomplish the task and confirmed by the instructor.
+	It is of great importance that the content should be written legibly on ink. Avoid any corrections or erasures and maintain the cleanliness of this record.
+	This will be collected by your trainer and submit the same to the Vocational Instruction Supervisor (VIS) and shall form part of the permanent trainee’s document on file.
+
+THANK YOU.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+NOTES:
+
+__________________________________________________________
+__________________________________________________________
+__________________________________________________________
+__________________________________________________________
+__________________________________________________________
+__________________________________________________________
+__________________________________________________________
+__________________________________________________________
+__________________________________________________________
+__________________________________________________________
+__________________________________________________________
+__________________________________________________________
+__________________________________________________________
+__________________________________________________________
+__________________________________________________________
+
+
+ 
+Unit of Competency: CONDUCT COMPETENCY ASSESSMENT 
+NC Level I
+Learning Outcome	Task/Activity Required	Date Accomplished	Instructors Remarks
+
+Lo 1:Determine Learner’s Training Requirements
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 			
+
+____________	   	       	    ___________________
+Trainee’s Signature		   	     Trainer’s Signature 
+
+
+Learning Outcome	Task/Activity Required	Date Accomplished	Instructors Remarks
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+			
+
+____________________			    ______________________
+      Trainee’s Signature			          Trainer’s Signature 
+
+
+ 
+
+Learning Outcome	Task/Activity Required	Date Accomplished	Instructors Remarks
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+			
+
+
+__________________			    ______________________
+     Trainee’s Signature			        Trainer’s Signature 
+
+
+TRAINEE’S PROGRESS SHEET
+
+Name	:	JUAN DELA CRUZ	Trainer	:			
+Qualification	:		Nominal Duration 	:			
+Units of Competency	Training Activity	Training Duration	Date Started	Date Finished	Rating	Trainee’s Initial	Supervisor’s Initial
+							
+							
+							
+							
+							
+Total				 	 		
+Note: The trainee and the supervisor must have a copy of this form. The column for rating maybe used either by giving a numerical rating or simply indicating competent or not yet competent. For purposes of analysis, you may require industry supervisors to give a numerical rating for the performance of your trainees.  Please take note however that in TESDA, we do not use numerical ratings 
+Average Ratings
+
+PREPARATION	Average
+1.	Workshop layout conforms with the components of a CBT workshop	
+2.	 Number of CBLM is sufficient	
+3.	Objectives of every training session is well explained	
+4.	Expected activities/outputs are clarified	
+General Average	
+ 
+
+
+Facilitate Learning Session
+
+
+
+
+
+
+
+
+
+
+
+Training Activity Matrix
+ 
+Training Activity	Trainee	Facilities/Tools and Equipment	Venue	Date & Time	Remarks
+			(Workstation/ Area)		
+Prayer	 	 	 
+ 	8:00 AM to 8:30 AM	 
+Recap of Activities					 
+Unfreezing Activities	All trainees 		 		 
+Feedback of Training	 		 		 
+ 	 		 	 	 
+Rejoinder/Motivation	 		 	 	 
+UNIT OF COMPETENCY
+
+		(List down all Facilities/Tools and Equipment needed for the workstation and activities here)	Name of Workstation1	 	observations on the progress of each trainee for the day will be written here
+	 			 	
+(Specific Activities of each Trainee here)	 	(List down all Facilities/Tools and Equipment needed for the workstation and activities here)	Name of Workstation 2	 	observations on the progress of each trainee for the day will be written here
+ 	 			 	
+ 	 			 	
+ 	 			 	
+(Specific Activities of each Trainee for the day here)	 	(List down all Facilities/Tools and Equipment needed for the workstation and activities here)	Name of Workstation 3	 	observations on the progress of each trainee for the day will be written here
+(Specific Activities of each Trainee for the day here)	 	(List down all Facilities/Tools and Equipment needed for the workstation and activities here)	Name of Workstation 4	 	observations on the progress of each trainee for the day will be written here
+
+
+
+
+
+
+
+
+
+
+
+  
+
+
+
+
+
+
+Minutes of the Meeting 
+Focus Group Discussion
+
+Date: ________________________
+Agenda: 
+Competency-based Training Delivery
+Present:
+1.	____________
+2.	____________
+3.	____________
+4.	____________
+CBT Concerns	Discussions	Resolutions/Agreement
+1.	CBT Layout		
+2.	Monitoring of Attendance		
+3.	Utilization of work area		
+4.	Orientation
+a.	CBT
+b.	Roles
+c.	TR
+d.	CBLM
+e.	Facilities
+f.	Evaluation system		
+5.	RPL		
+6.	Teaching methods and technique		
+7.	Monitoring of 
+learning activities
+a.	Achievement chart
+b.	Progress chart		
+8.	Feedback		
+9.	Slow learners		
+10.	 Other concerns		
+
+
+Training Evaluation Report
+
+1.	Title of the Report
+ 
+2.	Executive summary
+ 
+3.	Rationale
+ 
+4.	Objectives
+ 
+5.	Methodology
+ 
+6.	Results and discussion
+This is the body of the report.  It should contain the following parts:
+Data interpretation 
+Data analysis
+            Conclusion 
+	   
+7.	Recommendation
+ 
+
+
+
+
+
+
+
+
+Maintain Training Facilities
+
+
+
+
+
+
+
+
+
+
+Template #1
+OPERATIONAL PROCEDURE
+Equipment Type	
+Equipment Code	
+Location	
+Operation Procedure:
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Template #2
+HOUSEKEEPING SCHEDULE
+Qualification	 	Station/Bldg	Welding (WAF)
+Area/Section			
+In-Charge			
+ACTIVITIES	Responsible Person	Schedule for the 2nd Semester, 2011
+		Daily	Every other Day	Weekly	Every 15th Day	Monthly	Remarks
+1.  Clean and check welding equipment/ accessories from dust and oil; dry and properly laid-out/ secured/stable							
+2.  Clean and free welding booths and welding positioners from dust/rust /gums, used Mig wire stubs and metal scraps							
+3.  Clean and arrange working tables according to floor plan/lay-out; check stability							
+4.  Clean and check floor, walls, windows, ceilings 
+•	graffiti/dust/rust 
+•	cobwebs and outdated/unnecessary objects/items
+•	obstructions
+•	any used materials/scraps (slugs, stubs) spilled liquid
+•	open cracks (floor)							
+5.  Clean and check work shop ventilation and illumination by dusting lamps/bulbs, replacing non-functional lamps and keeping exhaust clean							
+6.  Clean and check computer set -monitor, CPU, keyboards, mouse – free, unnecessary markings, dust; cables and plugs are in order; well-arranged; all items functional							
+7.   Clean, inspect air conditioning equipment:
+•	keep screen and filter free from dust/rust
+•	Check selector knobs if in normal positions and are functional
+•	Check if drainage is OK							
+8.  Clean, check and maintain Tool Room 
+•	Free of dust, not damp
+•	Tools in appropriate positions/locations
+•	With visible labels/signage
+•	Logbook and forms are complete, in order and updated 
+•	Lights, ventilation – OK							
+10. Clean and check Rest Room
+•	Urinals, bowls, wash basins, walls and partitions are free from stains, dirt, oils, graffiti and unnecessary objects; 
+•	Ceilings free from cobwebs and dangling items
+•	Floor is kept dry; no broken tiles or protruding objects
+•	Equipped with dipper and pails; properly located after use
+•	Water systems is functional: no dripping/damaged faucets or pipes
+•	Drainage system is working, no water-clogged areas
+•	No offensive odor
+•	Lights /Ventilation – OK							
+9.  Clean and check wash area:
+•	Walls/Floors- –free from oils, molds, broken tiles, gums, stains or graffiti
+•	Drainage system is functional
+•	Water system functional; no dripping faucets or leaking pipes
+•	Free from unnecessary objects (mops, rags)							
+10. Clean and maintain work shop surroundings by sweeping/ removing fallen leaves, branches, debris and other refuse, impounded water, clearing pathways of obstructions							
+11. Disposal of waste materials
+(Follow waste segregation system)							
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Template #3 
+WORKSHOP HOUSEKEEPING SCHEDULE
+DAILY TASK	YES	NO
+Dispose segregated waste; clean garbage cans		
+Sweep floors; if wet, wipe dry		
+Wipe and clean whiteboards		
+Clean and arrange working tables		
+Clean and check mounting of machines/equipment		
+Before leaving, collect stubs and other welding wastes.		
+WEEKLY TASK	YES	NO
+Clean posters, visual aids and update accomplishment/Progress Charts		
+Clean bulbs/lamps/ceilings/walls		
+Clean/Wash of windows/glasses/mirrors		
+Clean and check tools, machines, supplies, materials		
+Sanitize garbage receptacles		
+Empty water collector; clean body of Water Dispenser		
+MONTHLY TASK	YES	NO
+Conduct inventory		
+Clean and arrange tool room		
+Inspect electrical system; clean cables, wires		
+Clean instructional materials & modules; arrange and put in order		
+Inspect and clean air-conditioning equipment filter; clean body		
+
+
+
+
+
+
+
+
+
+
+
+
+
+Template #4
+EQUIPMENT MAINTENANCE SCHEDULE*
+8 HOURS
+•		50 Hours
+●		100 HOURS
+•	
+●	
+ 
+Template #5
+EQUIPMENT MAINTENANCE SCHEDULE
+EQUIPMENT TYPE	
+EQUIPMENT CODE	
+LOCATION	
+
+ACTIVITIES	
+MANPOWER	Schedule for the Month of March	
+		Daily	Every Other Day	Weekly	Every 15th Day	Monthly	Remarks
+1.  Check panel board, and circuit breakers’ electrical connections, cables and outlets
+●	Clean and kept dry
+●	Parts are well-secured/attached
+●	Properly labeled							
+2.  Check Mig gun (nozzle, contact tip, diffuser) and ground cable:
+●	Clean and kept dry
+●	Parts are well-secured/ attached
+●	Inspect for damages and replace parts if necessary							
+3.  Check adjustment lever’s if functional (amperages/speed); if not, calibrate 							
+4.  Check Gas cylinder outfit for any abnormality
+●	Gate valve
+●	Co2 regulator
+●	Gas hose Fittings
+●	Fittings							
+5.  Check/Clean wire feeder (rollers, wire speed/spool adjustment); remove used oil, dust; keep dry.							
+6.  Run the equipment for 5 minutes and observe for unusual noise or abnormal operation; if repair is necessary, send to technician.							
+
+
+
+
+Template #6
+
+WORKSHOP INSPECTION CHECKLIST
+
+Qualification	
+Area/Section		In-Charge	
+
+YES	
+NO	
+INSPECTION ITEMS
+		1.	
+		2.	
+		3.	
+		4.	
+		5.	
+		6.	
+		7.	
+		8.	
+		9.	
+		10.	
+		11.	
+		12.	
+Remarks:
+
+Inspected by:                                                               Date:
+
+
+
+
+
+
+
+
+
+Template #7 
+EQUIPMENT MAINTENANCE INSPECTION CHECKLIST
+Equipment Type	: 	 
+Property Code/Number	:	 
+Location	:	 
+YES	NO	INSPECTION ITEMS
+		
+		
+		
+		
+		
+		
+		
+Remarks:
+
+Inspected by:                                                               Date:
+
+
+
+
+
+
+
+
+
+
+
+
+Template #8
+INSPECTION REPORT
+FACILITY TYPE	INCIDENT	ACTION TAKEN	PROGRAMS/
+REMARKS
+			
+			
+			
+			
+
+
+
+
+
+
+
+
+
+		
+		
+
+	Template # 9
+
+WORK REQUEST
+
+Unit No.	Description:
+
+Observation:
+
+	Date Reported:
+
+	Reported by:
+
+Activity:	Date completed:
+
+	Signature:
+
+Spare parts used:
+
+	
+		
+		
+
+
+
+
+
+Template # 9
+TAG-OUT BILL
+DANGER/CAUTION TAG-OUT INDEX AND RECORD AUDITS
+LOG SERIAL	DATE ISSUED	TYPE (DANGER/CAUTION)	DESCRIPTION
+(System Components, Test reference, etc.)	DATE COMPLETED
+				
+				
+				
+				
+				
+				
+
+Prepared by:							Approved by:
+
+______________________					     _______________________
+           Trainer							    Supervisor
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Template # 10
+
+
+WASTE SEGREGATION LIST
+
+Section/Area	
+Generated/Accumulated Waste	WASTE SEGREGATION METHOD
+	Recycle	Compost	Dispose
+			
+			
+			
+			
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Template # 11
+
+
+Area/Section	:	__________________________________
+
+In-Charge		:	__________________________________
+
+
+FACILITY TYPE	PART ID	RECOMMENDATION
+
+		
+
+		
+
+
+Reported by:							Date:
+
+
+____________________________________			_____________________
+     Signature over Printed Name	
+
+
+
+
+
+
+
+
+
+
+
+Template # 12
+
+BREAKDOWN/REPAIR REPORT
+
+Property ID Number
+	
+Property Name
+	
+Location
+	
+Findings	Recommendations
+
+
+	
+Inspected by:	Reported to:
+Date:	Date:
+	
+Assigned to:	Received Assignment:
+Date:	Date:
+	
+Subsequent Action Taken:	Recommendation:
+By Technician:	Reported to:
+Date:	Date:
+
+

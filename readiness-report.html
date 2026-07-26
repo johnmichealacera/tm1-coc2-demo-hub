@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>COC 1 Portfolio Readiness Report — John Micheal Acera</title>
+<meta name="description" content="Pre-submission audit of COC 1 portfolio for TESDA Trainers Methodology Level I, CSS NC II UC3.">
+<style>
+:root {
+  --ground:   #1A2332;
+  --surface:  #243043;
+  --surf2:    #2D3D52;
+  --text:     #C8D6E5;
+  --muted:    #7A8FA6;
+  --accent:   #0079FF;
+  --adim:     rgba(0,121,255,0.12);
+  --ok:       #00C896;
+  --okdim:    rgba(0,200,150,0.12);
+  --warn:     #F59E0B;
+  --warndim:  rgba(245,158,11,0.12);
+  --danger:   #FF6B6B;
+  --dangdim:  rgba(255,107,107,0.12);
+  --border:   #304258;
+  --fd: "Trebuchet MS","Gill Sans MT",sans-serif;
+  --fb: "Segoe UI",system-ui,-apple-system,Arial,sans-serif;
+  --fm: "Consolas","Courier New",monospace;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--ground);color:var(--text);font-family:var(--fb);min-height:100vh;line-height:1.5}
+
+/* ── HEADER ── */
+.rpt-header{padding:2.5rem 3rem 0;border-bottom:1px solid var(--border);background:var(--surface)}
+.rpt-badge{font-family:var(--fm);font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin-bottom:.75rem}
+.rpt-title{font-family:var(--fd);font-size:clamp(1.5rem,2.5vw,2.25rem);font-weight:700;color:#fff;margin-bottom:.3rem}
+.rpt-sub{font-size:.875rem;color:var(--muted)}
+
+/* ── SCORE STRIP ── */
+.score-strip{display:flex;gap:1.25rem;padding:1.75rem 3rem;background:var(--surface);border-bottom:1px solid var(--border);flex-wrap:wrap}
+.score-card{flex:1;min-width:150px;background:var(--ground);border:1px solid var(--border);border-radius:8px;padding:1.25rem;display:flex;align-items:center;gap:1rem}
+.score-card.highlight{border-color:var(--accent)}
+.gauge-wrap{flex-shrink:0}
+.gauge-wrap svg{overflow:visible}
+.score-info{}
+.score-label{font-family:var(--fm);font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:.2rem}
+.score-pct{font-family:var(--fm);font-size:1.5rem;font-weight:700;line-height:1}
+.score-note{font-size:.72rem;color:var(--muted);margin-top:.2rem;line-height:1.4}
+
+/* ── MAIN TAB NAV ── */
+.tab-nav{display:flex;background:var(--surface);border-bottom:1px solid var(--border);padding:0 3rem;overflow-x:auto;flex-shrink:0}
+.tab-btn{flex-shrink:0;padding:.75rem 1.25rem;color:var(--muted);cursor:pointer;border:none;background:none;border-bottom:2px solid transparent;font-family:var(--fm);font-size:.65rem;letter-spacing:.1em;text-transform:uppercase;transition:color .15s,border-color .15s;white-space:nowrap}
+.tab-btn:hover{color:var(--text)}
+.tab-btn.on{color:var(--accent);border-bottom-color:var(--accent)}
+
+/* ── TAB CONTENT ── */
+.tab-pane{display:none;padding:2.5rem 3rem;max-width:1100px}
+.tab-pane.on{display:block}
+
+/* ── SECTION HEADING ── */
+.sec-head{margin-bottom:1.5rem}
+.sec-eyebrow{font-family:var(--fm);font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin-bottom:.4rem}
+.sec-title{font-family:var(--fd);font-size:1.4rem;font-weight:700;color:#fff}
+.sec-desc{font-size:.85rem;color:var(--muted);margin-top:.3rem}
+
+/* ── STATUS PILLS ── */
+.pill{display:inline-flex;align-items:center;gap:.35rem;padding:.2rem .6rem;border-radius:20px;font-family:var(--fm);font-size:.58rem;letter-spacing:.1em;text-transform:uppercase;font-weight:700;white-space:nowrap}
+.pill-ok {background:var(--okdim);color:var(--ok);border:1px solid var(--ok)}
+.pill-warn{background:var(--warndim);color:var(--warn);border:1px solid var(--warn)}
+.pill-bad {background:var(--dangdim);color:var(--danger);border:1px solid var(--danger)}
+.pill-dim {background:var(--adim);color:var(--accent);border:1px solid var(--accent)}
+.pill-dot{width:5px;height:5px;border-radius:50%;background:currentColor}
+
+/* ── PRIORITY BADGES ── */
+.pri{display:inline-block;padding:.15rem .5rem;border-radius:4px;font-family:var(--fm);font-size:.58rem;letter-spacing:.1em;text-transform:uppercase;font-weight:700}
+.pri-1{background:var(--dangdim);color:var(--danger)}
+.pri-2{background:var(--warndim);color:var(--warn)}
+.pri-3{background:var(--adim);color:var(--accent)}
+
+/* ── TABLE ── */
+.tbl-wrap{overflow-x:auto;border-radius:8px;border:1px solid var(--border);margin-bottom:1.5rem}
+table{width:100%;border-collapse:collapse;background:var(--surface)}
+th{padding:.75rem 1rem;text-align:left;font-family:var(--fm);font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--border);white-space:nowrap}
+td{padding:.875rem 1rem;border-bottom:1px solid var(--border);vertical-align:top;font-size:.84rem}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:rgba(255,255,255,.02)}
+.td-mono{font-family:var(--fm);font-size:.75rem;color:var(--accent)}
+.td-muted{color:var(--muted);font-size:.78rem}
+
+/* ── GAP COLUMNS ── */
+.gap-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem;margin-bottom:1.5rem}
+.gap-col{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:1.5rem}
+.gap-col-head{font-family:var(--fd);font-size:.95rem;font-weight:700;color:#fff;margin-bottom:.25rem}
+.gap-col-sub{font-size:.76rem;color:var(--muted);margin-bottom:1.25rem}
+.gap-items{display:flex;flex-direction:column;gap:.6rem}
+.gap-item{display:flex;align-items:flex-start;gap:.6rem;font-size:.82rem}
+.gap-icon{flex-shrink:0;margin-top:.05em}
+
+/* ── ACTION LIST ── */
+.action-group{margin-bottom:2rem}
+.action-group-head{display:flex;align-items:center;gap:.75rem;margin-bottom:1rem}
+.action-group-title{font-family:var(--fd);font-size:1rem;font-weight:700;color:#fff}
+.action-items{display:flex;flex-direction:column;gap:.75rem}
+.action-item{background:var(--surface);border:1px solid var(--border);border-radius:7px;padding:1rem 1.25rem;display:flex;align-items:flex-start;gap:1rem}
+.action-item.done{opacity:.5}
+.action-check{width:20px;height:20px;border-radius:50%;border:1.5px solid var(--border);flex-shrink:0;cursor:pointer;display:flex;align-items:center;justify-content:center;margin-top:.05em;transition:all .2s}
+.action-check.checked{background:var(--ok);border-color:var(--ok)}
+.action-body{flex:1}
+.action-title{font-size:.875rem;font-weight:500;color:#fff;margin-bottom:.2rem}
+.action-meta{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}
+.action-effort{font-family:var(--fm);font-size:.62rem;color:var(--muted)}
+
+/* ── FOLDER TREE ── */
+.tree{font-family:var(--fm);font-size:.8rem;background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:1.5rem;line-height:1.8}
+.tree-node{display:flex;align-items:flex-start;gap:.5rem;cursor:pointer;padding:.1rem 0}
+.tree-node:hover .tree-name{color:var(--accent)}
+.tree-indent{padding-left:1.4rem;border-left:1px dashed var(--border);margin-left:.5rem}
+.tree-icon{flex-shrink:0;color:var(--muted);font-size:.75rem}
+.tree-name{color:var(--text)}
+.tree-status{margin-left:.5rem}
+
+/* ── MISSING DOCS ── */
+.missing-card{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:1.5rem;margin-bottom:1rem}
+.missing-name{font-family:var(--fd);font-size:.95rem;font-weight:700;color:#fff;margin-bottom:.3rem;display:flex;align-items:center;gap:.6rem}
+.missing-purpose{font-size:.82rem;color:var(--text);margin-bottom:.75rem;line-height:1.5}
+.missing-grid{display:grid;grid-template-columns:1fr 1fr;gap:.875rem}
+.missing-field{}
+.missing-field-label{font-family:var(--fm);font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:.2rem}
+.missing-field-val{font-size:.8rem;color:var(--text);line-height:1.5}
+
+/* ── CALLOUT ── */
+.callout{display:flex;align-items:flex-start;gap:.875rem;background:var(--dangdim);border:1px solid var(--danger);border-radius:7px;padding:1rem 1.25rem;margin-bottom:1.5rem}
+.callout-icon{color:var(--danger);font-size:1rem;flex-shrink:0;margin-top:.1em}
+.callout-body{font-size:.84rem;line-height:1.5;color:var(--text)}
+.callout-body strong{color:var(--danger)}
+.callout.ok-call{background:var(--okdim);border-color:var(--ok)}
+.callout.ok-call .callout-icon{color:var(--ok)}
+
+@media(max-width:768px){
+  .rpt-header,.score-strip,.tab-nav,.tab-pane{padding-left:1.25rem;padding-right:1.25rem}
+  .gap-grid{grid-template-columns:1fr}
+  .missing-grid{grid-template-columns:1fr}
+  .score-card{min-width:120px}
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="rpt-header" style="padding-bottom:1.75rem">
+  <div class="rpt-badge">TESDA TM1 COC 1 · Pre-Submission Assessment</div>
+  <h1 class="rpt-title">Portfolio Readiness Report</h1>
+  <p class="rpt-sub">John Micheal Acera &nbsp;·&nbsp; CSS NC II — UC3: Setting-up Computer Servers &nbsp;·&nbsp; Audited: June 28, 2026</p>
+</header>
+
+<!-- SCORE STRIP -->
+<div class="score-strip">
+
+  <!-- Overall -->
+  <div class="score-card highlight">
+    <div class="gauge-wrap">
+      <svg width="70" height="70" viewBox="0 0 100 100">
+        <circle cx="50" cy="50" r="38" fill="none" stroke="#304258" stroke-width="9"/>
+        <circle cx="50" cy="50" r="38" fill="none" stroke="#0079FF" stroke-width="9"
+          stroke-dasharray="239" stroke-dashoffset="107"
+          transform="rotate(-90 50 50)" stroke-linecap="round"/>
+        <text x="50" y="56" text-anchor="middle" font-family="Consolas,monospace" font-size="18" font-weight="700" fill="#fff">55%</text>
+      </svg>
+    </div>
+    <div class="score-info">
+      <div class="score-label">Overall Readiness</div>
+      <div class="score-pct" style="color:#0079FF">55%</div>
+      <div class="score-note">Significant work needed before next week</div>
+    </div>
+  </div>
+
+  <!-- Portfolio -->
+  <div class="score-card">
+    <div class="gauge-wrap">
+      <svg width="60" height="60" viewBox="0 0 100 100">
+        <circle cx="50" cy="50" r="38" fill="none" stroke="#304258" stroke-width="9"/>
+        <circle cx="50" cy="50" r="38" fill="none" stroke="#F59E0B" stroke-width="9"
+          stroke-dasharray="239" stroke-dashoffset="120"
+          transform="rotate(-90 50 50)" stroke-linecap="round"/>
+        <text x="50" y="56" text-anchor="middle" font-family="Consolas,monospace" font-size="18" font-weight="700" fill="#fff">50%</text>
+      </svg>
+    </div>
+    <div class="score-info">
+      <div class="score-label">Initial Portfolio</div>
+      <div class="score-pct" style="color:#F59E0B">50%</div>
+      <div class="score-note">Personal docs &amp; forms missing</div>
+    </div>
+  </div>
+
+  <!-- Demo -->
+  <div class="score-card">
+    <div class="gauge-wrap">
+      <svg width="60" height="60" viewBox="0 0 100 100">
+        <circle cx="50" cy="50" r="38" fill="none" stroke="#304258" stroke-width="9"/>
+        <circle cx="50" cy="50" r="38" fill="none" stroke="#0079FF" stroke-width="9"
+          stroke-dasharray="239" stroke-dashoffset="72"
+          transform="rotate(-90 50 50)" stroke-linecap="round"/>
+        <text x="50" y="56" text-anchor="middle" font-family="Consolas,monospace" font-size="18" font-weight="700" fill="#fff">70%</text>
+      </svg>
+    </div>
+    <div class="score-info">
+      <div class="score-label">Demo Readiness</div>
+      <div class="score-pct" style="color:#0079FF">70%</div>
+      <div class="score-note">demo-kit.html ✓; 4 forms missing</div>
+    </div>
+  </div>
+
+  <!-- Documentation -->
+  <div class="score-card">
+    <div class="gauge-wrap">
+      <svg width="60" height="60" viewBox="0 0 100 100">
+        <circle cx="50" cy="50" r="38" fill="none" stroke="#304258" stroke-width="9"/>
+        <circle cx="50" cy="50" r="38" fill="none" stroke="#0079FF" stroke-width="9"
+          stroke-dasharray="239" stroke-dashoffset="84"
+          transform="rotate(-90 50 50)" stroke-linecap="round"/>
+        <text x="50" y="56" text-anchor="middle" font-family="Consolas,monospace" font-size="18" font-weight="700" fill="#fff">65%</text>
+      </svg>
+    </div>
+    <div class="score-info">
+      <div class="score-label">Documentation</div>
+      <div class="score-pct" style="color:#0079FF">65%</div>
+      <div class="score-note">Core content done; forms needed</div>
+    </div>
+  </div>
+
+  <!-- TOP -->
+  <div class="score-card">
+    <div class="gauge-wrap">
+      <svg width="60" height="60" viewBox="0 0 100 100">
+        <circle cx="50" cy="50" r="38" fill="none" stroke="#304258" stroke-width="9"/>
+        <circle cx="50" cy="50" r="38" fill="none" stroke="#FF6B6B" stroke-width="9"
+          stroke-dasharray="239" stroke-dashoffset="239"
+          transform="rotate(-90 50 50)" stroke-linecap="round"/>
+        <text x="50" y="56" text-anchor="middle" font-family="Consolas,monospace" font-size="18" font-weight="700" fill="#FF6B6B">0%</text>
+      </svg>
+    </div>
+    <div class="score-info">
+      <div class="score-label">TOP Certificate</div>
+      <div class="score-pct" style="color:#FF6B6B">0%</div>
+      <div class="score-note">Not yet issued — critical blocker</div>
+    </div>
+  </div>
+
+</div><!-- /score-strip -->
+
+<!-- TAB NAV -->
+<nav class="tab-nav">
+  <button class="tab-btn on" onclick="openTab('docs',this)">Existing Documents</button>
+  <button class="tab-btn" onclick="openTab('gap',this)">Gap Analysis</button>
+  <button class="tab-btn" onclick="openTab('actions',this)">Action Plan</button>
+  <button class="tab-btn" onclick="openTab('structure',this)">Portfolio Structure</button>
+  <button class="tab-btn" onclick="openTab('missing',this)">Missing Documents</button>
+</nav>
+
+<!-- ══════════ TAB 1: DOCUMENTS ══════════ -->
+<div class="tab-pane on" id="tab-docs">
+  <div class="sec-head">
+    <div class="sec-eyebrow">Inventory</div>
+    <h2 class="sec-title">Existing Documents</h2>
+    <p class="sec-desc">All files currently in the portfolio folder, categorized and assessed against COC 1 requirements.</p>
+  </div>
+
+  <div class="callout ok-call" style="margin-bottom:1rem">
+    <div class="callout-icon">✓</div>
+    <div class="callout-body"><strong>Core training content is strong.</strong> The CBLM and Session Plan are comprehensive and trainer-corrected. The interactive demo-kit.html is well above standard for a TM1 demo submission. The main gaps are administrative forms and certificates, not content quality.</div>
+  </div>
+
+  <div class="tbl-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Category</th>
+          <th>File</th>
+          <th>Purpose</th>
+          <th>Status</th>
+          <th>Notes</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="td-muted">Session Plan</span></td>
+          <td class="td-mono">SESSION-PLAN-CSS-NCII-UC3.md</td>
+          <td>33-hour authoritative session plan for UC3, Electronics Sector</td>
+          <td><span class="pill pill-ok"><span class="pill-dot"></span>Complete</span></td>
+          <td class="td-muted">Trainer-corrected. Sections A–D complete. LO1: 9.5h · LO2: 12h · LO3: 11.5h.</td>
+        </tr>
+        <tr>
+          <td><span class="td-muted">CBLM</span></td>
+          <td class="td-mono">CBLM-CSS-NCII-SETTING-UP-COMPUTER-SERVERS.md</td>
+          <td>Complete learning material package for UC3</td>
+          <td><span class="pill pill-ok"><span class="pill-dot"></span>Complete</span></td>
+          <td class="td-muted">59KB, 1418 lines. Includes 13 info sheets, self-checks, task sheets, PCCs, evidence plan, Table of Spec, questioning tool.</td>
+        </tr>
+        <tr>
+          <td><span class="td-muted">Trainer Reference</span></td>
+          <td class="td-mono">RANGE-OF-VARIABLES-AND-EVIDENCE-GUIDE-DISCUSSION.md</td>
+          <td>Explains how to apply TESDA's RoV and Evidence Guide documents</td>
+          <td><span class="pill pill-ok"><span class="pill-dot"></span>Complete</span></td>
+          <td class="td-muted">Good supporting material showing depth of understanding. Focused on LO1.</td>
+        </tr>
+        <tr>
+          <td><span class="td-muted">Demo Materials</span></td>
+          <td class="td-mono">demo-kit.html</td>
+          <td>Interactive FLS orientation tool: CBT slides, pre-assessment quiz, progress tracker</td>
+          <td><span class="pill pill-ok"><span class="pill-dot"></span>Complete</span></td>
+          <td class="td-muted">Data corrected to match authoritative 33-hour plan (was 13h). Fully functional offline. Strong differentiator.</td>
+        </tr>
+        <tr>
+          <td><span class="td-muted">Template</span></td>
+          <td class="td-mono">cblm.txt</td>
+          <td>Generic TESDA CBLM template with blank sections</td>
+          <td><span class="pill pill-warn"><span class="pill-dot"></span>Reference Only</span></td>
+          <td class="td-muted">Not CSS NC II-specific. Useful internally for building forms. Should not be in the submission folder.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div style="margin-top:1.5rem">
+    <div class="sec-eyebrow">Not Found</div>
+    <h3 style="font-family:var(--fd);font-size:1.1rem;color:#fff;margin-bottom:1rem">Missing from the folder</h3>
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr><th>Category</th><th>Document</th><th>Status</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="td-muted">Personal</td><td>Personal Data Sheet (PDS)</td><td><span class="pill pill-warn"><span class="pill-dot"></span>Elsewhere</span></td></tr>
+          <tr><td class="td-muted">Personal</td><td>Resume / CV</td><td><span class="pill pill-warn"><span class="pill-dot"></span>Elsewhere</span></td></tr>
+          <tr><td class="td-muted">Personal</td><td>2×2 / 1×1 ID Photo</td><td><span class="pill pill-warn"><span class="pill-dot"></span>Elsewhere</span></td></tr>
+          <tr><td class="td-muted">Certificate</td><td>NC Certificate (CSS NC II or area of expertise)</td><td><span class="pill pill-warn"><span class="pill-dot"></span>Elsewhere</span></td></tr>
+          <tr><td class="td-muted">Certificate</td><td><strong>TOP (Training Observation &amp; Performance) Certificate</strong></td><td><span class="pill pill-bad"><span class="pill-dot"></span>Not Yet Issued</span></td></tr>
+          <tr><td class="td-muted">Training Form</td><td>Data Gathering Instrument / Learner's Profile</td><td><span class="pill pill-bad"><span class="pill-dot"></span>Missing</span></td></tr>
+          <tr><td class="td-muted">Training Form</td><td>Attendance Sheet</td><td><span class="pill pill-bad"><span class="pill-dot"></span>Missing</span></td></tr>
+          <tr><td class="td-muted">Training Form</td><td>Training Session Evaluation Form</td><td><span class="pill pill-bad"><span class="pill-dot"></span>Missing</span></td></tr>
+          <tr><td class="td-muted">Training Form</td><td>Achievement Chart (standalone)</td><td><span class="pill pill-bad"><span class="pill-dot"></span>Missing</span></td></tr>
+          <tr><td class="td-muted">Training Form</td><td>Progress Chart (standalone)</td><td><span class="pill pill-bad"><span class="pill-dot"></span>Missing</span></td></tr>
+          <tr><td class="td-muted">Training Form</td><td>Materials Checklist / Resource Inventory</td><td><span class="pill pill-bad"><span class="pill-dot"></span>Missing</span></td></tr>
+          <tr><td class="td-muted">Evidence</td><td>Photos of Training Sessions</td><td><span class="pill pill-bad"><span class="pill-dot"></span>Missing</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ TAB 2: GAP ANALYSIS ══════════ -->
+<div class="tab-pane" id="tab-gap">
+  <div class="sec-head">
+    <div class="sec-eyebrow">Gap Analysis</div>
+    <h2 class="sec-title">What is still missing — by component</h2>
+    <p class="sec-desc">Evaluated against TESDA TM1 COC 1 evidence requirements.</p>
+  </div>
+
+  <div class="callout">
+    <div class="callout-icon">⚠</div>
+    <div class="callout-body"><strong>TOP Certificate is the single most critical gap.</strong> Without it, the portfolio cannot demonstrate that you have been formally observed delivering a training session. The demo next week is likely the event that triggers its issuance — confirm this with your TM1 trainer/facilitator immediately.</div>
+  </div>
+
+  <div class="gap-grid">
+
+    <!-- PORTFOLIO -->
+    <div class="gap-col">
+      <div class="gap-col-head">Initial Portfolio</div>
+      <div class="gap-col-sub">Documents required for portfolio checking</div>
+      <div class="gap-items">
+        <div class="gap-item"><span class="gap-icon"><span class="pill pill-warn" style="font-size:.55rem;padding:.1rem .4rem">→ ADD</span></span> Personal Data Sheet (PDS)</div>
+        <div class="gap-item"><span class="gap-icon"><span class="pill pill-warn" style="font-size:.55rem;padding:.1rem .4rem">→ ADD</span></span> Resume / CV</div>
+        <div class="gap-item"><span class="gap-icon"><span class="pill pill-warn" style="font-size:.55rem;padding:.1rem .4rem">→ ADD</span></span> 2×2 ID Photo</div>
+        <div class="gap-item"><span class="gap-icon"><span class="pill pill-warn" style="font-size:.55rem;padding:.1rem .4rem">→ ADD</span></span> NC Certificate</div>
+        <div class="gap-item"><span class="gap-icon"><span class="pill pill-bad" style="font-size:.55rem;padding:.1rem .4rem">CRITICAL</span></span> TOP Certificate — NOT ISSUED</div>
+        <div class="gap-item"><span class="gap-icon"><span class="pill pill-bad" style="font-size:.55rem;padding:.1rem .4rem">CREATE</span></span> Learner's Profile / DGI</div>
+        <div class="gap-item"><span class="gap-icon"><span class="pill pill-bad" style="font-size:.55rem;padding:.1rem .4rem">CREATE</span></span> Attendance Sheet</div>
+        <div class="gap-item"><span class="gap-icon"><span class="pill pill-bad" style="font-size:.55rem;padding:.1rem .4rem">CREATE</span></span> Training Evaluation Form</div>
+        <div class="gap-item"><span class="gap-icon"><span class="pill pill-bad" style="font-size:.55rem;padding:.1rem .4rem">CREATE</span></span> Achievement Chart</div>
+        <div class="gap-item"><span class="gap-icon"><span class="pill pill-bad" style="font-size:.55rem;padding:.1rem .4rem">CREATE</span></span> Progress Chart</div>
+        <div class="gap-item"><span class="gap-icon"><span class="pill pill-bad" style="font-size:.55rem;padding:.1rem .4rem">CREATE</span></span> Materials Checklist</div>
+        <div class="gap-item"><span class="gap-icon"><span class="pill pill-ok" style="font-size:.55rem;padding:.1rem .4rem">✓ DONE</span></span> Session Plan</div>
+        <div class="gap-item"><span class="gap-icon"><span class="pill pill-ok" style="font-size:.55rem;padding:.1rem .4rem">✓ DONE</span></span> CBLM</div>
+        <div class="gap-item"><span class="gap-icon"><span class="pill pill-ok" style="font-size:.55rem;padding:.1rem .4rem">✓ DONE</span></span> Assessment Tools (in CBLM)</div>
+      </div>
+    </div>
+
+    <!-- TOP CERTIFICATE -->
+    <div class="gap-col" style="border-color:var(--danger)">
+      <div class="gap-col-head" style="color:var(--danger)">TOP Certificate</div>
+      <div class="gap-col-sub">Training Observation &amp; Performance Certificate</div>
+      <div class="gap-items">
+        <div class="gap-item" style="flex-direction:column;align-items:flex-start;gap:.4rem">
+          <span class="pill pill-bad"><span class="pill-dot"></span>Not yet issued</span>
+          <span style="font-size:.8rem;color:var(--text);line-height:1.5">The TOP Certificate is issued by a TESDA Training Center after a Training Officer formally observes you delivering a session to actual trainees.</span>
+        </div>
+        <div class="gap-item" style="flex-direction:column;align-items:flex-start;gap:.3rem;margin-top:.5rem">
+          <span style="font-family:var(--fm);font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)">What to do</span>
+          <span style="font-size:.82rem;color:var(--text);line-height:1.6">1. Confirm with your TM1 trainer whether the Demo next week will be the formal observation that produces the TOP.<br>2. If so, request that a Training Officer (or authorized assessor) be present to sign the observation form.<br>3. Collect the TOP Certificate immediately after the demo.</span>
+        </div>
+        <div class="gap-item" style="flex-direction:column;align-items:flex-start;gap:.3rem;margin-top:.5rem">
+          <span style="font-family:var(--fm);font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)">If it cannot be issued before portfolio checking</span>
+          <span style="font-size:.82rem;color:var(--muted)">Ask your TM1 trainer whether a written endorsement or a scheduled observation letter is acceptable as interim evidence.</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- DEMO READINESS -->
+    <div class="gap-col">
+      <div class="gap-col-head">Demonstration</div>
+      <div class="gap-col-sub">Full CBT Orientation / FLS Opening</div>
+      <div class="gap-items">
+        <div class="gap-item"><span class="gap-icon"><span class="pill pill-ok" style="font-size:.55rem;padding:.1rem .4rem">✓ DONE</span></span> CBT Orientation Slides (demo-kit.html)</div>
+        <div class="gap-item"><span class="gap-icon"><span class="pill pill-ok" style="font-size:.55rem;padding:.1rem .4rem">✓ DONE</span></span> Pre-Assessment Quiz (embedded)</div>
+        <div class="gap-item"><span class="gap-icon"><span class="pill pill-ok" style="font-size:.55rem;padding:.1rem .4rem">✓ DONE</span></span> Progress Tracker (embedded)</div>
+        <div class="gap-item"><span class="gap-icon"><span class="pill pill-ok" style="font-size:.55rem;padding:.1rem .4rem">✓ DONE</span></span> Session Plan (UC3, 33 hours)</div>
+        <div class="gap-item"><span class="gap-icon"><span class="pill pill-ok" style="font-size:.55rem;padding:.1rem .4rem">✓ DONE</span></span> CBLM (full package)</div>
+        <div style="border-top:1px dashed var(--border);margin:.5rem 0"></div>
+        <div class="gap-item"><span class="gap-icon"><span class="pill pill-bad" style="font-size:.55rem;padding:.1rem .4rem">NEEDED</span></span> Learner's Profile / DGI (printable form)</div>
+        <div class="gap-item"><span class="gap-icon"><span class="pill pill-bad" style="font-size:.55rem;padding:.1rem .4rem">NEEDED</span></span> Training Session Evaluation Form</div>
+        <div class="gap-item"><span class="gap-icon"><span class="pill pill-bad" style="font-size:.55rem;padding:.1rem .4rem">NEEDED</span></span> Attendance Sheet</div>
+        <div class="gap-item"><span class="gap-icon"><span class="pill pill-bad" style="font-size:.55rem;padding:.1rem .4rem">NEEDED</span></span> Materials Checklist (filled for demo setup)</div>
+        <div class="gap-item"><span class="gap-icon"><span class="pill pill-bad" style="font-size:.55rem;padding:.1rem .4rem">NEEDED</span></span> Achievement Chart (standalone printable)</div>
+        <div class="gap-item"><span class="gap-icon"><span class="pill pill-bad" style="font-size:.55rem;padding:.1rem .4rem">NEEDED</span></span> Self-Assessment Check (standalone form)</div>
+      </div>
+    </div>
+
+  </div><!-- /gap-grid -->
+</div>
+
+<!-- ══════════ TAB 3: ACTION PLAN ══════════ -->
+<div class="tab-pane" id="tab-actions">
+  <div class="sec-head">
+    <div class="sec-eyebrow">Prioritized Action Plan</div>
+    <h2 class="sec-title">What to do, in order</h2>
+    <p class="sec-desc">Click a task to mark it done. Priority 1 items must be completed before next week's submission.</p>
+  </div>
+
+  <div class="action-group">
+    <div class="action-group-head">
+      <span class="pri pri-1">Priority 1</span>
+      <span class="action-group-title">Critical — must be done before next week</span>
+    </div>
+    <div class="action-items">
+
+      <div class="action-item done" id="act-demokitfix">
+        <div class="action-check checked" onclick="toggleAction('act-demokitfix')">✓</div>
+        <div class="action-body">
+          <div class="action-title">Fix demo-kit.html — session plan data corrected</div>
+          <div class="action-meta">
+            <span class="pill pill-ok"><span class="pill-dot"></span>Done</span>
+            <span class="action-effort">Duration updated: 13h → 33h · LO times corrected</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="action-item" id="act-personal">
+        <div class="action-check" onclick="toggleAction('act-personal')"></div>
+        <div class="action-body">
+          <div class="action-title">Copy personal documents into the portfolio folder</div>
+          <div class="action-meta">
+            <span class="pri pri-1">P1</span>
+            <span class="action-effort">~10 min · Move: PDS, CV, NC Certificate, 2×2 photo · They already exist</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="action-item" id="act-top">
+        <div class="action-check" onclick="toggleAction('act-top')"></div>
+        <div class="action-body">
+          <div class="action-title">Confirm TOP Certificate status with your TM1 trainer</div>
+          <div class="action-meta">
+            <span class="pri pri-1">P1 · BLOCKER</span>
+            <span class="action-effort">Immediate · Ask: will the demo next week produce the TOP? Who signs?</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="action-item" id="act-dgi">
+        <div class="action-check" onclick="toggleAction('act-dgi')"></div>
+        <div class="action-body">
+          <div class="action-title">Create Learner's Profile / Data Gathering Instrument (DGI)</div>
+          <div class="action-meta">
+            <span class="pri pri-1">P1</span>
+            <span class="action-effort">~1–2 hrs · Used at the start of the FLS demo · Must be fillable/printable</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="action-item" id="act-eval">
+        <div class="action-check" onclick="toggleAction('act-eval')"></div>
+        <div class="action-body">
+          <div class="action-title">Create Training Session Evaluation Form</div>
+          <div class="action-meta">
+            <span class="pri pri-1">P1</span>
+            <span class="action-effort">~1 hr · Trainees fill this at end of demo · Required for evaluator to observe</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="action-item" id="act-attendance">
+        <div class="action-check" onclick="toggleAction('act-attendance')"></div>
+        <div class="action-body">
+          <div class="action-title">Create Attendance Sheet</div>
+          <div class="action-meta">
+            <span class="pri pri-1">P1</span>
+            <span class="action-effort">~30 min · Standard CBT form · Trainees sign at start of each session</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="action-item" id="act-materials">
+        <div class="action-check" onclick="toggleAction('act-materials')"></div>
+        <div class="action-body">
+          <div class="action-title">Create Materials Checklist / Inventory of Training Resources</div>
+          <div class="action-meta">
+            <span class="pri pri-1">P1</span>
+            <span class="action-effort">~30 min · List laptop, projector, Windows Server machine, CBLM, demo-kit.html</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="action-group">
+    <div class="action-group-head">
+      <span class="pri pri-2">Priority 2</span>
+      <span class="action-group-title">Important — complete for a complete portfolio</span>
+    </div>
+    <div class="action-items">
+
+      <div class="action-item" id="act-achievement">
+        <div class="action-check" onclick="toggleAction('act-achievement')"></div>
+        <div class="action-body">
+          <div class="action-title">Create Achievement Chart (standalone HTML, printable)</div>
+          <div class="action-meta">
+            <span class="pri pri-2">P2</span>
+            <span class="action-effort">~1–2 hrs · Embedded version in demo-kit.html exists but a standalone printable version is needed for the portfolio</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="action-item" id="act-progress">
+        <div class="action-check" onclick="toggleAction('act-progress')"></div>
+        <div class="action-body">
+          <div class="action-title">Create Progress Chart (standalone)</div>
+          <div class="action-meta">
+            <span class="pri pri-2">P2</span>
+            <span class="action-effort">~30 min · Printable per-trainee LO progress tracker</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="action-item" id="act-sac">
+        <div class="action-check" onclick="toggleAction('act-sac')"></div>
+        <div class="action-body">
+          <div class="action-title">Create Self-Assessment Check Form (standalone, for UC3 core competencies)</div>
+          <div class="action-meta">
+            <span class="pri pri-2">P2</span>
+            <span class="action-effort">~1 hr · Trainees rate their own competency before training starts</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="action-item" id="act-folder">
+        <div class="action-check" onclick="toggleAction('act-folder')"></div>
+        <div class="action-body">
+          <div class="action-title">Organize portfolio into recommended folder structure</div>
+          <div class="action-meta">
+            <span class="pri pri-2">P2</span>
+            <span class="action-effort">~20 min · Create subfolders and move files to correct locations</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="action-group">
+    <div class="action-group-head">
+      <span class="pri pri-3">Priority 3</span>
+      <span class="action-group-title">Nice to have — polish and completeness</span>
+    </div>
+    <div class="action-items">
+
+      <div class="action-item" id="act-cover">
+        <div class="action-check" onclick="toggleAction('act-cover')"></div>
+        <div class="action-body">
+          <div class="action-title">Create Portfolio Cover Page / Index</div>
+          <div class="action-meta">
+            <span class="pri pri-3">P3</span>
+            <span class="action-effort">~30 min · Professional table of contents listing all portfolio documents</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="action-item" id="act-photos">
+        <div class="action-check" onclick="toggleAction('act-photos')"></div>
+        <div class="action-body">
+          <div class="action-title">Collect photos of training activities (if any exist)</div>
+          <div class="action-meta">
+            <span class="pri pri-3">P3</span>
+            <span class="action-effort">As available · Evidence of actual training delivery strengthens the portfolio</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</div><!-- /tab-actions -->
+
+<!-- ══════════ TAB 4: STRUCTURE ══════════ -->
+<div class="tab-pane" id="tab-structure">
+  <div class="sec-head">
+    <div class="sec-eyebrow">Portfolio Structure</div>
+    <h2 class="sec-title">Recommended Folder Layout</h2>
+    <p class="sec-desc">Organize all files under this structure before submission. Every document has a home.</p>
+  </div>
+
+  <div class="callout ok-call">
+    <div class="callout-icon">ℹ</div>
+    <div class="callout-body">Assessors expect a portfolio they can navigate without asking where things are. A clear folder structure signals professionalism before they read a single page.</div>
+  </div>
+
+  <div class="tree">
+
+    <div style="color:var(--accent);font-weight:700;margin-bottom:.5rem;font-size:.9rem">📁 COC 1 Portfolio — John Micheal Acera/</div>
+
+    <div class="tree-indent">
+
+      <div style="font-weight:700;color:#fff;margin:.5rem 0 .2rem">📁 1. Personal Documents/</div>
+      <div class="tree-indent">
+        <div style="color:var(--warn)">📄 Personal Data Sheet.pdf &nbsp;<span class="pill pill-warn" style="font-size:.55rem;padding:.1rem .4rem">→ MOVE IN</span></div>
+        <div style="color:var(--warn)">📄 Resume — John Micheal Acera.pdf &nbsp;<span class="pill pill-warn" style="font-size:.55rem;padding:.1rem .4rem">→ MOVE IN</span></div>
+        <div style="color:var(--warn)">🖼️ ID Photo 2x2.jpg &nbsp;<span class="pill pill-warn" style="font-size:.55rem;padding:.1rem .4rem">→ MOVE IN</span></div>
+      </div>
+
+      <div style="font-weight:700;color:#fff;margin:.5rem 0 .2rem">📁 2. Certificates/</div>
+      <div class="tree-indent">
+        <div style="color:var(--warn)">📄 NC Certificate — CSS NC II.pdf &nbsp;<span class="pill pill-warn" style="font-size:.55rem;padding:.1rem .4rem">→ MOVE IN</span></div>
+        <div style="color:var(--danger)">📄 TOP Certificate.pdf &nbsp;<span class="pill pill-bad" style="font-size:.55rem;padding:.1rem .4rem">NOT YET ISSUED</span></div>
+        <div style="color:var(--muted)">📁 Other Training Certificates/ &nbsp;<span style="font-size:.72rem">(add as available)</span></div>
+      </div>
+
+      <div style="font-weight:700;color:#fff;margin:.5rem 0 .2rem">📁 3. Session Plan/</div>
+      <div class="tree-indent">
+        <div style="color:var(--ok)">📄 SESSION-PLAN-CSS-NCII-UC3.md &nbsp;<span class="pill pill-ok" style="font-size:.55rem;padding:.1rem .4rem">✓ READY</span></div>
+      </div>
+
+      <div style="font-weight:700;color:#fff;margin:.5rem 0 .2rem">📁 4. CBLM/</div>
+      <div class="tree-indent">
+        <div style="color:var(--ok)">📄 CBLM-CSS-NCII-SETTING-UP-COMPUTER-SERVERS.md &nbsp;<span class="pill pill-ok" style="font-size:.55rem;padding:.1rem .4rem">✓ READY</span></div>
+        <div style="color:var(--muted);font-size:.75rem;margin-left:.5rem">(PCCs, Task Sheets, Self-Checks, Info Sheets — all embedded)</div>
+      </div>
+
+      <div style="font-weight:700;color:#fff;margin:.5rem 0 .2rem">📁 5. Training Forms/</div>
+      <div class="tree-indent">
+        <div style="color:var(--danger)">📄 Data Gathering Instrument.html &nbsp;<span class="pill pill-bad" style="font-size:.55rem;padding:.1rem .4rem">TO CREATE</span></div>
+        <div style="color:var(--danger)">📄 Attendance Sheet.html &nbsp;<span class="pill pill-bad" style="font-size:.55rem;padding:.1rem .4rem">TO CREATE</span></div>
+        <div style="color:var(--danger)">📄 Training Session Evaluation.html &nbsp;<span class="pill pill-bad" style="font-size:.55rem;padding:.1rem .4rem">TO CREATE</span></div>
+        <div style="color:var(--danger)">📄 Achievement Chart.html &nbsp;<span class="pill pill-bad" style="font-size:.55rem;padding:.1rem .4rem">TO CREATE</span></div>
+        <div style="color:var(--danger)">📄 Progress Chart.html &nbsp;<span class="pill pill-bad" style="font-size:.55rem;padding:.1rem .4rem">TO CREATE</span></div>
+        <div style="color:var(--danger)">📄 Self-Assessment Check.html &nbsp;<span class="pill pill-bad" style="font-size:.55rem;padding:.1rem .4rem">TO CREATE</span></div>
+        <div style="color:var(--danger)">📄 Materials Checklist.html &nbsp;<span class="pill pill-bad" style="font-size:.55rem;padding:.1rem .4rem">TO CREATE</span></div>
+      </div>
+
+      <div style="font-weight:700;color:#fff;margin:.5rem 0 .2rem">📁 6. Demo Materials/</div>
+      <div class="tree-indent">
+        <div style="color:var(--ok)">🌐 demo-kit.html &nbsp;<span class="pill pill-ok" style="font-size:.55rem;padding:.1rem .4rem">✓ READY</span></div>
+      </div>
+
+      <div style="font-weight:700;color:#fff;margin:.5rem 0 .2rem">📁 7. Supporting Evidence/</div>
+      <div class="tree-indent">
+        <div style="color:var(--muted)">🖼️ [Photos of training sessions] &nbsp;<span style="font-size:.72rem">(add if available)</span></div>
+      </div>
+
+      <div style="font-weight:700;color:#fff;margin:.5rem 0 .2rem">📁 8. Reference/</div>
+      <div class="tree-indent">
+        <div style="color:var(--ok)">📄 RANGE-OF-VARIABLES-AND-EVIDENCE-GUIDE-DISCUSSION.md &nbsp;<span class="pill pill-ok" style="font-size:.55rem;padding:.1rem .4rem">✓ MOVE HERE</span></div>
+        <div style="color:var(--muted)">📄 cblm.txt &nbsp;<span style="font-size:.72rem">(template reference — optional)</span></div>
+      </div>
+
+    </div>
+  </div>
+
+  <div style="margin-top:1.25rem;padding:1rem 1.25rem;background:var(--surface);border:1px solid var(--border);border-radius:7px;font-size:.82rem;color:var(--muted);line-height:1.6">
+    <strong style="color:var(--text)">Note on formats:</strong> Markdown (.md) files are fine as working drafts, but assessors using a Windows computer may prefer PDF or Word. Consider exporting the session plan and CBLM to PDF for the physical/printed portfolio. The HTML files (demo-kit.html and training forms) open in any browser and work offline — no installation needed.
+  </div>
+</div>
+
+<!-- ══════════ TAB 5: MISSING DOCS ══════════ -->
+<div class="tab-pane" id="tab-missing">
+  <div class="sec-head">
+    <div class="sec-eyebrow">Missing Documents</div>
+    <h2 class="sec-title">What to create, and what you need first</h2>
+    <p class="sec-desc">These documents will be generated one by one after you confirm the required information for each. Do not approve creation until the info is ready.</p>
+  </div>
+
+  <div class="callout">
+    <div class="callout-icon">!</div>
+    <div class="callout-body"><strong>Review this list before approving any document generation.</strong> Each form requires specific details (your name, training center, dates, trainee list). Generating with placeholder data and editing later costs more time than providing the correct data upfront.</div>
+  </div>
+
+  <!-- DGI -->
+  <div class="missing-card">
+    <div class="missing-name"><span class="pri pri-1">P1</span> Data Gathering Instrument / Learner's Profile Form</div>
+    <div class="missing-purpose">Used at the start of the FLS demo to collect information about trainees: their educational background, learning style, prior experience, and current competency level. Determines their starting point in training (or RPL eligibility).</div>
+    <div class="missing-grid">
+      <div class="missing-field">
+        <div class="missing-field-label">Why TESDA expects it</div>
+        <div class="missing-field-val">CBT requires trainers to profile their learners before designing or delivering instruction. This is evidence of the "Plan Training Sessions" competency.</div>
+      </div>
+      <div class="missing-field">
+        <div class="missing-field-label">Info needed before creating</div>
+        <div class="missing-field-val">Training center name · Qualification title (CSS NC II) · Section/batch · Date of training · Number of trainees · Specific competencies to assess</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Evaluation Form -->
+  <div class="missing-card">
+    <div class="missing-name"><span class="pri pri-1">P1</span> Training Session Evaluation Form</div>
+    <div class="missing-purpose">Filled out by trainees at the end of the demo session. Rates the trainer's performance, the training materials, the learning environment, and the overall session quality. The evaluator will want to see this form distributed and collected during the demo.</div>
+    <div class="missing-grid">
+      <div class="missing-field">
+        <div class="missing-field-label">Why TESDA expects it</div>
+        <div class="missing-field-val">Required evidence for the "Facilitate Training Sessions" competency. Demonstrates that the trainer seeks feedback and is accountable to trainees.</div>
+      </div>
+      <div class="missing-field">
+        <div class="missing-field-label">Info needed before creating</div>
+        <div class="missing-field-val">Session title · Trainer name (John Micheal Acera) · Training center · Date · Rating scale preference (1–5 or Likert) · Specific topics to evaluate</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Attendance Sheet -->
+  <div class="missing-card">
+    <div class="missing-name"><span class="pri pri-1">P1</span> Attendance Sheet</div>
+    <div class="missing-purpose">Trainees sign this at the start of each session to confirm their presence. Provides an official record of who attended the training, on what date, and for which module.</div>
+    <div class="missing-grid">
+      <div class="missing-field">
+        <div class="missing-field-label">Why TESDA expects it</div>
+        <div class="missing-field-val">Administrative evidence of training delivery. Required in the Trainee Record Book (TRB) and as part of the training records portfolio.</div>
+      </div>
+      <div class="missing-field">
+        <div class="missing-field-label">Info needed before creating</div>
+        <div class="missing-field-val">Training center name · Module title (Setting-up Computer Servers) · Trainer name · Training dates · Whether to use pre-filled trainee names or blank rows</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Materials Checklist -->
+  <div class="missing-card">
+    <div class="missing-name"><span class="pri pri-1">P1</span> Materials Checklist / Inventory of Training Resources</div>
+    <div class="missing-purpose">Lists all equipment, tools, and materials required for the training session — filled in and verified before the demo. Shows the assessor that the trainer has prepared and secured the necessary resources.</div>
+    <div class="missing-grid">
+      <div class="missing-field">
+        <div class="missing-field-label">Why TESDA expects it</div>
+        <div class="missing-field-val">Evidence of session preparation under "Plan Training Sessions." Assessors check that the trainer identified and secured all required resources before delivery.</div>
+      </div>
+      <div class="missing-field">
+        <div class="missing-field-label">Info needed before creating</div>
+        <div class="missing-field-val">Confirm equipment available for demo: laptop? projector? Windows Server machine? CBLM printed or digital? Number of handout copies needed?</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Achievement Chart -->
+  <div class="missing-card">
+    <div class="missing-name"><span class="pri pri-2">P2</span> Achievement Chart (standalone printable)</div>
+    <div class="missing-purpose">A wall-chart or printable tracker showing each trainee's status on every learning outcome. Displayed in the training room so trainees can see their own progress at a glance. The embedded version in demo-kit.html is interactive but a standalone printable version is also needed.</div>
+    <div class="missing-grid">
+      <div class="missing-field">
+        <div class="missing-field-label">Why TESDA expects it</div>
+        <div class="missing-field-val">CBT requires a visible, public record of trainee progress. Assessors look for the chart as evidence that the CBT environment is set up correctly.</div>
+      </div>
+      <div class="missing-field">
+        <div class="missing-field-label">Info needed before creating</div>
+        <div class="missing-field-val">Trainee names (real or mock for demo) · LOs to track (LO1, LO2, LO3) · Rating codes: C (Competent), NYC (Not Yet Competent)</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Self-Assessment Check -->
+  <div class="missing-card">
+    <div class="missing-name"><span class="pri pri-2">P2</span> Self-Assessment Check Form</div>
+    <div class="missing-purpose">A form that trainees fill out at the beginning of training to self-rate their existing knowledge and skills for each competency. Used by the trainer to identify starting points and potentially recommend RPL.</div>
+    <div class="missing-grid">
+      <div class="missing-field">
+        <div class="missing-field-label">Why TESDA expects it</div>
+        <div class="missing-field-val">Part of the CBT pre-training assessment process. Demonstrates that the trainer conducted an individualized needs analysis before instruction began.</div>
+      </div>
+      <div class="missing-field">
+        <div class="missing-field-label">Info needed before creating</div>
+        <div class="missing-field-val">UC3 competency statements from the Training Regulations (already in the CBLM) · Rating scale (Can do / Cannot do, or 1–3 scale)</div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /tab-missing -->
+
+<script>
+function openTab(name, btn) {
+  document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('on'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('on'));
+  document.getElementById('tab-' + name).classList.add('on');
+  btn.classList.add('on');
+}
+
+function toggleAction(id) {
+  const item = document.getElementById(id);
+  const check = item.querySelector('.action-check');
+  const isChecked = check.classList.contains('checked');
+  if (isChecked) {
+    check.classList.remove('checked');
+    check.textContent = '';
+    item.classList.remove('done');
+  } else {
+    check.classList.add('checked');
+    check.textContent = '✓';
+    item.classList.add('done');
+  }
+}
+</script>
+</body>
+</html>

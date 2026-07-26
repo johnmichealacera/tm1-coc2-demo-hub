@@ -1,0 +1,178 @@
+:root {
+  --shell-h: 44px;
+}
+
+body.demo-shell-ready {
+  padding-top: var(--shell-h);
+}
+
+body.present-mode {
+  padding-top: 0;
+}
+
+.demo-shell {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 9999;
+  height: var(--shell-h);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0 0.75rem;
+  background: #162033;
+  border-bottom: 1px solid #304258;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  color: #c8d6e5;
+}
+
+.demo-shell[hidden],
+body.present-mode .demo-shell {
+  display: none !important;
+}
+
+.demo-shell a,
+.demo-shell button {
+  font: inherit;
+  cursor: pointer;
+}
+
+.shell-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  text-decoration: none;
+  color: #c8d6e5;
+  margin-right: 0.35rem;
+  white-space: nowrap;
+}
+
+.shell-brand strong {
+  color: #fff;
+  font-size: 0.78rem;
+}
+
+.shell-brand span {
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 0.58rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #7a8fa6;
+}
+
+.shell-nav {
+  display: flex;
+  align-items: center;
+  gap: 0.2rem;
+  overflow-x: auto;
+  flex: 1;
+  min-width: 0;
+  scrollbar-width: none;
+}
+
+.shell-nav::-webkit-scrollbar {
+  display: none;
+}
+
+.shell-link {
+  border: 1px solid transparent;
+  background: transparent;
+  color: #7a8fa6;
+  text-decoration: none;
+  padding: 0.28rem 0.55rem;
+  border-radius: 4px;
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 0.58rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.shell-link:hover {
+  color: #c8d6e5;
+  border-color: #304258;
+}
+
+.shell-link.active {
+  color: #0079ff;
+  border-color: rgba(0, 121, 255, 0.35);
+  background: rgba(0, 121, 255, 0.12);
+}
+
+.shell-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-left: auto;
+  flex-shrink: 0;
+}
+
+.shell-btn {
+  border: 1px solid #304258;
+  background: #243043;
+  color: #c8d6e5;
+  border-radius: 4px;
+  padding: 0.28rem 0.65rem;
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 0.58rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.shell-btn:hover {
+  border-color: #0079ff;
+  color: #0079ff;
+}
+
+.shell-btn.primary {
+  background: #0079ff;
+  border-color: #0079ff;
+  color: #fff;
+}
+
+.shell-btn.primary:hover {
+  opacity: 0.9;
+  color: #fff;
+}
+
+.shell-save {
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 0.55rem;
+  color: #00c896;
+  letter-spacing: 0.04em;
+  min-width: 4.5rem;
+  text-align: right;
+}
+
+.present-hint {
+  position: fixed;
+  bottom: 1rem;
+  right: 1rem;
+  z-index: 10000;
+  background: rgba(22, 32, 51, 0.92);
+  border: 1px solid #304258;
+  color: #7a8fa6;
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 0.62rem;
+  letter-spacing: 0.06em;
+  padding: 0.45rem 0.75rem;
+  border-radius: 6px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+body.present-mode .present-hint.show {
+  opacity: 1;
+}
+
+@media print {
+  .demo-shell,
+  .present-hint {
+    display: none !important;
+  }
+  body.demo-shell-ready {
+    padding-top: 0 !important;
+  }
+}

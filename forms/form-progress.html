@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trainee Progress Chart — CSS NC II UC3</title>
+<style>
+:root{
+  --ground:#1A2332;--surface:#243043;--surf2:#2D3D52;--surf3:#364961;
+  --text:#C8D6E5;--muted:#7A8FA6;--accent:#0079FF;--ok:#00C896;
+  --border:#304258;--danger:#FF6B6B;--warn:#F59E0B;
+  --fd:"Trebuchet MS","Gill Sans MT",sans-serif;
+  --fb:"Segoe UI",system-ui,Arial,sans-serif;
+  --fm:"Consolas","Courier New",monospace;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--ground);color:var(--text);font-family:var(--fb);line-height:1.5}
+.page{max-width:960px;margin:0 auto;padding:2rem 2rem 3rem}
+
+.doc-header{text-align:center;border:2px solid var(--border);border-radius:8px;padding:1.25rem;margin-bottom:1.5rem;background:var(--surface)}
+.doc-header .agency{font-family:var(--fm);font-size:.62rem;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);margin-bottom:.3rem}
+.doc-header h1{font-family:var(--fd);font-size:1.2rem;font-weight:700;color:#fff;margin-bottom:.2rem}
+.doc-header .doc-sub{font-size:.82rem;color:var(--muted)}
+.info-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:.6rem;margin-top:.875rem}
+.info-field{display:flex;flex-direction:column;gap:.2rem}
+.info-field label{font-family:var(--fm);font-size:.58rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.info-field input{background:var(--surf2);border:1px solid var(--border);border-radius:4px;padding:.38rem .7rem;color:var(--text);font-family:var(--fb);font-size:.83rem;outline:none}
+.info-field input:focus{border-color:var(--accent)}
+.info-field.span2{grid-column:span 2}
+
+/* TRAINEE SELECTOR */
+.selector-bar{display:flex;align-items:center;gap:1rem;margin-bottom:1.25rem;flex-wrap:wrap}
+.selector-bar label{font-family:var(--fm);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.trainee-select{background:var(--surface);border:1px solid var(--border);border-radius:5px;padding:.45rem .875rem;color:var(--text);font-family:var(--fb);font-size:.84rem;outline:none;cursor:pointer;min-width:220px}
+.trainee-select:focus{border-color:var(--accent)}
+.btn-add{padding:.45rem 1rem;background:none;border:1px dashed var(--border);border-radius:5px;color:var(--muted);font-family:var(--fd);font-size:.78rem;cursor:pointer}
+.btn-add:hover{border-color:var(--accent);color:var(--accent)}
+
+/* TRAINEE CARD */
+.trainee-card{background:var(--surface);border:1px solid var(--border);border-radius:8px;overflow:hidden;margin-bottom:1.5rem}
+.tc-header{background:var(--surf2);padding:.875rem 1.25rem;display:flex;align-items:center;gap:1rem}
+.tc-name{font-family:var(--fd);font-size:1rem;font-weight:700;color:#fff}
+.tc-id{font-family:var(--fm);font-size:.7rem;color:var(--muted);margin-left:auto}
+.tc-overall{display:flex;align-items:center;gap:.4rem;padding:.25rem .65rem;border-radius:12px;font-family:var(--fm);font-size:.78rem;font-weight:700}
+
+/* LO BLOCKS */
+.lo-blocks{display:flex;flex-direction:column;gap:0}
+.lo-block{border-top:1px solid var(--border)}
+.lo-block-header{display:flex;align-items:center;gap:.875rem;padding:.75rem 1.25rem;background:rgba(0,121,255,.04);cursor:pointer}
+.lo-block-header:hover{background:rgba(0,121,255,.08)}
+.lo-badge{padding:.2rem .6rem;border-radius:10px;font-family:var(--fm);font-size:.72rem;font-weight:700}
+.lo1-badge{background:rgba(0,121,255,.15);color:var(--accent)}
+.lo2-badge{background:rgba(0,200,150,.12);color:var(--ok)}
+.lo3-badge{background:rgba(245,158,11,.12);color:var(--warn)}
+.lo-block-title{font-family:var(--fd);font-size:.88rem;font-weight:600;color:#fff;flex:1}
+.lo-hours{font-family:var(--fm);font-size:.7rem;color:var(--muted)}
+.lo-status{margin-left:auto;font-family:var(--fm);font-size:.74rem;font-weight:700;padding:.2rem .55rem;border-radius:10px;cursor:pointer}
+.ls-blank{background:rgba(255,255,255,.05);border:1px dashed var(--border);color:var(--muted)}
+.ls-c{background:rgba(0,200,150,.14);border:1px solid rgba(0,200,150,.4);color:var(--ok)}
+.ls-nyc{background:rgba(255,107,107,.12);border:1px solid rgba(255,107,107,.35);color:var(--danger)}
+.ls-ip{background:rgba(245,158,11,.10);border:1px solid rgba(245,158,11,.3);color:var(--warn)}
+
+.lo-body{display:none;padding:1rem 1.25rem 1.25rem;background:rgba(0,0,0,.12)}
+.lo-body.open{display:block}
+
+/* ACTIVITY ROWS */
+.activity-table{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--border);border-radius:6px;overflow:hidden;margin-bottom:.875rem}
+.activity-table thead th{background:var(--surf2);padding:.45rem .75rem;font-family:var(--fm);font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);border-bottom:1px solid var(--border);text-align:left}
+.activity-table thead th.center{text-align:center}
+.activity-table tbody td{padding:.5rem .75rem;font-size:.82rem;color:var(--text);vertical-align:middle}
+.activity-table tbody tr:not(:last-child) td{border-bottom:1px solid var(--border)}
+.activity-table tbody td input[type=text]{background:var(--surf2);border:1px solid var(--border);border-radius:4px;padding:.3rem .5rem;color:var(--text);font-family:var(--fb);font-size:.82rem;outline:none;width:100%}
+.activity-table tbody td input[type=text]:focus{border-color:var(--accent)}
+.activity-table tbody td.center{text-align:center}
+.method-label{display:inline-flex;align-items:center;gap:.4rem;padding:.2rem .55rem;border-radius:10px;font-family:var(--fm);font-size:.7rem}
+.ml-ss{background:rgba(0,200,150,.1);color:var(--ok)}
+.ml-vc{background:rgba(0,121,255,.1);color:var(--accent)}
+.ml-dm{background:rgba(245,158,11,.1);color:var(--warn)}
+
+/* STATUS CHIP IN TABLE */
+.row-status{display:inline-block;min-width:50px;padding:.2rem .45rem;border-radius:8px;font-family:var(--fm);font-size:.68rem;font-weight:700;cursor:pointer;user-select:none;text-align:center}
+.rs-blank{background:rgba(255,255,255,.04);border:1px dashed var(--border);color:var(--muted)}
+.rs-done{background:rgba(0,200,150,.14);border:1px solid rgba(0,200,150,.4);color:var(--ok)}
+.rs-ip{background:rgba(245,158,11,.10);border:1px solid rgba(245,158,11,.3);color:var(--warn)}
+.rs-not{background:rgba(255,107,107,.10);border:1px solid rgba(255,107,107,.3);color:var(--danger)}
+
+.notes-field{width:100%;background:var(--surf2);border:1px solid var(--border);border-radius:5px;padding:.5rem .75rem;color:var(--text);font-family:var(--fb);font-size:.82rem;outline:none;resize:vertical}
+.notes-field:focus{border-color:var(--accent)}
+.notes-label{font-family:var(--fm);font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:.35rem}
+
+.print-bar{display:flex;justify-content:flex-end;gap:.75rem;margin-bottom:1.5rem}
+.btn-print{padding:.5rem 1.1rem;background:var(--accent);border:none;border-radius:5px;color:#fff;font-family:var(--fd);font-size:.83rem;font-weight:600;cursor:pointer}
+.btn-print:hover{opacity:.88}
+
+@media print{
+  input::placeholder,textarea::placeholder{color:transparent}
+  body{background:#fff;color:#000}
+  .print-bar,.selector-bar,.btn-add{display:none}
+  .doc-header,.trainee-card,.activity-table,.lo-block-header{background:#fff;border-color:#ccc}
+  .doc-header h1,.tc-name,.lo-block-title{color:#000}
+  .doc-header .agency,.doc-header .doc-sub,.info-field label,.tc-id,.lo-hours,.notes-label{color:#444}
+  .tc-header,.lo-block-header{background:#f4f4f4;border-color:#ccc}
+  .activity-table thead th{background:#e8e8e8;color:#333}
+  .activity-table tbody td,.activity-table tbody td input{color:#000}
+  .activity-table tbody td input[type=text]{background:#fff;border:1px solid #999}
+  .info-field input,.notes-field{background:#fff;border:1px solid #999;color:#000}
+  .lo-body{display:block}
+  .row-status,.lo-status,.tc-overall{border:1px solid #999 !important;background:#f4f4f4 !important;color:#000 !important}
+  .lo-badge{background:#f4f4f4;color:#000}
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="print-bar">
+    <button class="btn-print" onclick="window.print()">Print Chart</button>
+  </div>
+
+  <div class="doc-header">
+    <div class="agency">Technical Education and Skills Development Authority (TESDA)</div>
+    <h1>Trainee Progress Chart</h1>
+    <div class="doc-sub">Individual Learning Activity Progress Tracker — CSS NC II UC3</div>
+    <div class="info-grid">
+      <div class="info-field span2">
+        <label>Module / Unit of Competency</label>
+        <input type="text" value="UC3: Setting-up Computer Servers — Computer Systems Servicing NC II">
+      </div>
+      <div class="info-field">
+        <label>Training Period</label>
+        <input type="text" placeholder="e.g. June – August 2026">
+      </div>
+      <div class="info-field">
+        <label>Trainer</label>
+        <input type="text" value="John Micheal Acera">
+      </div>
+      <div class="info-field">
+        <label>Training Center</label>
+        <input type="text" placeholder="Name of institution">
+      </div>
+      <div class="info-field">
+        <label>Date Updated</label>
+        <input type="date">
+      </div>
+    </div>
+  </div>
+
+  <div class="selector-bar">
+    <label>View Trainee:</label>
+    <select class="trainee-select" id="trainee-select"></select>
+    <button class="btn-add" onclick="addTrainee()">+ Add Trainee</button>
+  </div>
+
+  <div id="trainee-view"></div>
+
+  <div style="text-align:center;font-family:var(--fm);font-size:.6rem;letter-spacing:.08em;color:var(--muted);margin-top:2rem">
+    TESDA TM1 COC 1 · Computer Systems Servicing NC II · UC3: Set-up Computer Servers · Trainer: John Micheal Acera
+  </div>
+
+</div>
+<script src="js/demo-store.js"></script>
+<script>
+const LOS = [
+  {
+    id:'lo1', label:'LO 1: Set-up User Access', hours:'9.5 hrs', badge:'lo1-badge',
+    activities:[
+      {method:'Self-Study',label:'IS 3.1-1: User Accounts & Access Levels'},
+      {method:'Self-Study',label:'IS 3.1-2: Creating User Accounts on Server OS'},
+      {method:'Self-Study',label:'IS 3.1-3: Security Checks on User Access'},
+      {method:'Demonstration',label:'Task Sheet 3.1-1: User Account Configuration Demo'},
+      {method:'Demonstration',label:'Task Sheet 3.1-2: Access Level Verification'},
+      {method:'Videoclips',label:'Video: User Access Control in Windows Server'},
+    ]
+  },
+  {
+    id:'lo2', label:'LO 2: Configure Network Services', hours:'12 hrs', badge:'lo2-badge',
+    activities:[
+      {method:'Self-Study',label:'IS 3.2-1: Server Routine Verification'},
+      {method:'Self-Study',label:'IS 3.2-2: Network Service Configuration Procedures'},
+      {method:'Self-Study',label:'IS 3.2-3: Testing Network Services'},
+      {method:'Self-Study',label:'IS 3.2-4: Troubleshooting Network Events'},
+      {method:'Videoclips',label:'Video: Configuring DHCP and DNS'},
+      {method:'Demonstration',label:'Task Sheet 3.2-1: DNS Configuration'},
+      {method:'Demonstration',label:'Task Sheet 3.2-2: DHCP Configuration'},
+      {method:'Demonstration',label:'Task Sheet 3.2-3: File Sharing & Network Services'},
+    ]
+  },
+  {
+    id:'lo3', label:'LO 3: Testing, Documentation & Pre-deployment', hours:'11.5 hrs', badge:'lo3-badge',
+    activities:[
+      {method:'Self-Study',label:'IS 3.3-1: Documentation Standards & Report Preparation'},
+      {method:'Self-Study',label:'IS 3.3-2: Pre-deployment Procedures'},
+      {method:'Self-Study',label:'IS 3.3-3: Server Config & Technical Handover'},
+      {method:'Demonstration',label:'Task Sheet 3.3-1: System Documentation Practice'},
+      {method:'Demonstration',label:'Task Sheet 3.3-2: Pre-deployment Verification'},
+    ]
+  }
+];
+
+const ACTIVITY_STATES = ['—','In Progress','Done','Not Done'];
+const ACTIVITY_CLASSES = {'—':'rs-blank','In Progress':'rs-ip','Done':'rs-done','Not Done':'rs-not'};
+const LO_STATES = ['—','IP','NYC','C'];
+const LO_STATE_CLASSES = {'—':'ls-blank','IP':'ls-ip','NYC':'ls-nyc','C':'ls-c'};
+
+let trainees = [
+  {name:'Santos, Maria A.', id:'TRN-001', loStates:[0,0,0], actStates:LOS.map(lo=>lo.activities.map(()=>0)), dates:{started:{},finished:{}}, notes:{}},
+  {name:'Reyes, Jose B.', id:'TRN-002', loStates:[0,0,0], actStates:LOS.map(lo=>lo.activities.map(()=>0)), dates:{started:{},finished:{}}, notes:{}},
+  {name:'Cruz, Ana C.', id:'TRN-003', loStates:[0,0,0], actStates:LOS.map(lo=>lo.activities.map(()=>0)), dates:{started:{},finished:{}}, notes:{}},
+  {name:'Lim, Pedro D.', id:'TRN-004', loStates:[0,0,0], actStates:LOS.map(lo=>lo.activities.map(()=>0)), dates:{started:{},finished:{}}, notes:{}},
+  {name:'Bautista, Rosa E.', id:'TRN-005', loStates:[0,0,0], actStates:LOS.map(lo=>lo.activities.map(()=>0)), dates:{started:{},finished:{}}, notes:{}},
+];
+
+let currentTrainee = 0;
+
+function methodLabel(m){
+  const map = {'Self-Study':'ml-ss','Videoclips':'ml-vc','Demonstration':'ml-dm'};
+  return `<span class="method-label ${map[m]||''}">${m}</span>`;
+}
+
+function renderView(){
+  const t = trainees[currentTrainee];
+  const allC = t.loStates.every(s => LO_STATES[s]==='C');
+  const anyFilled = t.loStates.some(s=>s>0);
+  let overallLabel = '—', overallClass = 'ls-blank';
+  if(anyFilled){
+    if(allC){overallLabel='Competent';overallClass='ls-c';}
+    else if(t.loStates.some(s=>LO_STATES[s]==='NYC')){overallLabel='NYC';overallClass='ls-nyc';}
+    else{overallLabel='In Progress';overallClass='ls-ip';}
+  }
+
+  const html = `
+    <div class="trainee-card">
+      <div class="tc-header">
+        <div class="tc-name">${t.name}</div>
+        <div class="tc-id">${t.id}</div>
+        <span class="tc-overall ${overallClass}">${overallLabel}</span>
+      </div>
+      <div class="lo-blocks">
+        ${LOS.map((lo,li)=>`
+          <div class="lo-block">
+            <div class="lo-block-header" onclick="toggleLO(${li})">
+              <span class="lo-badge ${lo.badge}">${lo.id.toUpperCase()}</span>
+              <span class="lo-block-title">${lo.label}</span>
+              <span class="lo-hours">${lo.hours}</span>
+              <span class="lo-status ${LO_STATE_CLASSES[LO_STATES[t.loStates[li]]]}" onclick="event.stopPropagation();cycleLOStatus(${li})">${LO_STATES[t.loStates[li]]}</span>
+            </div>
+            <div class="lo-body" id="lo-body-${li}">
+              <table class="activity-table">
+                <thead><tr>
+                  <th style="width:28%">Method</th>
+                  <th>Activity / Material</th>
+                  <th class="center" style="width:10%">Status</th>
+                  <th style="width:13%">Date Started</th>
+                  <th style="width:13%">Date Finished</th>
+                </tr></thead>
+                <tbody>
+                  ${lo.activities.map((act,ai)=>`
+                    <tr>
+                      <td>${methodLabel(act.method)}</td>
+                      <td style="font-size:.82rem">${act.label}</td>
+                      <td class="center">
+                        <span class="row-status ${ACTIVITY_CLASSES[ACTIVITY_STATES[t.actStates[li][ai]]]}" onclick="cycleActivity(${li},${ai})">${ACTIVITY_STATES[t.actStates[li][ai]]}</span>
+                      </td>
+                      <td><input type="text" placeholder="MM/DD" value="${(t.dates.started[li+'-'+ai])||''}"></td>
+                      <td><input type="text" placeholder="MM/DD" value="${(t.dates.finished[li+'-'+ai])||''}"></td>
+                    </tr>`).join('')}
+                </tbody>
+              </table>
+              <div class="notes-label">Notes / Observations for ${lo.id.toUpperCase()}</div>
+              <textarea class="notes-field" rows="2" placeholder="Enter trainer observations, difficulties encountered, or special instructions...">${t.notes[li]||''}</textarea>
+            </div>
+          </div>`).join('')}
+      </div>
+    </div>
+  `;
+  document.getElementById('trainee-view').innerHTML = html;
+
+  // Wire textarea events
+  LOS.forEach((_,li)=>{
+    const ta = document.querySelector(`#lo-body-${li} .notes-field`);
+    if(ta) ta.addEventListener('input', ()=>{trainees[currentTrainee].notes[li]=ta.value;});
+    const acts = document.querySelectorAll(`#lo-body-${li} input[type=text]`);
+    acts.forEach((inp,ai)=>{
+      const half = Math.floor(ai/2);
+      const isFinish = ai%2===1;
+      inp.addEventListener('input',()=>{
+        const key = li+'-'+half;
+        if(isFinish) trainees[currentTrainee].dates.finished[key]=inp.value;
+        else trainees[currentTrainee].dates.started[key]=inp.value;
+      });
+    });
+  });
+}
+
+function toggleLO(li){
+  const body = document.getElementById(`lo-body-${li}`);
+  body.classList.toggle('open');
+}
+
+function cycleLOStatus(li){
+  trainees[currentTrainee].loStates[li] = (trainees[currentTrainee].loStates[li]+1)%LO_STATES.length;
+  renderView();
+}
+
+function cycleActivity(li,ai){
+  trainees[currentTrainee].actStates[li][ai] = (trainees[currentTrainee].actStates[li][ai]+1)%ACTIVITY_STATES.length;
+  renderView();
+}
+
+function populateSelect(){
+  const sel = document.getElementById('trainee-select');
+  sel.innerHTML = trainees.map((t,i)=>`<option value="${i}">${t.name}</option>`).join('');
+  sel.value = currentTrainee;
+  if(!sel.dataset.bound){
+    sel.dataset.bound = '1';
+    sel.addEventListener('change', ()=>{
+      currentTrainee=parseInt(sel.value);
+      renderView();
+      saveProgress();
+    });
+  }
+}
+
+function addTrainee(){
+  const name = prompt('Enter trainee name (Last, First M.I.):');
+  if(!name||!name.trim()) return;
+  const id = 'TRN-' + String(trainees.length+1).padStart(3,'0');
+  trainees.push({name:name.trim(),id,loStates:[0,0,0],actStates:LOS.map(lo=>lo.activities.map(()=>0)),dates:{started:{},finished:{}},notes:{}});
+  currentTrainee = trainees.length-1;
+  populateSelect();
+  document.getElementById('trainee-select').value = currentTrainee;
+  renderView();
+  saveProgress();
+}
+
+function saveProgress(){
+  DemoStore.set('progress-custom', { trainees, currentTrainee });
+}
+
+const _origRender = renderView;
+renderView = function(){
+  _origRender();
+  document.querySelectorAll('#trainee-view .notes-field, #trainee-view input[type=text]').forEach(el=>{
+    el.addEventListener('input', saveProgress);
+  });
+};
+
+const _cycleLO = cycleLOStatus;
+cycleLOStatus = function(li){ _cycleLO(li); saveProgress(); };
+const _cycleAct = cycleActivity;
+cycleActivity = function(li,ai){ _cycleAct(li,ai); saveProgress(); };
+
+(function restoreProgress(){
+  const saved = DemoStore.get('progress-custom');
+  if(saved?.trainees?.length){
+    trainees = saved.trainees;
+    currentTrainee = Math.min(saved.currentTrainee || 0, trainees.length - 1);
+  }
+})();
+
+populateSelect();
+renderView();
+</script>
+<script src="js/demo-shell.js"></script>
+</body>
+</html>

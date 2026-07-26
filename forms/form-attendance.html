@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Attendance Sheet — CSS NC II UC3</title>
+<style>
+:root{
+  --ground:#1A2332;--surface:#243043;--surf2:#2D3D52;
+  --text:#C8D6E5;--muted:#7A8FA6;--accent:#0079FF;--ok:#00C896;
+  --border:#304258;
+  --fd:"Trebuchet MS","Gill Sans MT",sans-serif;
+  --fb:"Segoe UI",system-ui,Arial,sans-serif;
+  --fm:"Consolas","Courier New",monospace;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--ground);color:var(--text);font-family:var(--fb);line-height:1.5}
+.page{max-width:920px;margin:0 auto;padding:2rem 2rem 3rem}
+
+.doc-header{text-align:center;border:2px solid var(--border);border-radius:8px;padding:1.25rem;margin-bottom:1.5rem;background:var(--surface)}
+.doc-header .agency{font-family:var(--fm);font-size:.62rem;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);margin-bottom:.3rem}
+.doc-header h1{font-family:var(--fd);font-size:1.2rem;font-weight:700;color:#fff;margin-bottom:.2rem}
+.doc-header .doc-sub{font-size:.82rem;color:var(--muted)}
+.info-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:.6rem;margin-top:.875rem}
+.info-field{display:flex;flex-direction:column;gap:.2rem}
+.info-field label{font-family:var(--fm);font-size:.58rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.info-field input{background:var(--surf2);border:1px solid var(--border);border-radius:4px;padding:.38rem .7rem;color:var(--text);font-family:var(--fb);font-size:.83rem;outline:none}
+.info-field input:focus{border-color:var(--accent)}
+.info-field.span2{grid-column:span 2}
+
+/* MAIN TABLE */
+.att-table{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--border);border-radius:7px;overflow:hidden;margin-bottom:1.5rem}
+.att-table thead th{background:var(--surf2);padding:.65rem .9rem;font-family:var(--fd);font-size:.78rem;font-weight:700;color:#fff;border-bottom:1px solid var(--border);text-align:center;white-space:nowrap}
+.att-table thead th.left{text-align:left}
+.att-table tbody tr:not(:last-child) td{border-bottom:1px solid var(--border)}
+.att-table tbody td{padding:0;vertical-align:middle;text-align:center}
+.att-table tbody td.num{font-family:var(--fm);font-size:.72rem;color:var(--muted);text-align:center;padding:.55rem .5rem}
+.att-table tbody td.name-cell{text-align:left;padding:.3rem .5rem}
+.att-table tbody input[type=text]{width:100%;background:transparent;border:none;padding:.55rem .5rem;color:var(--text);font-family:var(--fb);font-size:.84rem;outline:none;text-align:left}
+.att-table tbody input[type=text].center{text-align:center}
+.att-table tbody input[type=text]:focus{background:rgba(0,121,255,.06)}
+.att-table tbody tr:hover{background:rgba(255,255,255,.03)}
+.sig-cell{min-width:130px;border-left:1px solid var(--border);padding:0}
+.sig-cell input{text-align:left}
+
+/* COUNTERS */
+.summary-row{display:grid;grid-template-columns:repeat(4,1fr);gap:.75rem;margin-bottom:1.5rem}
+.sum-card{background:var(--surface);border:1px solid var(--border);border-radius:7px;padding:.875rem 1rem;display:flex;flex-direction:column;gap:.2rem}
+.sum-num{font-family:var(--fd);font-size:1.5rem;font-weight:700;color:#fff}
+.sum-label{font-family:var(--fm);font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+
+/* SIGNATURE */
+.sig-section{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-top:1rem}
+.sig-box{border-top:1px solid var(--border);padding-top:.5rem}
+.sig-label{font-family:var(--fm);font-size:.58rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+
+.print-bar{display:flex;justify-content:flex-end;gap:.75rem;margin-bottom:1.5rem}
+.btn-print{padding:.5rem 1.1rem;background:var(--accent);border:none;border-radius:5px;color:#fff;font-family:var(--fd);font-size:.83rem;font-weight:600;cursor:pointer}
+.btn-print:hover{opacity:.88}
+
+@media print{
+  input::placeholder,textarea::placeholder{color:transparent}
+  body{background:#fff;color:#000}
+  .print-bar,.summary-row{display:none}
+  .doc-header{background:#fff;border:2px solid #000}
+  .doc-header h1{color:#000}
+  .doc-header .agency,.doc-header .doc-sub,.info-field label,.sig-label,.att-table tbody td.num{color:#444}
+  .att-table{background:#fff;border:1px solid #ccc}
+  .att-table thead th{background:#f4f4f4;color:#000;border-color:#ccc}
+  .att-table tbody td,.att-table tbody input[type=text]{color:#000}
+  .att-table tbody tr:not(:last-child) td{border-bottom:1px solid #ccc}
+  .info-field input{background:#fff;border:1px solid #999;color:#000}
+  .sig-box{border-top:1px solid #000}
+  .sig-cell{border-left:1px solid #ccc}
+  .att-table tbody input[type=text]:focus{background:#fff}
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="print-bar">
+    <button class="btn-print" onclick="window.print()">Print Sheet</button>
+  </div>
+
+  <div class="doc-header">
+    <div class="agency">Technical Education and Skills Development Authority (TESDA)</div>
+    <h1>Training Attendance Sheet</h1>
+    <div class="doc-sub">Competency-Based Training Program</div>
+    <div class="info-grid">
+      <div class="info-field span2">
+        <label>Module / Unit of Competency</label>
+        <input type="text" value="UC3: Setting-up Computer Servers — Computer Systems Servicing NC II">
+      </div>
+      <div class="info-field">
+        <label>Session Date</label>
+        <input type="date">
+      </div>
+      <div class="info-field span2">
+        <label>Training Center / School</label>
+        <input type="text" placeholder="Name of training center">
+      </div>
+      <div class="info-field">
+        <label>Trainer</label>
+        <input type="text" value="John Micheal Acera">
+      </div>
+      <div class="info-field">
+        <label>Session Time (From)</label>
+        <input type="time">
+      </div>
+      <div class="info-field">
+        <label>Session Time (To)</label>
+        <input type="time">
+      </div>
+      <div class="info-field">
+        <label>Learning Outcome / Topic</label>
+        <input type="text" placeholder="e.g. CBT Orientation / LO1: Set-up User Access">
+      </div>
+    </div>
+  </div>
+
+  <div class="summary-row">
+    <div class="sum-card">
+      <div class="sum-num" id="cnt-enrolled">0</div>
+      <div class="sum-label">Trainees Enrolled</div>
+    </div>
+    <div class="sum-card">
+      <div class="sum-num" id="cnt-present">0</div>
+      <div class="sum-label">Present</div>
+    </div>
+    <div class="sum-card">
+      <div class="sum-num" id="cnt-absent">0</div>
+      <div class="sum-label">Absent</div>
+    </div>
+    <div class="sum-card">
+      <div class="sum-num" id="cnt-late">0</div>
+      <div class="sum-label">Late</div>
+    </div>
+  </div>
+
+  <table class="att-table">
+    <thead>
+      <tr>
+        <th style="width:3rem">No.</th>
+        <th class="left" style="width:25%">Name (Last, First, M.I.)</th>
+        <th style="width:18%">Signature</th>
+        <th style="width:10%">Time In</th>
+        <th style="width:10%">Time Out</th>
+        <th style="width:12%">Status</th>
+        <th class="left" style="width:22%">Remarks</th>
+      </tr>
+    </thead>
+    <tbody id="att-body">
+    </tbody>
+  </table>
+
+  <div style="background:var(--surface);border:1px solid var(--border);border-radius:7px;padding:1.1rem;margin-bottom:1.5rem">
+    <div style="font-family:var(--fd);font-size:.85rem;font-weight:700;color:#fff;margin-bottom:.875rem">Certifications</div>
+    <div class="sig-section">
+      <div class="sig-box">
+        <div style="height:2.75rem"></div>
+        <div class="sig-label">Trainer's Signature over Printed Name</div>
+      </div>
+      <div class="sig-box">
+        <div style="height:2.75rem"></div>
+        <div class="sig-label">Date / Time</div>
+      </div>
+      <div class="sig-box" style="margin-top:1rem">
+        <div style="height:2.75rem"></div>
+        <div class="sig-label">Program Supervisor / Assessor's Signature</div>
+      </div>
+      <div class="sig-box" style="margin-top:1rem">
+        <div style="height:2.75rem"></div>
+        <div class="sig-label">Date / Time</div>
+      </div>
+    </div>
+  </div>
+
+  <div style="text-align:center;font-family:var(--fm);font-size:.6rem;letter-spacing:.08em;color:var(--muted)">
+    TESDA TM1 COC 1 · Computer Systems Servicing NC II · UC3: Set-up Computer Servers · Trainer: John Micheal Acera
+  </div>
+
+</div>
+
+<script src="js/demo-store.js"></script>
+<script>
+const statusOptions = ['Present','Late','Absent','Excused'];
+const statusColors = {
+  Present:'rgba(0,200,150,.15)',
+  Late:'rgba(245,158,11,.15)',
+  Absent:'rgba(255,107,107,.15)',
+  Excused:'rgba(0,121,255,.12)'
+};
+
+function buildRow(n){
+  const tr = document.createElement('tr');
+  tr.innerHTML = `
+    <td class="num">${n}</td>
+    <td class="name-cell"><input type="text" placeholder="Last, First M.I." class="name-inp"></td>
+    <td class="sig-cell"><input type="text" style="width:100%;background:transparent;border:none;padding:.55rem .5rem;color:var(--text);font-family:var(--fb);font-size:.83rem;outline:none" placeholder=""></td>
+    <td><input type="text" class="center" style="width:100%;background:transparent;border:none;padding:.55rem .3rem;color:var(--text);font-family:var(--fb);font-size:.83rem;outline:none;text-align:center" placeholder="--:--"></td>
+    <td><input type="text" class="center" style="width:100%;background:transparent;border:none;padding:.55rem .3rem;color:var(--text);font-family:var(--fb);font-size:.83rem;outline:none;text-align:center" placeholder="--:--"></td>
+    <td class="status-cell" data-status="" style="cursor:pointer;font-family:'Consolas','Courier New',monospace;font-size:.75rem;text-align:center;padding:.55rem .3rem;user-select:none"></td>
+    <td class="name-cell"><input type="text" style="width:100%;background:transparent;border:none;padding:.55rem .5rem;color:var(--text);font-family:var(--fb);font-size:.83rem;outline:none" placeholder=""></td>
+  `;
+  const statusCell = tr.querySelector('.status-cell');
+  statusCell.addEventListener('click', () => cycleStatus(statusCell));
+  return tr;
+}
+
+function cycleStatus(cell){
+  const idx = statusOptions.indexOf(cell.dataset.status);
+  const next = statusOptions[(idx + 1) % statusOptions.length];
+  cell.dataset.status = next;
+  cell.textContent = next;
+  cell.style.color = next === 'Present' ? 'var(--ok)' : next === 'Absent' ? 'var(--danger)' : next === 'Late' ? 'var(--warn)' : 'var(--accent)';
+  cell.closest('tr').style.background = statusColors[next] || '';
+  updateCounts();
+}
+
+function updateCounts(){
+  const rows = document.querySelectorAll('#att-body tr');
+  let enrolled=0, present=0, absent=0, late=0;
+  rows.forEach(r => {
+    const nameInp = r.querySelector('.name-inp');
+    if(nameInp && nameInp.value.trim()) enrolled++;
+    const s = r.querySelector('.status-cell').dataset.status;
+    if(s === 'Present') present++;
+    else if(s === 'Absent') absent++;
+    else if(s === 'Late') late++;
+  });
+  document.getElementById('cnt-enrolled').textContent = enrolled;
+  document.getElementById('cnt-present').textContent = present;
+  document.getElementById('cnt-absent').textContent = absent;
+  document.getElementById('cnt-late').textContent = late;
+}
+
+const tbody = document.getElementById('att-body');
+for(let i=1;i<=20;i++) tbody.appendChild(buildRow(i));
+
+tbody.addEventListener('input', updateCounts);
+
+(function persistAttendance(){
+  const KEY = 'attendance-custom';
+  const metaInputs = document.querySelectorAll('.info-field input');
+
+  function serialize(){
+    return {
+      metaFields: [...metaInputs].map(i=>i.value),
+      rows: [...tbody.querySelectorAll('tr')].map(r=>{
+        const inputs = r.querySelectorAll('input');
+        return {
+          name: inputs[0]?.value || '',
+          sig: inputs[1]?.value || '',
+          timeIn: inputs[2]?.value || '',
+          timeOut: inputs[3]?.value || '',
+          remarks: inputs[4]?.value || '',
+          status: r.querySelector('.status-cell')?.dataset.status || ''
+        };
+      })
+    };
+  }
+
+  function applyStatus(cell, status){
+    if(!status) return;
+    cell.dataset.status = status;
+    cell.textContent = status;
+    cell.style.color = status === 'Present' ? 'var(--ok)' : status === 'Absent' ? 'var(--danger)' : status === 'Late' ? 'var(--warn)' : 'var(--accent)';
+    cell.closest('tr').style.background = statusColors[status] || '';
+  }
+
+  const saved = DemoStore.get(KEY);
+  if(saved){
+    if(saved.metaFields) metaInputs.forEach((inp,i)=>{ if(saved.metaFields[i]!=null) inp.value = saved.metaFields[i]; });
+    if(Array.isArray(saved.rows)){
+      [...tbody.querySelectorAll('tr')].forEach((r,i)=>{
+        const row = saved.rows[i];
+        if(!row) return;
+        const inputs = r.querySelectorAll('input');
+        if(inputs[0]) inputs[0].value = row.name || '';
+        if(inputs[1]) inputs[1].value = row.sig || '';
+        if(inputs[2]) inputs[2].value = row.timeIn || '';
+        if(inputs[3]) inputs[3].value = row.timeOut || '';
+        if(inputs[4]) inputs[4].value = row.remarks || '';
+        applyStatus(r.querySelector('.status-cell'), row.status);
+      });
+    }
+    updateCounts();
+  }
+
+  function save(){ DemoStore.set(KEY, serialize()); }
+  const _cycle = cycleStatus;
+  cycleStatus = function(cell){ _cycle(cell); save(); };
+  tbody.addEventListener('input', save);
+  metaInputs.forEach(inp => inp.addEventListener('input', save));
+})();
+</script>
+<script src="js/demo-shell.js"></script>
+</body>
+</html>

@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Achievement Chart — CSS NC II UC3</title>
+<style>
+:root{
+  --ground:#1A2332;--surface:#243043;--surf2:#2D3D52;
+  --text:#C8D6E5;--muted:#7A8FA6;--accent:#0079FF;--ok:#00C896;
+  --border:#304258;--danger:#FF6B6B;--warn:#F59E0B;
+  --fd:"Trebuchet MS","Gill Sans MT",sans-serif;
+  --fb:"Segoe UI",system-ui,Arial,sans-serif;
+  --fm:"Consolas","Courier New",monospace;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--ground);color:var(--text);font-family:var(--fb);line-height:1.5}
+.page{max-width:1000px;margin:0 auto;padding:2rem 2rem 3rem}
+
+.doc-header{text-align:center;border:2px solid var(--border);border-radius:8px;padding:1.25rem;margin-bottom:1.5rem;background:var(--surface)}
+.doc-header .agency{font-family:var(--fm);font-size:.62rem;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);margin-bottom:.3rem}
+.doc-header h1{font-family:var(--fd);font-size:1.2rem;font-weight:700;color:#fff;margin-bottom:.2rem}
+.doc-header .doc-sub{font-size:.82rem;color:var(--muted)}
+.info-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:.6rem;margin-top:.875rem}
+.info-field{display:flex;flex-direction:column;gap:.2rem}
+.info-field label{font-family:var(--fm);font-size:.58rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.info-field input{background:var(--surf2);border:1px solid var(--border);border-radius:4px;padding:.38rem .7rem;color:var(--text);font-family:var(--fb);font-size:.83rem;outline:none}
+.info-field input:focus{border-color:var(--accent)}
+.info-field.span2{grid-column:span 2}
+
+/* LEGEND + CONTROLS */
+.controls-bar{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;margin-bottom:1.25rem}
+.legend-items{display:flex;gap:.5rem;flex-wrap:wrap}
+.leg-chip{display:flex;align-items:center;gap:.35rem;padding:.28rem .6rem;border-radius:12px;font-family:var(--fm);font-size:.74rem}
+.leg-c{background:rgba(0,200,150,.12);border:1px solid rgba(0,200,150,.3);color:var(--ok)}
+.leg-nyc{background:rgba(255,107,107,.10);border:1px solid rgba(255,107,107,.3);color:var(--danger)}
+.leg-ip{background:rgba(245,158,11,.10);border:1px solid rgba(245,158,11,.3);color:var(--warn)}
+.leg-blank{background:rgba(255,255,255,.05);border:1px solid var(--border);color:var(--muted)}
+.hint-txt{font-size:.75rem;color:var(--muted);margin-left:.25rem}
+
+/* ACHIEVEMENT TABLE */
+.achv-wrap{overflow-x:auto;margin-bottom:1.5rem}
+.achv-table{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--border);border-radius:7px;overflow:hidden}
+.achv-table thead tr.lo-header th{background:var(--surf2);padding:.55rem .65rem;font-family:var(--fd);font-size:.78rem;font-weight:700;color:#fff;border-bottom:1px solid var(--border);border-right:1px solid var(--border);text-align:center}
+.achv-table thead tr.lo-header th.name-th{text-align:left;min-width:160px}
+.achv-table thead tr.lo-sub th{background:rgba(0,121,255,.07);padding:.45rem .5rem;font-family:var(--fm);font-size:.66rem;letter-spacing:.07em;text-transform:uppercase;color:var(--accent);border-bottom:1px solid var(--border);border-right:1px solid var(--border);text-align:center;white-space:nowrap}
+.achv-table thead tr.lo-sub th.name-sub{text-align:left;font-family:var(--fd);font-size:.7rem;color:var(--muted);text-transform:none;letter-spacing:0}
+.achv-table tbody tr:not(:last-child) td{border-bottom:1px solid var(--border)}
+.achv-table tbody td{padding:.5rem .6rem;vertical-align:middle;border-right:1px solid var(--border);text-align:center}
+.achv-table tbody td.name-td{text-align:left;font-size:.84rem;font-weight:500}
+.achv-table tbody td.name-td input{width:100%;background:transparent;border:none;color:var(--text);font-family:var(--fb);font-size:.84rem;outline:none}
+.achv-table tbody td.name-td input:focus{background:rgba(0,121,255,.05)}
+.achv-table tbody tr:hover{background:rgba(255,255,255,.02)}
+.achv-table tfoot td{background:var(--surf2);padding:.55rem .6rem;font-family:var(--fm);font-size:.72rem;border-top:2px solid var(--border);border-right:1px solid var(--border);text-align:center}
+.achv-table tfoot td.foot-label{text-align:left;color:var(--muted)}
+
+/* CELL STATUS CHIP */
+.cell-status{display:inline-block;min-width:52px;padding:.25rem .4rem;border-radius:8px;font-family:var(--fm);font-size:.72rem;font-weight:700;cursor:pointer;user-select:none;transition:all .15s;letter-spacing:.04em}
+.cs-blank{background:rgba(255,255,255,.04);border:1px dashed var(--border);color:var(--muted)}
+.cs-c{background:rgba(0,200,150,.14);border:1px solid rgba(0,200,150,.4);color:var(--ok)}
+.cs-nyc{background:rgba(255,107,107,.12);border:1px solid rgba(255,107,107,.35);color:var(--danger)}
+.cs-ip{background:rgba(245,158,11,.10);border:1px solid rgba(245,158,11,.3);color:var(--warn)}
+
+/* DATE ROW */
+.achv-table tbody td.date-cell input{width:90px;background:transparent;border:none;color:var(--muted);font-family:var(--fm);font-size:.7rem;outline:none;text-align:center}
+.achv-table tbody td.date-cell input:focus{background:rgba(0,121,255,.06);color:var(--text)}
+
+/* STATS */
+.stats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.75rem;margin-bottom:1.5rem}
+.stat-card{background:var(--surface);border:1px solid var(--border);border-radius:7px;padding:.875rem 1rem}
+.stat-card-title{font-family:var(--fd);font-size:.82rem;font-weight:700;color:#fff;margin-bottom:.5rem}
+.lo-bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:.3rem}
+.lo-bar-label{font-family:var(--fm);font-size:.7rem;color:var(--muted)}
+.lo-bar-val{font-family:var(--fm);font-size:.72rem;font-weight:700}
+.progress-bar-bg{background:var(--surf2);border-radius:4px;height:6px;margin-top:.2rem;overflow:hidden}
+.progress-bar-fill{height:100%;border-radius:4px;background:var(--ok);transition:width .4s}
+
+.print-bar{display:flex;justify-content:flex-end;gap:.75rem;margin-bottom:1.5rem}
+.btn-print{padding:.5rem 1.1rem;background:var(--accent);border:none;border-radius:5px;color:#fff;font-family:var(--fd);font-size:.83rem;font-weight:600;cursor:pointer}
+.btn-print:hover{opacity:.88}
+
+@media print{
+  input::placeholder,textarea::placeholder{color:transparent}
+  body{background:#fff;color:#000}
+  .print-bar,.controls-bar,.stats-grid{display:none}
+  .doc-header{background:#fff;border:2px solid #000}
+  .doc-header h1{color:#000}
+  .doc-header .agency,.doc-header .doc-sub,.info-field label{color:#444}
+  .achv-table{background:#fff;border:1px solid #ccc}
+  .achv-table thead tr.lo-header th{background:#f4f4f4;color:#000;border-color:#ccc}
+  .achv-table thead tr.lo-sub th{background:#ebebeb;color:#333;border-color:#ccc}
+  .achv-table tbody td{border-color:#ccc}
+  .achv-table tbody td.name-td,.achv-table tbody td.name-td input{color:#000}
+  .achv-table tfoot td{background:#f4f4f4;color:#000;border-color:#ccc}
+  .cell-status{border:1px solid #999 !important;background:#fff !important;color:#000 !important}
+  .cs-c::after{content:" ✓"}
+  .cs-nyc::after{content:" ✗"}
+  .info-field input{background:#fff;border:1px solid #999;color:#000}
+  .date-cell input{color:#000}
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="print-bar">
+    <button class="btn-print" onclick="window.print()">Print Chart</button>
+  </div>
+
+  <div class="doc-header">
+    <div class="agency">Technical Education and Skills Development Authority (TESDA)</div>
+    <h1>Achievement Chart</h1>
+    <div class="doc-sub">Trainee Competency Achievement Record — CSS NC II UC3</div>
+    <div class="info-grid">
+      <div class="info-field span2">
+        <label>Module / Unit of Competency</label>
+        <input type="text" value="UC3: Setting-up Computer Servers — Computer Systems Servicing NC II">
+      </div>
+      <div class="info-field">
+        <label>Training Period</label>
+        <input type="text" placeholder="e.g. June – August 2026">
+      </div>
+      <div class="info-field">
+        <label>Trainer</label>
+        <input type="text" value="John Micheal Acera">
+      </div>
+      <div class="info-field">
+        <label>Training Center</label>
+        <input type="text" placeholder="Name of institution">
+      </div>
+      <div class="info-field">
+        <label>Date Accomplished</label>
+        <input type="date">
+      </div>
+    </div>
+  </div>
+
+  <div class="controls-bar">
+    <div class="legend-items">
+      <span class="leg-chip leg-c">C — Competent</span>
+      <span class="leg-chip leg-nyc">NYC — Not Yet Competent</span>
+      <span class="leg-chip leg-ip">IP — In Progress</span>
+      <span class="leg-chip leg-blank">— Not Started</span>
+    </div>
+    <span class="hint-txt">Click any cell to cycle its status</span>
+  </div>
+
+  <div id="stats-grid" class="stats-grid"></div>
+
+  <div class="achv-wrap">
+    <table class="achv-table">
+      <thead>
+        <tr class="lo-header">
+          <th class="name-th" rowspan="2">Trainee Name</th>
+          <th colspan="3">LO 1: Set-up User Access <span style="font-weight:400;font-size:.72rem;color:var(--muted)">(9.5 hrs)</span></th>
+          <th colspan="4">LO 2: Configure Network Services <span style="font-weight:400;font-size:.72rem;color:var(--muted)">(12 hrs)</span></th>
+          <th colspan="3">LO 3: Testing, Docs &amp; Pre-deployment <span style="font-weight:400;font-size:.72rem;color:var(--muted)">(11.5 hrs)</span></th>
+          <th rowspan="2" style="min-width:80px">Overall Result</th>
+        </tr>
+        <tr class="lo-sub">
+          <th class="name-sub">User Accounts &amp; Access</th>
+          <th class="name-sub">Permissions &amp; Config</th>
+          <th class="name-sub">Security Checks</th>
+          <th class="name-sub">Server Verification</th>
+          <th class="name-sub">Network Config</th>
+          <th class="name-sub">Service Testing</th>
+          <th class="name-sub">Troubleshooting</th>
+          <th class="name-sub">Documentation</th>
+          <th class="name-sub">Pre-deployment</th>
+          <th class="name-sub">Handover</th>
+        </tr>
+      </thead>
+      <tbody id="achv-body">
+      </tbody>
+      <tfoot id="achv-foot">
+      </tfoot>
+    </table>
+  </div>
+
+  <div style="background:var(--surface);border:1px solid var(--border);border-radius:7px;padding:1.1rem;margin-bottom:1.5rem">
+    <div style="font-family:var(--fd);font-size:.85rem;font-weight:700;color:#fff;margin-bottom:.875rem">Certification</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem">
+      <div style="border-top:1px solid var(--border);padding-top:.5rem">
+        <div style="height:2.75rem"></div>
+        <div style="font-family:var(--fm);font-size:.58rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)">Trainer's Signature over Printed Name</div>
+      </div>
+      <div style="border-top:1px solid var(--border);padding-top:.5rem">
+        <div style="height:2.75rem"></div>
+        <div style="font-family:var(--fm);font-size:.58rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)">Date</div>
+      </div>
+    </div>
+  </div>
+
+  <div style="text-align:center;font-family:var(--fm);font-size:.6rem;letter-spacing:.08em;color:var(--muted)">
+    TESDA TM1 COC 1 · Computer Systems Servicing NC II · UC3: Set-up Computer Servers · Trainer: John Micheal Acera
+  </div>
+
+</div>
+
+<script src="js/demo-store.js"></script>
+<script>
+const NUM_TRAINEES = 15;
+const NUM_TASKS = 10;
+const STATES = ['—', 'IP', 'NYC', 'C'];
+const STATE_CLASS = {'—':'cs-blank','IP':'cs-ip','NYC':'cs-nyc','C':'cs-c'};
+const STATE_COLOR = {'—':'var(--muted)','IP':'var(--warn)','NYC':'var(--danger)','C':'var(--ok)'};
+
+const LO_SPANS = [3, 4, 3];
+const LO_LABELS = ['LO 1','LO 2','LO 3'];
+
+const matrix = Array.from({length:NUM_TRAINEES}, () => Array(NUM_TASKS).fill(0));
+
+function cycleCell(el, row, col){
+  matrix[row][col] = (matrix[row][col] + 1) % STATES.length;
+  const s = STATES[matrix[row][col]];
+  el.textContent = s;
+  el.className = 'cell-status ' + STATE_CLASS[s];
+  el.style.color = STATE_COLOR[s];
+  updateStats();
+}
+
+function buildBody(){
+  const tbody = document.getElementById('achv-body');
+  for(let r=0;r<NUM_TRAINEES;r++){
+    const tr = document.createElement('tr');
+    const nameTd = document.createElement('td');
+    nameTd.className = 'name-td';
+    const nameInp = document.createElement('input');
+    nameInp.type = 'text';
+    nameInp.placeholder = `Trainee ${r+1} — Last, First M.I.`;
+    nameTd.appendChild(nameInp);
+    tr.appendChild(nameTd);
+    for(let c=0;c<NUM_TASKS;c++){
+      const td = document.createElement('td');
+      const chip = document.createElement('span');
+      chip.className = 'cell-status cs-blank';
+      chip.textContent = '—';
+      chip.dataset.row = r;
+      chip.dataset.col = c;
+      chip.addEventListener('click', () => cycleCell(chip, r, c));
+      td.appendChild(chip);
+      tr.appendChild(td);
+    }
+    // Overall result cell
+    const overallTd = document.createElement('td');
+    overallTd.id = `overall-${r}`;
+    overallTd.style.fontFamily = 'var(--fm)';
+    overallTd.style.fontSize = '.72rem';
+    overallTd.style.color = 'var(--muted)';
+    overallTd.textContent = '—';
+    tr.appendChild(overallTd);
+    tbody.appendChild(tr);
+  }
+}
+
+function updateStats(){
+  // Per-LO stats
+  let loStarts = [0,3,7];
+  const loData = LO_SPANS.map((span,li) => {
+    let total=0,comp=0;
+    for(let r=0;r<NUM_TRAINEES;r++){
+      for(let c=loStarts[li];c<loStarts[li]+span;c++){
+        if(matrix[r][c]>0) total++;
+        if(STATES[matrix[r][c]]==='C') comp++;
+      }
+    }
+    return {span,comp,total};
+  });
+
+  // Update stats grid
+  const grid = document.getElementById('stats-grid');
+  grid.innerHTML = '';
+  loData.forEach((d,i) => {
+    const pct = d.total > 0 ? Math.round(d.comp/d.total*100) : 0;
+    const card = document.createElement('div');
+    card.className = 'stat-card';
+    card.innerHTML = `
+      <div class="stat-card-title">${LO_LABELS[i]}: ${i===0?'Set-up User Access':i===1?'Configure Network Services':'Testing & Documentation'}</div>
+      <div class="lo-bar"><span class="lo-bar-label">Competent</span><span class="lo-bar-val" style="color:var(--ok)">${d.comp}</span></div>
+      <div class="progress-bar-bg"><div class="progress-bar-fill" style="width:${pct}%"></div></div>
+      <div class="lo-bar" style="margin-top:.4rem"><span class="lo-bar-label">Coverage</span><span class="lo-bar-val" style="color:var(--muted)">${d.total} / ${NUM_TRAINEES*d.span}</span></div>
+    `;
+    grid.appendChild(card);
+  });
+
+  // Update overall column
+  for(let r=0;r<NUM_TRAINEES;r++){
+    const row = matrix[r];
+    const allC = row.every(v => STATES[v]==='C');
+    const anyNYC = row.some(v => STATES[v]==='NYC');
+    const anyFilled = row.some(v => v>0);
+    const cell = document.getElementById(`overall-${r}`);
+    if(!anyFilled){cell.textContent='—';cell.style.color='var(--muted)';}
+    else if(allC){cell.textContent='C';cell.style.color='var(--ok)';cell.style.fontWeight='700';}
+    else if(anyNYC){cell.textContent='NYC';cell.style.color='var(--danger)';}
+    else{cell.textContent='IP';cell.style.color='var(--warn)';}
+  }
+}
+
+buildBody();
+updateStats();
+
+(function persistAchievement(){
+  const KEY = 'achievement-custom';
+  const metaInputs = document.querySelectorAll('.info-field input');
+  const saved = DemoStore.get(KEY);
+  if(saved){
+    if(Array.isArray(saved.matrix)){
+      saved.matrix.forEach((row,r)=>{
+        if(!matrix[r]) return;
+        row.forEach((v,c)=>{
+          matrix[r][c] = v;
+          const chip = document.querySelector(`.cell-status[data-row="${r}"][data-col="${c}"]`);
+          if(!chip) return;
+          const s = STATES[v] || '—';
+          chip.textContent = s;
+          chip.className = 'cell-status ' + STATE_CLASS[s];
+          chip.style.color = STATE_COLOR[s];
+        });
+      });
+    }
+    if(Array.isArray(saved.names)){
+      document.querySelectorAll('#achv-body .name-td input').forEach((inp,i)=>{
+        if(saved.names[i] != null) inp.value = saved.names[i];
+      });
+    }
+    if(saved.metaFields){
+      metaInputs.forEach((inp,i)=>{ if(saved.metaFields[i] != null) inp.value = saved.metaFields[i]; });
+    }
+    updateStats();
+  }
+
+  function save(){
+    const names = [...document.querySelectorAll('#achv-body .name-td input')].map(i=>i.value);
+    DemoStore.set(KEY, {
+      matrix: matrix.map(r=>r.slice()),
+      names,
+      metaFields: [...metaInputs].map(i=>i.value)
+    });
+  }
+
+  const _cycle = cycleCell;
+  cycleCell = function(el, row, col){ _cycle(el, row, col); save(); };
+  document.getElementById('achv-body').addEventListener('input', save);
+  metaInputs.forEach(inp => inp.addEventListener('input', save));
+})();
+</script>
+<script src="js/demo-shell.js"></script>
+</body>
+</html>

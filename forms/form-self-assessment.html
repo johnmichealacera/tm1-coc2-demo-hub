@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Self-Assessment Check — CSS NC II UC3</title>
+<style>
+:root{
+  --ground:#1A2332;--surface:#243043;--surf2:#2D3D52;
+  --text:#C8D6E5;--muted:#7A8FA6;--accent:#0079FF;--ok:#00C896;
+  --border:#304258;--danger:#FF6B6B;--warn:#F59E0B;
+  --fd:"Trebuchet MS","Gill Sans MT",sans-serif;
+  --fb:"Segoe UI",system-ui,Arial,sans-serif;
+  --fm:"Consolas","Courier New",monospace;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--ground);color:var(--text);font-family:var(--fb);line-height:1.5}
+.page{max-width:900px;margin:0 auto;padding:2rem 2rem 3rem}
+
+.doc-header{text-align:center;border:2px solid var(--border);border-radius:8px;padding:1.25rem;margin-bottom:1.5rem;background:var(--surface)}
+.doc-header .agency{font-family:var(--fm);font-size:.62rem;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);margin-bottom:.3rem}
+.doc-header h1{font-family:var(--fd);font-size:1.2rem;font-weight:700;color:#fff;margin-bottom:.2rem}
+.doc-header .doc-sub{font-size:.82rem;color:var(--muted)}
+.info-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:.6rem;margin-top:.875rem}
+.info-field{display:flex;flex-direction:column;gap:.2rem}
+.info-field label{font-family:var(--fm);font-size:.58rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.info-field input{background:var(--surf2);border:1px solid var(--border);border-radius:4px;padding:.38rem .7rem;color:var(--text);font-family:var(--fb);font-size:.83rem;outline:none}
+.info-field input:focus{border-color:var(--accent)}
+.info-field.span2{grid-column:span 2}
+
+.instr{background:rgba(0,121,255,.08);border:1px solid rgba(0,121,255,.25);border-radius:6px;padding:.875rem 1.1rem;margin-bottom:1.5rem;font-size:.82rem;color:var(--text)}
+.instr strong{color:var(--accent)}
+
+/* PROGRESS SUMMARY */
+.progress-bar-section{background:var(--surface);border:1px solid var(--border);border-radius:7px;padding:1rem 1.25rem;margin-bottom:1.5rem;display:flex;align-items:center;gap:1.5rem;flex-wrap:wrap}
+.prog-title{font-family:var(--fd);font-size:.85rem;font-weight:700;color:#fff;white-space:nowrap}
+.prog-bars{flex:1;display:flex;flex-direction:column;gap:.4rem;min-width:200px}
+.prog-row{display:flex;align-items:center;gap:.75rem}
+.prog-label{font-family:var(--fm);font-size:.67rem;color:var(--muted);width:4.5rem;text-align:right;white-space:nowrap}
+.prog-bg{flex:1;background:var(--surf2);border-radius:4px;height:8px;overflow:hidden}
+.prog-fill{height:100%;border-radius:4px;transition:width .4s ease}
+.prog-pct{font-family:var(--fm);font-size:.68rem;color:var(--muted);min-width:3rem;text-align:right}
+.prog-count{font-family:var(--fm);font-size:.75rem;color:var(--text);text-align:center;line-height:1.2}
+.prog-count span{font-family:var(--fd);font-size:1.4rem;font-weight:700;color:#fff;display:block}
+
+/* LO SECTION */
+.lo-section{margin-bottom:1.5rem;background:var(--surface);border:1px solid var(--border);border-radius:8px;overflow:hidden}
+.lo-header{padding:.75rem 1.1rem;background:var(--surf2);border-bottom:1px solid var(--border);display:flex;align-items:center;gap:.75rem}
+.lo-badge{padding:.2rem .6rem;border-radius:10px;font-family:var(--fm);font-size:.7rem;font-weight:700}
+.lo1-c{background:rgba(0,121,255,.18);color:var(--accent)}
+.lo2-c{background:rgba(0,200,150,.15);color:var(--ok)}
+.lo3-c{background:rgba(245,158,11,.15);color:var(--warn)}
+.lo-title{font-family:var(--fd);font-size:.95rem;font-weight:700;color:#fff;flex:1}
+.lo-hrs{font-family:var(--fm);font-size:.7rem;color:var(--muted)}
+.lo-mini-bar{margin-left:auto;display:flex;align-items:center;gap:.5rem}
+.lo-mini-pct{font-family:var(--fm);font-size:.72rem;color:var(--muted)}
+
+/* COMPETENCY TABLE */
+.comp-table{width:100%;border-collapse:collapse}
+.comp-table thead th{padding:.5rem .9rem;font-family:var(--fm);font-size:.65rem;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);border-bottom:1px solid var(--border);background:rgba(0,121,255,.04);text-align:left}
+.comp-table thead th.center{text-align:center;width:6rem}
+.comp-table tbody tr:not(:last-child) td{border-bottom:1px solid var(--border)}
+.comp-table tbody td{padding:.65rem .9rem;font-size:.83rem;color:var(--text);vertical-align:middle}
+.comp-table tbody td.center{text-align:center}
+.comp-table tbody tr:hover{background:rgba(255,255,255,.025)}
+.item-num{font-family:var(--fm);font-size:.7rem;color:var(--muted);margin-right:.4rem}
+
+/* YES/NO TOGGLE */
+.yn-group{display:flex;gap:.35rem;justify-content:center}
+.yn-btn{padding:.25rem .7rem;border-radius:12px;border:1px solid var(--border);font-family:var(--fm);font-size:.74rem;font-weight:700;cursor:pointer;transition:all .15s;user-select:none;background:transparent;color:var(--muted)}
+.yn-btn:hover{border-color:var(--accent)}
+.yn-yes.active{background:rgba(0,200,150,.15);border-color:rgba(0,200,150,.4);color:var(--ok)}
+.yn-no.active{background:rgba(255,107,107,.12);border-color:rgba(255,107,107,.35);color:var(--danger)}
+
+/* EVIDENCE FIELD */
+.evidence-input{width:100%;background:var(--surf2);border:1px solid var(--border);border-radius:4px;padding:.35rem .5rem;color:var(--text);font-family:var(--fb);font-size:.79rem;outline:none}
+.evidence-input:focus{border-color:var(--accent)}
+.evidence-input::placeholder{color:var(--muted)}
+
+/* RESULT ROW */
+.result-section{background:var(--surface);border:1px solid var(--border);border-radius:7px;padding:1.1rem 1.25rem;margin-bottom:1.5rem}
+.result-title{font-family:var(--fd);font-size:.85rem;font-weight:700;color:#fff;margin-bottom:.875rem}
+.result-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.75rem;margin-bottom:.875rem}
+.result-card{background:var(--surf2);border-radius:6px;padding:.75rem 1rem;display:flex;flex-direction:column;gap:.2rem}
+.result-num{font-family:var(--fd);font-size:1.5rem;font-weight:700}
+.result-label{font-family:var(--fm);font-size:.62rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.result-sub{font-size:.76rem;color:var(--muted)}
+.recommendation{display:flex;align-items:flex-start;gap:.75rem;padding:.875rem;background:rgba(0,121,255,.06);border:1px solid rgba(0,121,255,.2);border-radius:6px}
+.rec-icon{font-size:1.25rem;flex-shrink:0;margin-top:.1rem}
+.rec-text{font-size:.83rem;color:var(--text);line-height:1.5}
+.rec-text strong{color:var(--accent)}
+
+/* SIG */
+.sig-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-top:1rem}
+.sig-box{border-top:1px solid var(--border);padding-top:.5rem}
+.sig-label{font-family:var(--fm);font-size:.58rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+
+.print-bar{display:flex;justify-content:flex-end;gap:.75rem;margin-bottom:1.5rem}
+.btn-reset{padding:.5rem 1rem;background:none;border:1px solid var(--border);border-radius:5px;color:var(--muted);font-family:var(--fd);font-size:.83rem;cursor:pointer}
+.btn-reset:hover{border-color:var(--accent);color:var(--accent)}
+.btn-print{padding:.5rem 1.1rem;background:var(--accent);border:none;border-radius:5px;color:#fff;font-family:var(--fd);font-size:.83rem;font-weight:600;cursor:pointer}
+.btn-print:hover{opacity:.88}
+
+@media print{
+  input::placeholder,textarea::placeholder{color:transparent}
+  body{background:#fff;color:#000}
+  .print-bar,.progress-bar-section{display:none}
+  .doc-header{background:#fff;border:2px solid #000}
+  .doc-header h1,.lo-title,.result-title,.result-card{color:#000}
+  .doc-header .agency,.doc-header .doc-sub,.info-field label,.lo-hrs,.item-num,.sig-label,.result-label,.result-sub{color:#444}
+  .lo-section,.result-section{background:#fff;border:1px solid #ccc}
+  .lo-header,.result-card{background:#f4f4f4;border:1px solid #ccc}
+  .comp-table thead th{background:#e8e8e8;color:#333}
+  .comp-table tbody td{color:#000}
+  .comp-table tbody tr:not(:last-child) td{border-color:#ccc}
+  .yn-btn{border:1px solid #999;color:#000;background:#fff}
+  .yn-btn.active.yn-yes::after{content:" ✓"}
+  .yn-btn.active.yn-no::after{content:" ✗"}
+  .evidence-input{background:#fff;border:1px solid #999;color:#000}
+  .info-field input{background:#fff;border:1px solid #999;color:#000}
+  .sig-box{border-top:1px solid #000}
+  .recommendation{background:#fff;border:1px solid #ccc}
+  .rec-text{color:#000}
+  .lo-badge{background:#f4f4f4;color:#000}
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="print-bar">
+    <button class="btn-reset" onclick="resetAll()">Reset All</button>
+    <button class="btn-print" onclick="window.print()">Print Form</button>
+  </div>
+
+  <div class="doc-header">
+    <div class="agency">Technical Education and Skills Development Authority (TESDA)</div>
+    <h1>Self-Assessment Check — Form 1.1</h1>
+    <div class="doc-sub">Can I...? Competency Self-Evaluation — Computer Systems Servicing NC II</div>
+    <div class="info-grid">
+      <div class="info-field span2">
+        <label>Unit of Competency</label>
+        <input type="text" value="UC3: Setting-up Computer Servers — ELC724333">
+      </div>
+      <div class="info-field">
+        <label>Date</label>
+        <input type="date">
+      </div>
+      <div class="info-field">
+        <label>Trainee Name</label>
+        <input type="text" placeholder="Last, First M.I.">
+      </div>
+      <div class="info-field">
+        <label>Trainee ID</label>
+        <input type="text" placeholder="TRN-XXX">
+      </div>
+      <div class="info-field">
+        <label>Trainer</label>
+        <input type="text" value="John Micheal Acera">
+      </div>
+    </div>
+  </div>
+
+  <div class="instr">
+    <strong>Instructions:</strong> For each competency listed below, honestly assess whether you can currently perform the task. Click <strong>YES</strong> if you can perform it independently and correctly, or <strong>NO</strong> if you cannot perform it yet or are not confident. In the Evidence column, write any relevant experience, certification, or proof of your ability. This form determines your entry point into the training program.
+  </div>
+
+  <!-- PROGRESS SUMMARY -->
+  <div class="progress-bar-section">
+    <div class="prog-title">Self-Assessment Progress</div>
+    <div class="prog-bars">
+      <div class="prog-row">
+        <span class="prog-label">LO 1</span>
+        <div class="prog-bg"><div class="prog-fill" id="bar-lo1" style="width:0%;background:var(--accent)"></div></div>
+        <span class="prog-pct" id="pct-lo1">0%</span>
+      </div>
+      <div class="prog-row">
+        <span class="prog-label">LO 2</span>
+        <div class="prog-bg"><div class="prog-fill" id="bar-lo2" style="width:0%;background:var(--ok)"></div></div>
+        <span class="prog-pct" id="pct-lo2">0%</span>
+      </div>
+      <div class="prog-row">
+        <span class="prog-label">LO 3</span>
+        <div class="prog-bg"><div class="prog-fill" id="bar-lo3" style="width:0%;background:var(--warn)"></div></div>
+        <span class="prog-pct" id="pct-lo3">0%</span>
+      </div>
+    </div>
+    <div class="prog-count"><span id="cnt-yes">0</span>YES</div>
+    <div class="prog-count"><span id="cnt-no">0</span>NO</div>
+    <div class="prog-count"><span id="cnt-total">0</span>Answered</div>
+  </div>
+
+  <!-- LO 1 -->
+  <div class="lo-section">
+    <div class="lo-header">
+      <span class="lo-badge lo1-c">LO 1</span>
+      <span class="lo-title">Set-up User Access</span>
+      <span class="lo-hrs">9.5 hours</span>
+    </div>
+    <table class="comp-table">
+      <thead>
+        <tr>
+          <th>CAN I...</th>
+          <th class="center">YES</th>
+          <th class="center">NO</th>
+          <th>Evidence / Proof of Competency</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="item-num">1.1</span>Identify and explain the different types of user accounts (local, domain, admin, standard) and their corresponding access levels in a server environment?</td>
+          <td class="center"><div class="yn-group"><button class="yn-btn yn-yes" onclick="toggle(this,'yes','lo1','0')">YES</button></div></td>
+          <td class="center"><div class="yn-group"><button class="yn-btn yn-no" onclick="toggle(this,'no','lo1','0')">NO</button></div></td>
+          <td><input type="text" class="evidence-input" placeholder="e.g. Configured in OJT, NC II training, self-study..."></td>
+        </tr>
+        <tr>
+          <td><span class="item-num">1.2</span>Create and configure user accounts and user groups on a Windows Server operating system following organizational policies?</td>
+          <td class="center"><div class="yn-group"><button class="yn-btn yn-yes" onclick="toggle(this,'yes','lo1','1')">YES</button></div></td>
+          <td class="center"><div class="yn-group"><button class="yn-btn yn-no" onclick="toggle(this,'no','lo1','1')">NO</button></div></td>
+          <td><input type="text" class="evidence-input" placeholder=""></td>
+        </tr>
+        <tr>
+          <td><span class="item-num">1.3</span>Assign and manage permissions (read, write, execute, full control) to users, groups, and shared resources?</td>
+          <td class="center"><div class="yn-group"><button class="yn-btn yn-yes" onclick="toggle(this,'yes','lo1','2')">YES</button></div></td>
+          <td class="center"><div class="yn-group"><button class="yn-btn yn-no" onclick="toggle(this,'no','lo1','2')">NO</button></div></td>
+          <td><input type="text" class="evidence-input" placeholder=""></td>
+        </tr>
+        <tr>
+          <td><span class="item-num">1.4</span>Perform security checks on user access configurations to verify proper implementation of access control policies?</td>
+          <td class="center"><div class="yn-group"><button class="yn-btn yn-yes" onclick="toggle(this,'yes','lo1','3')">YES</button></div></td>
+          <td class="center"><div class="yn-group"><button class="yn-btn yn-no" onclick="toggle(this,'no','lo1','3')">NO</button></div></td>
+          <td><input type="text" class="evidence-input" placeholder=""></td>
+        </tr>
+        <tr>
+          <td><span class="item-num">1.5</span>Document user account settings, group memberships, and access rights following standard documentation procedures?</td>
+          <td class="center"><div class="yn-group"><button class="yn-btn yn-yes" onclick="toggle(this,'yes','lo1','4')">YES</button></div></td>
+          <td class="center"><div class="yn-group"><button class="yn-btn yn-no" onclick="toggle(this,'no','lo1','4')">NO</button></div></td>
+          <td><input type="text" class="evidence-input" placeholder=""></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- LO 2 -->
+  <div class="lo-section">
+    <div class="lo-header">
+      <span class="lo-badge lo2-c">LO 2</span>
+      <span class="lo-title">Configure Network Services</span>
+      <span class="lo-hrs">12 hours</span>
+    </div>
+    <table class="comp-table">
+      <thead>
+        <tr>
+          <th>CAN I...</th>
+          <th class="center">YES</th>
+          <th class="center">NO</th>
+          <th>Evidence / Proof of Competency</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="item-num">2.1</span>Verify server routine operations and check module installation requirements before beginning network service configuration?</td>
+          <td class="center"><div class="yn-group"><button class="yn-btn yn-yes" onclick="toggle(this,'yes','lo2','0')">YES</button></div></td>
+          <td class="center"><div class="yn-group"><button class="yn-btn yn-no" onclick="toggle(this,'no','lo2','0')">NO</button></div></td>
+          <td><input type="text" class="evidence-input" placeholder=""></td>
+        </tr>
+        <tr>
+          <td><span class="item-num">2.2</span>Configure common network services such as DNS (Domain Name System) and DHCP (Dynamic Host Configuration Protocol)?</td>
+          <td class="center"><div class="yn-group"><button class="yn-btn yn-yes" onclick="toggle(this,'yes','lo2','1')">YES</button></div></td>
+          <td class="center"><div class="yn-group"><button class="yn-btn yn-no" onclick="toggle(this,'no','lo2','1')">NO</button></div></td>
+          <td><input type="text" class="evidence-input" placeholder=""></td>
+        </tr>
+        <tr>
+          <td><span class="item-num">2.3</span>Set up file sharing, print services, and remote access services on a server operating system?</td>
+          <td class="center"><div class="yn-group"><button class="yn-btn yn-yes" onclick="toggle(this,'yes','lo2','2')">YES</button></div></td>
+          <td class="center"><div class="yn-group"><button class="yn-btn yn-no" onclick="toggle(this,'no','lo2','2')">NO</button></div></td>
+          <td><input type="text" class="evidence-input" placeholder=""></td>
+        </tr>
+        <tr>
+          <td><span class="item-num">2.4</span>Test configured network services for functionality, connectivity, and performance using appropriate tools?</td>
+          <td class="center"><div class="yn-group"><button class="yn-btn yn-yes" onclick="toggle(this,'yes','lo2','3')">YES</button></div></td>
+          <td class="center"><div class="yn-group"><button class="yn-btn yn-no" onclick="toggle(this,'no','lo2','3')">NO</button></div></td>
+          <td><input type="text" class="evidence-input" placeholder=""></td>
+        </tr>
+        <tr>
+          <td><span class="item-num">2.5</span>Identify unplanned network events and respond using appropriate contingency and troubleshooting procedures?</td>
+          <td class="center"><div class="yn-group"><button class="yn-btn yn-yes" onclick="toggle(this,'yes','lo2','4')">YES</button></div></td>
+          <td class="center"><div class="yn-group"><button class="yn-btn yn-no" onclick="toggle(this,'no','lo2','4')">NO</button></div></td>
+          <td><input type="text" class="evidence-input" placeholder=""></td>
+        </tr>
+        <tr>
+          <td><span class="item-num">2.6</span>Apply appropriate security configurations to network services to prevent unauthorized access?</td>
+          <td class="center"><div class="yn-group"><button class="yn-btn yn-yes" onclick="toggle(this,'yes','lo2','5')">YES</button></div></td>
+          <td class="center"><div class="yn-group"><button class="yn-btn yn-no" onclick="toggle(this,'no','lo2','5')">NO</button></div></td>
+          <td><input type="text" class="evidence-input" placeholder=""></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- LO 3 -->
+  <div class="lo-section">
+    <div class="lo-header">
+      <span class="lo-badge lo3-c">LO 3</span>
+      <span class="lo-title">Perform Testing, Documentation and Pre-deployment Practices</span>
+      <span class="lo-hrs">11.5 hours</span>
+    </div>
+    <table class="comp-table">
+      <thead>
+        <tr>
+          <th>CAN I...</th>
+          <th class="center">YES</th>
+          <th class="center">NO</th>
+          <th>Evidence / Proof of Competency</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="item-num">3.1</span>Prepare technical documentation for server configurations following standard documentation formats and conventions?</td>
+          <td class="center"><div class="yn-group"><button class="yn-btn yn-yes" onclick="toggle(this,'yes','lo3','0')">YES</button></div></td>
+          <td class="center"><div class="yn-group"><button class="yn-btn yn-no" onclick="toggle(this,'no','lo3','0')">NO</button></div></td>
+          <td><input type="text" class="evidence-input" placeholder=""></td>
+        </tr>
+        <tr>
+          <td><span class="item-num">3.2</span>Document network topology, IP addressing schemes, and server configuration parameters accurately?</td>
+          <td class="center"><div class="yn-group"><button class="yn-btn yn-yes" onclick="toggle(this,'yes','lo3','1')">YES</button></div></td>
+          <td class="center"><div class="yn-group"><button class="yn-btn yn-no" onclick="toggle(this,'no','lo3','1')">NO</button></div></td>
+          <td><input type="text" class="evidence-input" placeholder=""></td>
+        </tr>
+        <tr>
+          <td><span class="item-num">3.3</span>Execute pre-deployment verification procedures to ensure the server meets all technical and operational requirements?</td>
+          <td class="center"><div class="yn-group"><button class="yn-btn yn-yes" onclick="toggle(this,'yes','lo3','2')">YES</button></div></td>
+          <td class="center"><div class="yn-group"><button class="yn-btn yn-no" onclick="toggle(this,'no','lo3','2')">NO</button></div></td>
+          <td><input type="text" class="evidence-input" placeholder=""></td>
+        </tr>
+        <tr>
+          <td><span class="item-num">3.4</span>Perform operational and security verification checks before the system goes live in a production environment?</td>
+          <td class="center"><div class="yn-group"><button class="yn-btn yn-yes" onclick="toggle(this,'yes','lo3','3')">YES</button></div></td>
+          <td class="center"><div class="yn-group"><button class="yn-btn yn-no" onclick="toggle(this,'no','lo3','3')">NO</button></div></td>
+          <td><input type="text" class="evidence-input" placeholder=""></td>
+        </tr>
+        <tr>
+          <td><span class="item-num">3.5</span>Conduct a technical handover including system configuration summary and turnover documentation to the receiving party?</td>
+          <td class="center"><div class="yn-group"><button class="yn-btn yn-yes" onclick="toggle(this,'yes','lo3','4')">YES</button></div></td>
+          <td class="center"><div class="yn-group"><button class="yn-btn yn-no" onclick="toggle(this,'no','lo3','4')">NO</button></div></td>
+          <td><input type="text" class="evidence-input" placeholder=""></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- RESULT SECTION -->
+  <div class="result-section">
+    <div class="result-title">Assessment Summary and Recommendation</div>
+    <div class="result-grid">
+      <div class="result-card">
+        <div class="result-num" id="res-yes" style="color:var(--ok)">0</div>
+        <div class="result-label">YES — Can Do</div>
+        <div class="result-sub">Competencies demonstrated</div>
+      </div>
+      <div class="result-card">
+        <div class="result-num" id="res-no" style="color:var(--danger)">0</div>
+        <div class="result-label">NO — Training Gap</div>
+        <div class="result-sub">Needs training delivery</div>
+      </div>
+      <div class="result-card">
+        <div class="result-num" id="res-unanswered" style="color:var(--muted)">16</div>
+        <div class="result-label">Not Yet Answered</div>
+        <div class="result-sub">Pending assessment</div>
+      </div>
+    </div>
+    <div class="recommendation" id="rec-block">
+      <div class="rec-icon">📋</div>
+      <div class="rec-text" id="rec-text">Complete the self-assessment above to see the trainer's recommendation.</div>
+    </div>
+
+    <!-- TRAINER REMARKS -->
+    <div style="margin-top:1rem">
+      <div style="font-family:var(--fm);font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:.35rem">Trainer's Remarks and Recommendation</div>
+      <textarea style="width:100%;background:var(--surf2);border:1px solid var(--border);border-radius:5px;padding:.5rem .75rem;color:var(--text);font-family:var(--fb);font-size:.83rem;outline:none;resize:vertical" rows="3" placeholder="Trainer's written recommendation based on self-assessment results..."></textarea>
+    </div>
+    <div class="sig-grid" style="margin-top:1rem">
+      <div class="sig-box">
+        <div style="height:2.5rem"></div>
+        <div class="sig-label">Trainee's Signature over Printed Name</div>
+      </div>
+      <div class="sig-box">
+        <div style="height:2.5rem"></div>
+        <div class="sig-label">Trainer's Signature over Printed Name</div>
+      </div>
+      <div class="sig-box" style="margin-top:1rem">
+        <div style="height:2.5rem"></div>
+        <div class="sig-label">Date Accomplished</div>
+      </div>
+      <div class="sig-box" style="margin-top:1rem">
+        <div style="height:2.5rem"></div>
+        <div class="sig-label">Date Reviewed by Trainer</div>
+      </div>
+    </div>
+  </div>
+
+  <div style="text-align:center;font-family:var(--fm);font-size:.6rem;letter-spacing:.08em;color:var(--muted)">
+    TESDA TM1 COC 1 · Computer Systems Servicing NC II · UC3: Set-up Computer Servers · Form 1.1 Self-Assessment Check
+  </div>
+
+</div>
+
+<script src="js/demo-store.js"></script>
+<script>
+const state = {};
+const LO_COUNTS = {lo1:5, lo2:6, lo3:5};
+const TOTAL = 16;
+
+function toggle(btn, val, lo, idx){
+  const key = lo + '-' + idx;
+  const prevVal = state[key];
+  const row = btn.closest('tr');
+  const yesBtn = row.querySelector('.yn-yes');
+  const noBtn = row.querySelector('.yn-no');
+  yesBtn.classList.remove('active');
+  noBtn.classList.remove('active');
+  if(prevVal === val){
+    delete state[key];
+  } else {
+    state[key] = val;
+    btn.classList.add('active');
+  }
+  updateProgress();
+}
+
+function updateProgress(){
+  let yesTotal=0, noTotal=0;
+  const loCounts = {lo1:{yes:0,ans:0},lo2:{yes:0,ans:0},lo3:{yes:0,ans:0}};
+  Object.keys(state).forEach(k => {
+    const lo = k.split('-')[0];
+    if(state[k]==='yes'){yesTotal++;loCounts[lo].yes++;}
+    else noTotal++;
+    loCounts[lo].ans++;
+  });
+  const answered = yesTotal + noTotal;
+  const unanswered = TOTAL - answered;
+
+  document.getElementById('cnt-yes').textContent = yesTotal;
+  document.getElementById('cnt-no').textContent = noTotal;
+  document.getElementById('cnt-total').textContent = answered;
+  document.getElementById('res-yes').textContent = yesTotal;
+  document.getElementById('res-no').textContent = noTotal;
+  document.getElementById('res-unanswered').textContent = unanswered;
+
+  ['lo1','lo2','lo3'].forEach((lo,i)=>{
+    const d = loCounts[lo];
+    const pct = d.ans > 0 ? Math.round(d.yes/LO_COUNTS[lo]*100) : 0;
+    document.getElementById('bar-'+lo).style.width = pct+'%';
+    document.getElementById('pct-'+lo).textContent = pct+'%';
+  });
+
+  // Recommendation
+  const rec = document.getElementById('rec-text');
+  if(answered < TOTAL){
+    rec.innerHTML = `<strong>${unanswered} item(s)</strong> not yet answered. Please complete all items for an accurate assessment.`;
+  } else if(noTotal === 0){
+    rec.innerHTML = `<strong>All ${TOTAL} competencies assessed as YES.</strong> Trainee may be eligible for Recognition of Prior Learning (RPL). Recommend proceeding directly to competency assessment.`;
+  } else if(yesTotal >= Math.floor(TOTAL*0.7)){
+    rec.innerHTML = `<strong>${yesTotal} of ${TOTAL} competencies assessed as YES (${Math.round(yesTotal/TOTAL*100)}%).</strong> Trainee has significant prior experience. Training may focus on the <strong>${noTotal} identified gaps</strong>. Recommend partial RPL review.`;
+  } else {
+    rec.innerHTML = `<strong>${noTotal} training gap(s) identified.</strong> Trainee requires training on the identified competencies. Full training delivery recommended per the Session Plan (33 hours total).`;
+  }
+}
+
+function resetAll(){
+  Object.keys(state).forEach(k=>delete state[k]);
+  document.querySelectorAll('.yn-btn').forEach(b=>b.classList.remove('active'));
+  updateProgress();
+  DemoStore.set('self-assessment-custom', { state: {}, metaFields: [...document.querySelectorAll('.info-field input')].map(i=>i.value) });
+}
+
+(function persistSelf(){
+  const KEY = 'self-assessment-custom';
+  const metaInputs = document.querySelectorAll('.info-field input');
+  const saved = DemoStore.get(KEY);
+  if(saved?.state){
+    Object.assign(state, saved.state);
+    document.querySelectorAll('tbody tr').forEach(tr=>{
+      const num = tr.querySelector('.item-num')?.textContent?.trim();
+      if(!num) return;
+      const parts = num.split('.');
+      const lo = 'lo' + parts[0];
+      const idx = parseInt(parts[1], 10) - 1;
+      const key = lo + '-' + idx;
+      const val = state[key];
+      if(!val) return;
+      const btn = tr.querySelector(val === 'yes' ? '.yn-yes' : '.yn-no');
+      if(btn) btn.classList.add('active');
+    });
+  }
+  if(saved?.metaFields) metaInputs.forEach((inp,i)=>{ if(saved.metaFields[i]!=null) inp.value = saved.metaFields[i]; });
+
+  function save(){
+    DemoStore.set(KEY, {
+      state: { ...state },
+      metaFields: [...metaInputs].map(i=>i.value)
+    });
+  }
+
+  const _toggle = toggle;
+  toggle = function(btn, val, lo, idx){ _toggle(btn, val, lo, idx); save(); };
+  metaInputs.forEach(inp => inp.addEventListener('input', save));
+  updateProgress();
+})();
+</script>
+<script src="js/demo-shell.js"></script>
+</body>
+</html>

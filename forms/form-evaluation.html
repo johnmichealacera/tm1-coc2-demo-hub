@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Training Session Evaluation — CSS NC II UC3</title>
+<style>
+:root{
+  --ground:#1A2332;--surface:#243043;--surf2:#2D3D52;
+  --text:#C8D6E5;--muted:#7A8FA6;--accent:#0079FF;--ok:#00C896;
+  --border:#304258;--danger:#FF6B6B;--warn:#F59E0B;
+  --fd:"Trebuchet MS","Gill Sans MT",sans-serif;
+  --fb:"Segoe UI",system-ui,Arial,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--ground);color:var(--text);font-family:var(--fb);line-height:1.5}
+.page{max-width:800px;margin:0 auto;padding:2rem 2rem 3rem}
+
+.doc-header{text-align:center;border:2px solid var(--border);border-radius:8px;padding:1.25rem;margin-bottom:1.5rem;background:var(--surface)}
+.doc-header .agency{font-family:"Consolas","Courier New",monospace;font-size:.62rem;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);margin-bottom:.3rem}
+.doc-header h1{font-family:var(--fd);font-size:1.2rem;font-weight:700;color:#fff;margin-bottom:.2rem}
+.doc-header .doc-sub{font-size:.82rem;color:var(--muted)}
+.info-strip{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin-top:.875rem}
+.info-field{display:flex;flex-direction:column;gap:.2rem}
+.info-field label{font-family:"Consolas","Courier New",monospace;font-size:.58rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.info-field input{background:var(--surf2);border:1px solid var(--border);border-radius:4px;padding:.38rem .7rem;color:var(--text);font-family:var(--fb);font-size:.83rem;outline:none}
+.info-field input:focus{border-color:var(--accent)}
+
+.instr{background:rgba(0,121,255,.08);border:1px solid rgba(0,121,255,.25);border-radius:6px;padding:.875rem 1.1rem;margin-bottom:1.5rem;font-size:.82rem;color:var(--text)}
+.instr strong{color:var(--accent)}
+
+/* RATING SCALE LEGEND */
+.scale-legend{display:flex;gap:.5rem;margin-bottom:1.5rem;flex-wrap:wrap}
+.scale-chip{display:flex;align-items:center;gap:.4rem;padding:.3rem .7rem;border-radius:20px;font-size:.77rem}
+.sc-4{background:rgba(0,200,150,.12);border:1px solid rgba(0,200,150,.3);color:var(--ok)}
+.sc-3{background:rgba(0,121,255,.10);border:1px solid rgba(0,121,255,.25);color:var(--accent)}
+.sc-2{background:rgba(245,158,11,.08);border:1px solid rgba(245,158,11,.25);color:var(--warn)}
+.sc-1{background:rgba(255,107,107,.08);border:1px solid rgba(255,107,107,.25);color:var(--danger)}
+
+/* RATING TABLE */
+.rating-table{width:100%;border-collapse:collapse;margin-bottom:1.5rem;background:var(--surface);border:1px solid var(--border);border-radius:7px;overflow:hidden}
+.rating-table thead th{background:var(--surf2);padding:.65rem .9rem;font-family:var(--fd);font-size:.78rem;font-weight:700;color:#fff;border-bottom:1px solid var(--border);text-align:center}
+.rating-table thead th:first-child{text-align:left}
+.rating-table tbody tr:not(:last-child) td{border-bottom:1px solid var(--border)}
+.rating-table tbody td{padding:.7rem .9rem;font-size:.84rem;color:var(--text);vertical-align:middle}
+.rating-table tbody td:first-child{line-height:1.45}
+.rating-table tbody tr:hover{background:rgba(255,255,255,.03)}
+.radio-cell{text-align:center}
+.radio-cell input[type=radio]{width:1.1rem;height:1.1rem;accent-color:var(--accent);cursor:pointer}
+.cat-header td{background:rgba(0,121,255,.07);font-family:var(--fd);font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);padding:.5rem .9rem !important;border-bottom:1px solid var(--border)}
+.row-num{font-family:"Consolas","Courier New",monospace;font-size:.68rem;color:var(--muted);margin-right:.5rem}
+
+/* OPEN-ENDED */
+.section{margin-bottom:1.25rem;background:var(--surface);border:1px solid var(--border);border-radius:7px;overflow:hidden}
+.section-head{padding:.65rem 1rem;background:var(--surf2);border-bottom:1px solid var(--border)}
+.section-title{font-family:var(--fd);font-size:.9rem;font-weight:700;color:#fff}
+.section-body{padding:1rem}
+.q-label{font-size:.83rem;font-weight:500;color:var(--text);margin-bottom:.4rem}
+.text-field{width:100%;background:var(--surf2);border:1px solid var(--border);border-radius:5px;padding:.5rem .75rem;color:var(--text);font-family:var(--fb);font-size:.84rem;outline:none;resize:vertical}
+.text-field:focus{border-color:var(--accent)}
+
+/* OVERALL */
+.overall-section{background:var(--surface);border:1px solid var(--border);border-radius:7px;padding:1.25rem;margin-bottom:1.5rem}
+.overall-title{font-family:var(--fd);font-size:.9rem;font-weight:700;color:#fff;margin-bottom:.875rem}
+.rating-row{display:flex;align-items:center;gap:1.5rem;margin-bottom:.5rem}
+.rating-label{font-size:.84rem;color:var(--text);flex:1}
+.big-radio-group{display:flex;gap:.5rem}
+.big-radio-chip{display:flex;align-items:center;gap:.35rem;padding:.4rem .9rem;border:1px solid var(--border);border-radius:20px;cursor:pointer;font-size:.82rem;color:var(--text);transition:all .15s;user-select:none}
+.big-radio-chip input{accent-color:var(--accent)}
+.big-radio-chip:hover{border-color:var(--accent)}
+
+/* SIG */
+.sig-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-top:.875rem}
+.sig-box{border-top:1px solid var(--border);padding-top:.5rem}
+.sig-label{font-family:"Consolas","Courier New",monospace;font-size:.58rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+
+/* PRINT BAR */
+.print-bar{display:flex;justify-content:flex-end;gap:.75rem;margin-bottom:1.5rem}
+.btn-print{padding:.5rem 1.1rem;background:var(--accent);border:none;border-radius:5px;color:#fff;font-family:var(--fd);font-size:.83rem;font-weight:600;cursor:pointer}
+.btn-print:hover{opacity:.88}
+
+@media print{
+  input::placeholder,textarea::placeholder{color:transparent}
+  body{background:#fff;color:#000}
+  .print-bar{display:none}
+  .doc-header{background:#fff;border:2px solid #000}
+  .doc-header h1{color:#000}
+  .doc-header .agency,.doc-header .doc-sub,.info-field label,.sig-label{color:#444}
+  .rating-table,.section,.overall-section{background:#fff;border:1px solid #ccc}
+  .rating-table thead th,.section-head{background:#f4f4f4;color:#000;border-color:#ccc}
+  .rating-table tbody td,.section-title,.overall-title,.q-label,.rating-label{color:#000}
+  .cat-header td{background:#e8e8e8;color:#333}
+  .scale-legend,.scale-chip{display:none}
+  .text-field{background:#fff;border:1px solid #999;color:#000}
+  .info-field input{background:#fff;border:1px solid #999;color:#000}
+  .big-radio-chip{border-color:#ccc;color:#000}
+  .instr{background:#fff;border:1px solid #ccc;color:#000}
+  .sig-box{border-top:1px solid #000}
+  .row-num{color:#555}
+  .muted{color:#555}
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="print-bar">
+    <button class="btn-print" onclick="window.print()">Print Form</button>
+  </div>
+
+  <div class="doc-header">
+    <div class="agency">Technical Education and Skills Development Authority (TESDA)</div>
+    <h1>Training Session Evaluation Form</h1>
+    <div class="doc-sub">Post-Session Feedback — Please accomplish this form honestly</div>
+    <div class="info-strip">
+      <div class="info-field">
+        <label>Module Title</label>
+        <input type="text" value="UC3: Setting-up Computer Servers">
+      </div>
+      <div class="info-field">
+        <label>Qualification</label>
+        <input type="text" value="Computer Systems Servicing NC II">
+      </div>
+      <div class="info-field">
+        <label>Trainer</label>
+        <input type="text" value="John Micheal Acera">
+      </div>
+      <div class="info-field">
+        <label>Date</label>
+        <input type="date">
+      </div>
+    </div>
+  </div>
+
+  <div class="instr">
+    <strong>Instructions:</strong> Rate each item using the 4-point scale below. Circle the number that best reflects your experience in this training session. Your feedback is anonymous and will help improve future training delivery.
+  </div>
+
+  <div class="scale-legend">
+    <div class="scale-chip sc-4"><strong>4</strong> — Excellent</div>
+    <div class="scale-chip sc-3"><strong>3</strong> — Very Satisfactory</div>
+    <div class="scale-chip sc-2"><strong>2</strong> — Satisfactory</div>
+    <div class="scale-chip sc-1"><strong>1</strong> — Needs Improvement</div>
+  </div>
+
+  <table class="rating-table">
+    <thead>
+      <tr>
+        <th style="width:58%">Evaluation Criteria</th>
+        <th>4</th><th>3</th><th>2</th><th>1</th>
+      </tr>
+    </thead>
+    <tbody>
+      <!-- CATEGORY A -->
+      <tr class="cat-header"><td colspan="5">A. Learning Objectives and Content</td></tr>
+      <tr>
+        <td><span class="row-num">1.</span>The learning objectives were clearly presented at the beginning of the session.</td>
+        <td class="radio-cell"><input type="radio" name="r1" value="4"></td>
+        <td class="radio-cell"><input type="radio" name="r1" value="3"></td>
+        <td class="radio-cell"><input type="radio" name="r1" value="2"></td>
+        <td class="radio-cell"><input type="radio" name="r1" value="1"></td>
+      </tr>
+      <tr>
+        <td><span class="row-num">2.</span>The session content was organized and easy to follow.</td>
+        <td class="radio-cell"><input type="radio" name="r2" value="4"></td>
+        <td class="radio-cell"><input type="radio" name="r2" value="3"></td>
+        <td class="radio-cell"><input type="radio" name="r2" value="2"></td>
+        <td class="radio-cell"><input type="radio" name="r2" value="1"></td>
+      </tr>
+      <tr>
+        <td><span class="row-num">3.</span>The training content was relevant to my qualification and future work.</td>
+        <td class="radio-cell"><input type="radio" name="r3" value="4"></td>
+        <td class="radio-cell"><input type="radio" name="r3" value="3"></td>
+        <td class="radio-cell"><input type="radio" name="r3" value="2"></td>
+        <td class="radio-cell"><input type="radio" name="r3" value="1"></td>
+      </tr>
+      <!-- CATEGORY B -->
+      <tr class="cat-header"><td colspan="5">B. Trainer's Competence and Delivery</td></tr>
+      <tr>
+        <td><span class="row-num">4.</span>The trainer demonstrated mastery of the subject matter (CSS NC II UC3).</td>
+        <td class="radio-cell"><input type="radio" name="r4" value="4"></td>
+        <td class="radio-cell"><input type="radio" name="r4" value="3"></td>
+        <td class="radio-cell"><input type="radio" name="r4" value="2"></td>
+        <td class="radio-cell"><input type="radio" name="r4" value="1"></td>
+      </tr>
+      <tr>
+        <td><span class="row-num">5.</span>The trainer's delivery was clear, engaging, and appropriate for the topic.</td>
+        <td class="radio-cell"><input type="radio" name="r5" value="4"></td>
+        <td class="radio-cell"><input type="radio" name="r5" value="3"></td>
+        <td class="radio-cell"><input type="radio" name="r5" value="2"></td>
+        <td class="radio-cell"><input type="radio" name="r5" value="1"></td>
+      </tr>
+      <tr>
+        <td><span class="row-num">6.</span>The trainer encouraged trainee participation and active engagement.</td>
+        <td class="radio-cell"><input type="radio" name="r6" value="4"></td>
+        <td class="radio-cell"><input type="radio" name="r6" value="3"></td>
+        <td class="radio-cell"><input type="radio" name="r6" value="2"></td>
+        <td class="radio-cell"><input type="radio" name="r6" value="1"></td>
+      </tr>
+      <tr>
+        <td><span class="row-num">7.</span>The trainer was able to address questions and concerns adequately.</td>
+        <td class="radio-cell"><input type="radio" name="r7" value="4"></td>
+        <td class="radio-cell"><input type="radio" name="r7" value="3"></td>
+        <td class="radio-cell"><input type="radio" name="r7" value="2"></td>
+        <td class="radio-cell"><input type="radio" name="r7" value="1"></td>
+      </tr>
+      <!-- CATEGORY C -->
+      <tr class="cat-header"><td colspan="5">C. Training Materials and Resources</td></tr>
+      <tr>
+        <td><span class="row-num">8.</span>The CBLM and handouts were clear, relevant, and useful.</td>
+        <td class="radio-cell"><input type="radio" name="r8" value="4"></td>
+        <td class="radio-cell"><input type="radio" name="r8" value="3"></td>
+        <td class="radio-cell"><input type="radio" name="r8" value="2"></td>
+        <td class="radio-cell"><input type="radio" name="r8" value="1"></td>
+      </tr>
+      <tr>
+        <td><span class="row-num">9.</span>The audio-visual aids (presentation, demo software) enhanced my learning.</td>
+        <td class="radio-cell"><input type="radio" name="r9" value="4"></td>
+        <td class="radio-cell"><input type="radio" name="r9" value="3"></td>
+        <td class="radio-cell"><input type="radio" name="r9" value="2"></td>
+        <td class="radio-cell"><input type="radio" name="r9" value="1"></td>
+      </tr>
+      <tr>
+        <td><span class="row-num">10.</span>Equipment and tools required for the session were available and functional.</td>
+        <td class="radio-cell"><input type="radio" name="r10" value="4"></td>
+        <td class="radio-cell"><input type="radio" name="r10" value="3"></td>
+        <td class="radio-cell"><input type="radio" name="r10" value="2"></td>
+        <td class="radio-cell"><input type="radio" name="r10" value="1"></td>
+      </tr>
+      <!-- CATEGORY D -->
+      <tr class="cat-header"><td colspan="5">D. Training Facility and Environment</td></tr>
+      <tr>
+        <td><span class="row-num">11.</span>The training venue was comfortable and conducive to learning.</td>
+        <td class="radio-cell"><input type="radio" name="r11" value="4"></td>
+        <td class="radio-cell"><input type="radio" name="r11" value="3"></td>
+        <td class="radio-cell"><input type="radio" name="r11" value="2"></td>
+        <td class="radio-cell"><input type="radio" name="r11" value="1"></td>
+      </tr>
+      <tr>
+        <td><span class="row-num">12.</span>The time allotted for activities was sufficient.</td>
+        <td class="radio-cell"><input type="radio" name="r12" value="4"></td>
+        <td class="radio-cell"><input type="radio" name="r12" value="3"></td>
+        <td class="radio-cell"><input type="radio" name="r12" value="2"></td>
+        <td class="radio-cell"><input type="radio" name="r12" value="1"></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- OVERALL RATING -->
+  <div class="overall-section">
+    <div class="overall-title">Overall Assessment</div>
+    <div class="rating-row">
+      <div class="rating-label">My overall rating of this training session:</div>
+      <div class="big-radio-group">
+        <label class="big-radio-chip"><input type="radio" name="overall" value="4"> 4 — Excellent</label>
+        <label class="big-radio-chip"><input type="radio" name="overall" value="3"> 3 — Very Satisfactory</label>
+        <label class="big-radio-chip"><input type="radio" name="overall" value="2"> 2 — Satisfactory</label>
+        <label class="big-radio-chip"><input type="radio" name="overall" value="1"> 1 — Needs Improvement</label>
+      </div>
+    </div>
+  </div>
+
+  <!-- OPEN-ENDED -->
+  <div class="section">
+    <div class="section-head"><div class="section-title">Open-Ended Feedback</div></div>
+    <div class="section-body" style="display:flex;flex-direction:column;gap:.875rem">
+      <div>
+        <div class="q-label">What did you find most useful or valuable in this training session?</div>
+        <textarea class="text-field" rows="3" placeholder="Share what helped you most..."></textarea>
+      </div>
+      <div>
+        <div class="q-label">What aspects of the session can be improved?</div>
+        <textarea class="text-field" rows="3" placeholder="Be specific — which part could be done differently?"></textarea>
+      </div>
+      <div>
+        <div class="q-label">Additional comments or suggestions for the trainer:</div>
+        <textarea class="text-field" rows="3"></textarea>
+      </div>
+    </div>
+  </div>
+
+  <!-- SIGNATURE -->
+  <div class="section" style="margin-top:1.25rem">
+    <div class="section-head"><div class="section-title">Certification</div></div>
+    <div class="section-body">
+      <p style="font-size:.82rem;color:var(--muted);margin-bottom:1rem">This evaluation form is voluntary and anonymous. You may optionally sign below.</p>
+      <div class="sig-grid">
+        <div class="sig-box">
+          <div style="height:2.5rem"></div>
+          <div class="sig-label">Trainee's Signature (Optional)</div>
+        </div>
+        <div class="sig-box">
+          <div style="height:2.5rem"></div>
+          <div class="sig-label">Date</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div style="text-align:center;margin-top:1.5rem;font-family:'Consolas','Courier New',monospace;font-size:.6rem;letter-spacing:.08em;color:var(--muted)">
+    TESDA TM1 COC 1 · Computer Systems Servicing NC II · UC3: Set-up Computer Servers · Trainer: John Micheal Acera
+  </div>
+
+</div>
+<script src="js/demo-store.js"></script>
+<script>
+(function persistEval(){
+  const KEY = 'evaluation-custom';
+  const saved = DemoStore.get(KEY) || {};
+  document.querySelectorAll('input[type=text], textarea').forEach((el,i)=>{
+    const fid = 't'+i;
+    if(saved[fid] != null) el.value = saved[fid];
+    el.addEventListener('input', ()=>{
+      const next = DemoStore.get(KEY) || {};
+      next[fid] = el.value;
+      DemoStore.set(KEY, next);
+    });
+  });
+  document.querySelectorAll('input[type=radio]').forEach(el=>{
+    const fid = el.name;
+    if(saved[fid] === el.value) el.checked = true;
+    el.addEventListener('change', ()=>{
+      const next = DemoStore.get(KEY) || {};
+      next[fid] = el.value;
+      DemoStore.set(KEY, next);
+    });
+  });
+})();
+</script>
+<script src="js/demo-shell.js"></script>
+</body>
+</html>

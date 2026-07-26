@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Data Gathering Instrument — CSS NC II UC3</title>
+<style>
+:root{
+  --ground:#1A2332;--surface:#243043;--surf2:#2D3D52;
+  --text:#C8D6E5;--muted:#7A8FA6;--accent:#0079FF;--ok:#00C896;
+  --border:#304258;--danger:#FF6B6B;
+  --fd:"Trebuchet MS","Gill Sans MT",sans-serif;
+  --fb:"Segoe UI",system-ui,Arial,sans-serif;
+  --fm:"Consolas","Courier New",monospace;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--ground);color:var(--text);font-family:var(--fb);padding:0;line-height:1.5}
+.page{max-width:860px;margin:0 auto;padding:2rem 2rem 3rem}
+
+/* HEADER */
+.doc-header{text-align:center;border:2px solid var(--border);border-radius:8px;padding:1.25rem;margin-bottom:1.5rem;background:var(--surface)}
+.doc-header .agency{font-family:var(--fm);font-size:.65rem;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);margin-bottom:.3rem}
+.doc-header h1{font-family:var(--fd);font-size:1.25rem;font-weight:700;color:#fff;margin-bottom:.2rem}
+.doc-header .doc-sub{font-size:.82rem;color:var(--muted)}
+.info-strip{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;margin-top:.875rem}
+.info-field{display:flex;flex-direction:column;gap:.2rem}
+.info-field label{font-family:var(--fm);font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.info-field input{background:var(--surf2);border:1px solid var(--border);border-radius:4px;padding:.4rem .75rem;color:var(--text);font-family:var(--fb);font-size:.84rem;outline:none}
+.info-field input:focus{border-color:var(--accent)}
+
+/* INSTRUCTIONS */
+.instr{background:rgba(0,121,255,.08);border:1px solid rgba(0,121,255,.25);border-radius:6px;padding:.875rem 1.1rem;margin-bottom:1.5rem;font-size:.82rem;line-height:1.6;color:var(--text)}
+.instr strong{color:var(--accent)}
+
+/* SECTION */
+.section{margin-bottom:1.5rem;background:var(--surface);border:1px solid var(--border);border-radius:7px;overflow:hidden}
+.section-head{padding:.75rem 1.1rem;background:var(--surf2);border-bottom:1px solid var(--border);display:flex;align-items:center;gap:.75rem}
+.section-num{font-family:var(--fm);font-size:.65rem;letter-spacing:.12em;color:var(--accent)}
+.section-title{font-family:var(--fd);font-size:.95rem;font-weight:700;color:#fff}
+.section-body{padding:1.1rem}
+
+/* QUESTION BLOCKS */
+.q-block{margin-bottom:1rem}
+.q-label{font-size:.84rem;color:var(--text);margin-bottom:.4rem;font-weight:500}
+.q-hint{font-size:.76rem;color:var(--muted);margin-bottom:.5rem}
+.opts-row{display:flex;flex-wrap:wrap;gap:.4rem}
+.opt-chip{display:flex;align-items:center;gap:.35rem;padding:.35rem .7rem;border:1px solid var(--border);border-radius:20px;cursor:pointer;font-size:.78rem;color:var(--text);transition:all .15s;user-select:none}
+.opt-chip input[type=radio],
+.opt-chip input[type=checkbox]{accent-color:var(--accent);flex-shrink:0}
+.opt-chip:hover{border-color:var(--accent)}
+.opts-col{display:flex;flex-direction:column;gap:.35rem}
+.text-field{width:100%;background:var(--surf2);border:1px solid var(--border);border-radius:5px;padding:.5rem .75rem;color:var(--text);font-family:var(--fb);font-size:.84rem;outline:none;resize:vertical}
+.text-field:focus{border-color:var(--accent)}
+.text-short{max-width:200px}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:.75rem}
+.grade-group{background:var(--surf2);border-radius:5px;padding:.75rem}
+.grade-group-title{font-family:var(--fm);font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:.5rem}
+
+/* LEARNING STYLES */
+.style-card{background:var(--surf2);border:1px solid var(--border);border-radius:5px;padding:.75rem;display:flex;align-items:flex-start;gap:.6rem;cursor:pointer;transition:border-color .15s}
+.style-card:hover{border-color:var(--accent)}
+.style-card input{accent-color:var(--accent);flex-shrink:0;margin-top:.15em}
+.style-body{}
+.style-name{font-size:.84rem;font-weight:600;color:#fff;margin-bottom:.15rem}
+.style-desc{font-size:.76rem;color:var(--muted);line-height:1.4}
+
+/* SIGNATURE SECTION */
+.sig-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;margin-top:1rem}
+.sig-box{border-top:1px solid var(--border);padding-top:.5rem}
+.sig-label{font-family:var(--fm);font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+
+/* PRINT BUTTON */
+.print-bar{display:flex;justify-content:flex-end;gap:.75rem;margin-bottom:1.5rem}
+.btn-print{padding:.55rem 1.25rem;background:var(--accent);border:none;border-radius:5px;color:#fff;font-family:var(--fd);font-size:.84rem;font-weight:600;cursor:pointer}
+.btn-print:hover{opacity:.88}
+.btn-reset{padding:.55rem 1.25rem;background:none;border:1px solid var(--border);border-radius:5px;color:var(--muted);font-family:var(--fd);font-size:.84rem;cursor:pointer}
+.btn-reset:hover{border-color:var(--accent);color:var(--accent)}
+
+@media print{
+  input::placeholder,textarea::placeholder{color:transparent}
+  body{background:#fff;color:#000}
+  .print-bar{display:none}
+  .doc-header{background:#fff;border:2px solid #000}
+  .doc-header h1,.section-title,.style-name{color:#000}
+  .doc-header .agency,.doc-header .doc-sub,.section-num,.q-label,.q-hint,.style-desc,.info-field label,.grade-group-title,.sig-label{color:#444}
+  .section{background:#fff;border:1px solid #ccc}
+  .section-head{background:#f4f4f4;border-bottom:1px solid #ccc}
+  .opt-chip{border-color:#ccc;color:#000}
+  .grade-group,.style-card,.surf2{background:#f9f9f9;border-color:#ccc}
+  .text-field,.info-field input{background:#fff;border:1px solid #999;color:#000}
+  .instr{background:#fff;border:1px solid #ccc;color:#000}
+  .sig-box{border-top:1px solid #000}
+  .style-card{border-color:#ccc;color:#000}
+  .section,.doc-header{page-break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="print-bar">
+    <button class="btn-reset" onclick="this.closest('form')&&this.closest('form').reset()">Reset Form</button>
+    <button class="btn-print" onclick="window.print()">Print Form</button>
+  </div>
+
+  <!-- HEADER -->
+  <div class="doc-header">
+    <div class="agency">Technical Education and Skills Development Authority (TESDA)</div>
+    <h1>Data Gathering Instrument</h1>
+    <div class="doc-sub">Characteristics of Learners — Pre-Training Assessment</div>
+    <div class="info-strip">
+      <div class="info-field">
+        <label>Qualification</label>
+        <input type="text" value="Computer Systems Servicing NC II">
+      </div>
+      <div class="info-field">
+        <label>Unit of Competency</label>
+        <input type="text" value="UC3: Set-up Computer Servers">
+      </div>
+      <div class="info-field">
+        <label>Trainer</label>
+        <input type="text" value="John Micheal Acera">
+      </div>
+      <div class="info-field">
+        <label>Date of Training</label>
+        <input type="date">
+      </div>
+    </div>
+  </div>
+
+  <div class="instr">
+    <strong>Instructions:</strong> Please answer all items in this instrument based on your actual characteristics as a learner. Encircle the letter or check the box that best describes you. Write your answers in the blank spaces provided. This information will help the trainer design the most effective training approach for you.
+  </div>
+
+  <form>
+
+    <!-- SECTION 1: PERSONAL INFORMATION -->
+    <div class="section">
+      <div class="section-head"><span class="section-num">01</span><span class="section-title">Personal Information</span></div>
+      <div class="section-body">
+        <div class="grid-2">
+          <div class="q-block">
+            <div class="q-label">Full Name</div>
+            <input class="text-field" type="text" placeholder="Last Name, First Name, M.I.">
+          </div>
+          <div class="q-block">
+            <div class="q-label">Trainee Number / ID</div>
+            <input class="text-field text-short" type="text">
+          </div>
+          <div class="q-block">
+            <div class="q-label">Age</div>
+            <input class="text-field text-short" type="number" min="15" max="80" placeholder="e.g. 23">
+          </div>
+          <div class="q-block">
+            <div class="q-label">Sex</div>
+            <div class="opts-row">
+              <label class="opt-chip"><input type="radio" name="sex" value="M"> Male</label>
+              <label class="opt-chip"><input type="radio" name="sex" value="F"> Female</label>
+            </div>
+          </div>
+          <div class="q-block" style="grid-column:span 2">
+            <div class="q-label">Address</div>
+            <input class="text-field" type="text" placeholder="Barangay, City/Municipality, Province">
+          </div>
+          <div class="q-block">
+            <div class="q-label">Contact Number</div>
+            <input class="text-field" type="tel">
+          </div>
+          <div class="q-block">
+            <div class="q-label">Email Address</div>
+            <input class="text-field" type="email">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 2: LANGUAGE, LITERACY AND NUMERACY -->
+    <div class="section">
+      <div class="section-head"><span class="section-num">02</span><span class="section-title">Language, Literacy and Numeracy (LL&N)</span></div>
+      <div class="section-body">
+        <div class="grid-2">
+          <div class="q-block">
+            <div class="grade-group">
+              <div class="grade-group-title">Average Grade in English</div>
+              <div class="opts-col">
+                <label class="opt-chip"><input type="radio" name="english" value="A"> 95 and above</label>
+                <label class="opt-chip"><input type="radio" name="english" value="B"> 90 to 94</label>
+                <label class="opt-chip"><input type="radio" name="english" value="C"> 85 to 89</label>
+                <label class="opt-chip"><input type="radio" name="english" value="D"> 80 to 84</label>
+                <label class="opt-chip"><input type="radio" name="english" value="E"> 75 to 79</label>
+              </div>
+            </div>
+          </div>
+          <div class="q-block">
+            <div class="grade-group">
+              <div class="grade-group-title">Average Grade in Mathematics</div>
+              <div class="opts-col">
+                <label class="opt-chip"><input type="radio" name="math" value="A"> 95 and above</label>
+                <label class="opt-chip"><input type="radio" name="math" value="B"> 90 to 94</label>
+                <label class="opt-chip"><input type="radio" name="math" value="C"> 85 to 89</label>
+                <label class="opt-chip"><input type="radio" name="math" value="D"> 80 to 84</label>
+                <label class="opt-chip"><input type="radio" name="math" value="E"> 75 to 79</label>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 3: EDUCATIONAL BACKGROUND -->
+    <div class="section">
+      <div class="section-head"><span class="section-num">03</span><span class="section-title">Educational Background</span></div>
+      <div class="section-body">
+        <div class="q-block">
+          <div class="q-label">Highest Educational Attainment</div>
+          <div class="opts-col">
+            <label class="opt-chip"><input type="radio" name="educ" value="hs-level"> High School Level</label>
+            <label class="opt-chip"><input type="radio" name="educ" value="hs-grad"> High School Graduate / Senior High School Graduate</label>
+            <label class="opt-chip"><input type="radio" name="educ" value="col-level"> College Level (ICT / Engineering / related)</label>
+            <label class="opt-chip"><input type="radio" name="educ" value="col-grad"> College Graduate</label>
+            <label class="opt-chip"><input type="radio" name="educ" value="mas"> With Master's Degree units / Master's Graduate</label>
+            <label class="opt-chip"><input type="radio" name="educ" value="other"> Others: <input type="text" style="margin-left:.4rem;background:transparent;border:none;border-bottom:1px solid var(--border);outline:none;color:var(--text);width:180px"></label>
+          </div>
+        </div>
+        <div class="q-block" style="margin-top:.75rem">
+          <div class="q-label">Course / Program Completed (if applicable)</div>
+          <input class="text-field" type="text" placeholder="e.g. BS Computer Science, BS Information Technology, BSECE">
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 4: PREVIOUS EXPERIENCE -->
+    <div class="section">
+      <div class="section-head"><span class="section-num">04</span><span class="section-title">Previous Experience in Computer Systems Servicing</span></div>
+      <div class="section-body">
+        <div class="q-block">
+          <div class="q-label">National Certificates acquired in ICT / Electronics</div>
+          <div class="q-hint">Check all that apply.</div>
+          <div class="opts-col">
+            <label class="opt-chip"><input type="checkbox" name="nc" value="css1"> CSS NC I (Computer Systems Servicing NC I)</label>
+            <label class="opt-chip"><input type="checkbox" name="nc" value="css2"> CSS NC II (Computer Systems Servicing NC II)</label>
+            <label class="opt-chip"><input type="checkbox" name="nc" value="css3"> CSS NC III</label>
+            <label class="opt-chip"><input type="checkbox" name="nc" value="cns"> Computer Hardware Servicing NC II</label>
+            <label class="opt-chip"><input type="checkbox" name="nc" value="none"> None</label>
+            <label class="opt-chip"><input type="checkbox" name="nc" value="other"> Other NC: <input type="text" style="margin-left:.4rem;background:transparent;border:none;border-bottom:1px solid var(--border);outline:none;color:var(--text);width:220px"></label>
+          </div>
+        </div>
+        <div class="q-block" style="margin-top:.75rem">
+          <div class="q-label">Number of years working with computer hardware or networking</div>
+          <input class="text-field text-short" type="text" placeholder="e.g. 2 years">
+        </div>
+        <div class="q-block" style="margin-top:.75rem">
+          <div class="q-label">Previous trainings or experience related to server administration</div>
+          <div class="q-hint">List any relevant trainings, workshops, OJT, or work experience.</div>
+          <textarea class="text-field" rows="4" placeholder="1. &#10;2. &#10;3."></textarea>
+        </div>
+        <div class="q-block" style="margin-top:.75rem">
+          <div class="q-label">Have you previously configured a Windows Server environment?</div>
+          <div class="opts-row">
+            <label class="opt-chip"><input type="radio" name="winserver" value="yes"> Yes</label>
+            <label class="opt-chip"><input type="radio" name="winserver" value="no"> No</label>
+            <label class="opt-chip"><input type="radio" name="winserver" value="limited"> Limited exposure only</label>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 5: LEARNING STYLES -->
+    <div class="section">
+      <div class="section-head"><span class="section-num">05</span><span class="section-title">Learning Style</span></div>
+      <div class="section-body">
+        <div class="q-label" style="margin-bottom:.75rem">Which description best fits how you learn most effectively? Select all that apply.</div>
+        <div style="display:flex;flex-direction:column;gap:.5rem">
+          <label class="style-card"><input type="checkbox" name="style" value="visual"><div class="style-body"><div class="style-name">Visual</div><div class="style-desc">You learn best through diagrams, charts, demonstrations, and seeing things done. You prefer written instructions and visual references over verbal explanations alone.</div></div></label>
+          <label class="style-card"><input type="checkbox" name="style" value="kinesthetic"><div class="style-body"><div class="style-name">Kinesthetic / Hands-On</div><div class="style-desc">You learn best by doing — you need to physically handle equipment and practice tasks yourself to fully understand them.</div></div></label>
+          <label class="style-card"><input type="checkbox" name="style" value="auditory"><div class="style-body"><div class="style-name">Auditory</div><div class="style-desc">You learn best by listening to explanations and discussions. You retain information well from lectures and verbal instruction.</div></div></label>
+          <label class="style-card"><input type="checkbox" name="style" value="reflector"><div class="style-body"><div class="style-name">Reflector</div><div class="style-desc">You learn best when you can observe, listen, and then review what happened before drawing conclusions or acting.</div></div></label>
+          <label class="style-card"><input type="checkbox" name="style" value="theorist"><div class="style-body"><div class="style-name">Theorist</div><div class="style-desc">You learn best when new information is linked to existing frameworks, models, or concepts. You like to understand the "why" behind procedures.</div></div></label>
+          <label class="style-card"><input type="checkbox" name="style" value="pragmatist"><div class="style-body"><div class="style-name">Pragmatist</div><div class="style-desc">You learn best through activities that are directly applicable to real-world situations and job requirements.</div></div></label>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 6: OTHER NEEDS -->
+    <div class="section">
+      <div class="section-head"><span class="section-num">06</span><span class="section-title">Other Needs and Circumstances</span></div>
+      <div class="section-body">
+        <div class="q-block">
+          <div class="q-label">Special circumstances that may affect training participation</div>
+          <div class="q-hint">Check all that apply. This information is kept confidential.</div>
+          <div class="opts-row">
+            <label class="opt-chip"><input type="checkbox" name="needs" value="fin"> Financially challenged</label>
+            <label class="opt-chip"><input type="checkbox" name="needs" value="work"> Working student</label>
+            <label class="opt-chip"><input type="checkbox" name="needs" value="parent"> Solo parent</label>
+            <label class="opt-chip"><input type="checkbox" name="needs" value="pwd"> Person with Disability (PWD)</label>
+            <label class="opt-chip"><input type="checkbox" name="needs" value="none"> None</label>
+            <label class="opt-chip"><input type="checkbox" name="needs" value="other"> Others: <input type="text" style="margin-left:.4rem;background:transparent;border:none;border-bottom:1px solid var(--border);outline:none;color:var(--text);width:200px"></label>
+          </div>
+        </div>
+        <div class="q-block" style="margin-top:.75rem">
+          <div class="q-label">Existing health conditions that may require special arrangements</div>
+          <div class="opts-row">
+            <label class="opt-chip"><input type="checkbox" name="health" value="none"> None</label>
+            <label class="opt-chip"><input type="checkbox" name="health" value="asthma"> Asthma</label>
+            <label class="opt-chip"><input type="checkbox" name="health" value="heart"> Heart condition</label>
+            <label class="opt-chip"><input type="checkbox" name="health" value="hyper"> Hypertension</label>
+            <label class="opt-chip"><input type="checkbox" name="health" value="diab"> Diabetes</label>
+            <label class="opt-chip"><input type="checkbox" name="health" value="other"> Others: <input type="text" style="margin-left:.4rem;background:transparent;border:none;border-bottom:1px solid var(--border);outline:none;color:var(--text);width:200px"></label>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SIGNATURE -->
+    <div class="section">
+      <div class="section-head"><span class="section-num">07</span><span class="section-title">Certification</span></div>
+      <div class="section-body">
+        <p style="font-size:.84rem;color:var(--text);margin-bottom:1rem">I certify that all information provided in this instrument is true and correct to the best of my knowledge. I understand that this data will be used solely for the purpose of planning and individualizing my training program.</p>
+        <div class="sig-grid">
+          <div class="sig-box">
+            <div style="height:2.5rem"></div>
+            <div class="sig-label">Trainee's Signature over Printed Name</div>
+          </div>
+          <div class="sig-box">
+            <div style="height:2.5rem"></div>
+            <div class="sig-label">Date</div>
+          </div>
+          <div class="sig-box" style="margin-top:1rem">
+            <div style="height:2.5rem"></div>
+            <div class="sig-label">Received by (Trainer's Signature over Printed Name)</div>
+          </div>
+          <div class="sig-box" style="margin-top:1rem">
+            <div style="height:2.5rem"></div>
+            <div class="sig-label">Date Received</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </form>
+
+  <div style="text-align:center;margin-top:1.5rem;font-family:var(--fm);font-size:.62rem;letter-spacing:.08em;color:var(--muted)">
+    TESDA TM1 COC 1 · Computer Systems Servicing NC II · UC3: Set-up Computer Servers · Trainer: John Micheal Acera
+  </div>
+
+</div>
+<script src="js/demo-store.js"></script>
+<script>
+DemoStore.bindInputs('dgi-fields');
+document.querySelectorAll('input[type=radio], input[type=checkbox]').forEach((el,i)=>{
+  const fid = el.dataset.persistId || `r${i}-${el.name}-${el.value}`;
+  const saved = DemoStore.get('dgi-fields') || {};
+  if(saved[fid]) el.checked = true;
+  el.addEventListener('change', ()=>{
+    const next = DemoStore.get('dgi-fields') || {};
+    document.querySelectorAll(`input[name="${el.name}"]`).forEach((sib,j)=>{
+      const sid = sib.dataset.persistId || `r${[...document.querySelectorAll('input[type=radio], input[type=checkbox]')].indexOf(sib)}-${sib.name}-${sib.value}`;
+      next[sid] = sib.checked;
+    });
+    next[fid] = el.checked;
+    DemoStore.set('dgi-fields', next);
+  });
+});
+</script>
+<script src="js/demo-shell.js"></script>
+</body>
+</html>

@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>COC 1 Demo — Cheat Sheet</title>
+<style>
+:root {
+  --g:   #1A2332;
+  --s:   #243043;
+  --s2:  #2D3D52;
+  --t:   #C8D6E5;
+  --mu:  #7A8FA6;
+  --ac:  #0079FF;
+  --ok:  #00C896;
+  --am:  #F59E0B;
+  --re:  #FF6B6B;
+  --br:  #304258;
+  --fd:  "Trebuchet MS","Gill Sans MT",sans-serif;
+  --fb:  "Segoe UI",system-ui,sans-serif;
+  --fm:  "Consolas","Courier New",monospace;
+
+  /* phase bar colors */
+  --ph-info:    #0079FF;
+  --ph-action:  #00C896;
+  --ph-assess:  #F59E0B;
+  --ph-close:   #FF6B6B;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--g);
+  color: var(--t);
+  font-family: var(--fb);
+  min-height: 100vh;
+  padding: 2rem 1rem 3rem;
+}
+
+.sheet {
+  max-width: 660px;
+  margin: 0 auto;
+}
+
+/* ── TOP HEADER ── */
+.sheet-head {
+  margin-bottom: 1.5rem;
+}
+.sheet-eyebrow {
+  font-family: var(--fm);
+  font-size: .6rem;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--mu);
+  margin-bottom: .35rem;
+}
+.sheet-title {
+  font-family: var(--fd);
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #fff;
+  line-height: 1.2;
+  margin-bottom: .25rem;
+}
+.sheet-sub {
+  font-size: .8rem;
+  color: var(--mu);
+}
+.timer-strip {
+  display: flex;
+  gap: .5rem;
+  margin-top: .75rem;
+  flex-wrap: wrap;
+}
+.timer-pill {
+  display: flex;
+  align-items: center;
+  gap: .35rem;
+  padding: .28rem .75rem;
+  border-radius: 20px;
+  font-family: var(--fm);
+  font-size: .72rem;
+  border: 1px solid;
+}
+.tp-prep  { background: rgba(0,121,255,.1);   border-color: rgba(0,121,255,.3);   color: var(--ac); }
+.tp-fac   { background: rgba(0,200,150,.1);   border-color: rgba(0,200,150,.3);   color: var(--ok); }
+.tp-total { background: rgba(255,255,255,.05);border-color: var(--br);            color: var(--mu); }
+
+/* ── PHASE BLOCK ── */
+.phase {
+  border-left: 3px solid var(--ph-info);
+  background: var(--s);
+  border-radius: 0 6px 6px 0;
+  margin-bottom: .75rem;
+  overflow: hidden;
+}
+.phase.action { border-left-color: var(--ph-action); }
+.phase.assess { border-left-color: var(--ph-assess); }
+.phase.close  { border-left-color: var(--ph-close);  }
+
+.phase-label {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  padding: .45rem .875rem;
+  background: var(--s2);
+  border-bottom: 1px solid var(--br);
+}
+.phase-name {
+  font-family: var(--fd);
+  font-size: .72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .1em;
+  color: #fff;
+}
+.phase-time {
+  font-family: var(--fm);
+  font-size: .65rem;
+  color: var(--mu);
+  margin-left: auto;
+}
+
+/* ── STEP ROW ── */
+.step {
+  display: grid;
+  grid-template-columns: 2.1rem 1fr;
+  gap: 0;
+  padding: .45rem .875rem;
+  border-bottom: 1px solid var(--br);
+  align-items: start;
+}
+.step:last-child { border-bottom: none; }
+
+.step-id {
+  font-family: var(--fd);
+  font-size: .72rem;
+  font-weight: 700;
+  color: var(--mu);
+  padding-top: .1rem;
+  flex-shrink: 0;
+}
+.phase.action .step-id { color: var(--ok); }
+.phase.assess .step-id { color: var(--am); }
+.phase.close  .step-id { color: var(--re); }
+
+.step-body {
+  display: flex;
+  flex-direction: column;
+  gap: .15rem;
+}
+.step-key {
+  font-size: .82rem;
+  font-weight: 600;
+  color: #fff;
+  line-height: 1.3;
+}
+.step-hint {
+  font-size: .74rem;
+  color: var(--mu);
+  line-height: 1.4;
+}
+.step-hint em { color: var(--t); font-style: normal; }
+
+/* ── INLINE MARKERS ── */
+.mk-print {
+  display: inline-block;
+  padding: .1rem .35rem;
+  border-radius: 4px;
+  font-family: var(--fm);
+  font-size: .65rem;
+  font-weight: 700;
+  background: rgba(245,158,11,.12);
+  border: 1px solid rgba(245,158,11,.3);
+  color: var(--am);
+  margin-right: .25rem;
+  vertical-align: middle;
+}
+.mk-live {
+  display: inline-block;
+  padding: .1rem .35rem;
+  border-radius: 4px;
+  font-family: var(--fm);
+  font-size: .65rem;
+  font-weight: 700;
+  background: rgba(0,200,150,.1);
+  border: 1px solid rgba(0,200,150,.3);
+  color: var(--ok);
+  margin-right: .25rem;
+  vertical-align: middle;
+}
+.mk-walk {
+  display: inline-block;
+  font-size: .7rem;
+  margin-right: .2rem;
+}
+
+/* ── CLOSE BANNER ── */
+.close-banner {
+  background: rgba(255,107,107,.08);
+  border: 1px solid rgba(255,107,107,.25);
+  border-left: 3px solid var(--re);
+  border-radius: 0 6px 6px 0;
+  padding: .875rem 1.1rem;
+  margin-top: .75rem;
+}
+.close-label {
+  font-family: var(--fm);
+  font-size: .58rem;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--re);
+  margin-bottom: .35rem;
+}
+.close-line {
+  font-family: var(--fd);
+  font-size: .88rem;
+  font-weight: 700;
+  color: #fff;
+  font-style: italic;
+  line-height: 1.4;
+}
+
+/* ── FEEDBACK BOX ── */
+.fb-box {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: .5rem;
+  margin-top: .3rem;
+}
+.fb-col {
+  background: var(--s2);
+  border-radius: 5px;
+  padding: .5rem .65rem;
+}
+.fb-col-head {
+  font-family: var(--fm);
+  font-size: .6rem;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  margin-bottom: .3rem;
+}
+.fb-col.yes .fb-col-head { color: var(--ok); }
+.fb-col.no  .fb-col-head { color: var(--re); }
+.fb-col ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: .15rem;
+}
+.fb-col ul li {
+  font-size: .74rem;
+  color: var(--t);
+  padding-left: .8rem;
+  position: relative;
+  line-height: 1.35;
+}
+.fb-col ul li::before {
+  content: '→';
+  position: absolute;
+  left: 0;
+  color: var(--mu);
+  font-size: .65rem;
+}
+
+/* ── LEGEND ── */
+.legend {
+  display: flex;
+  gap: .875rem;
+  margin-bottom: 1.25rem;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.leg-item {
+  display: flex;
+  align-items: center;
+  gap: .35rem;
+  font-family: var(--fm);
+  font-size: .64rem;
+  color: var(--mu);
+}
+.leg-bar {
+  width: 3px;
+  height: 1rem;
+  border-radius: 2px;
+}
+
+/* ── PRINT ── */
+@media print {
+  @page { margin: 12mm 10mm; size: A4; }
+
+  body { background: #fff; color: #000; padding: 0; }
+
+  .sheet {
+    max-width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto;
+    gap: 0 6mm;
+    column-gap: 6mm;
+  }
+
+  .sheet-head { grid-column: 1 / -1; margin-bottom: 5mm; }
+  .sheet-eyebrow { color: #666; }
+  .sheet-title { font-size: 1.1rem; color: #000; }
+  .sheet-sub { color: #666; }
+  .timer-strip { display: none; }
+  .legend { display: none; }
+
+  /* column assignment */
+  .phase.col-break { break-before: column; }
+
+  .phase {
+    background: #fff;
+    border-left: 3px solid;
+    border-radius: 0;
+    margin-bottom: 3.5mm;
+    break-inside: avoid;
+  }
+  .phase-label { background: #f4f4f4; border-bottom: 1px solid #ddd; }
+  .phase-name { color: #000; font-size: .67rem; }
+  .phase-time { color: #666; }
+  .step { padding: .3rem .6rem; border-bottom: 1px solid #e8e8e8; }
+  .step:last-child { border-bottom: none; }
+  .step-id { color: #999; font-size: .68rem; }
+  .phase.action .step-id { color: #008f70; }
+  .phase.assess .step-id { color: #b07a00; }
+  .phase.close  .step-id { color: #c0392b; }
+  .step-key { color: #000; font-size: .76rem; }
+  .step-hint { color: #555; font-size: .69rem; }
+  .step-hint em { color: #222; }
+  .mk-print { background: #fff3cd; border-color: #c8a200; color: #7a5c00; }
+  .mk-live  { background: #d4f7ed; border-color: #00866a; color: #006050; }
+  .fb-box { grid-template-columns: 1fr 1fr; }
+  .fb-col { background: #f7f7f7; }
+  .fb-col.yes .fb-col-head { color: #008f70; }
+  .fb-col.no  .fb-col-head { color: #c0392b; }
+  .fb-col ul li { color: #222; font-size: .68rem; }
+  .close-banner {
+    background: #fff5f5;
+    border-color: #c0392b;
+    grid-column: 1 / -1;
+  }
+  .close-label { color: #c0392b; }
+  .close-line { color: #000; }
+}
+</style>
+</head>
+<body>
+<div class="sheet">
+
+  <!-- HEADER -->
+  <div class="sheet-head">
+    <div class="sheet-eyebrow">TESDA TM1 · COC 1 Quick Reference</div>
+    <div class="sheet-title">Facilitate Training Sessions — Demo Flow</div>
+    <div class="sheet-sub">Trainer: John Micheal Acera &nbsp;·&nbsp; CSS NC II UC3: Setting-up Computer Servers</div>
+    <div class="timer-strip">
+      <div class="timer-pill tp-prep">PREP 5 min</div>
+      <div class="timer-pill tp-fac">FACILITATION 30 min</div>
+      <div class="timer-pill tp-total">TOTAL 35 min</div>
+    </div>
+  </div>
+
+  <!-- LEGEND -->
+  <div class="legend">
+    <div class="leg-item"><div class="leg-bar" style="background:var(--ph-info)"></div>Info / Intro</div>
+    <div class="leg-item"><div class="leg-bar" style="background:var(--ph-action)"></div>Action / Delivery</div>
+    <div class="leg-item"><div class="leg-bar" style="background:var(--ph-assess)"></div>Assessment</div>
+    <div class="leg-item"><div class="leg-bar" style="background:var(--ph-close)"></div>Close</div>
+    <div class="leg-item"><span class="mk-print">PRINT</span>Ink signature needed</div>
+    <div class="leg-item"><span class="mk-live">LIVE</span>Update on screen</div>
+  </div>
+
+  <!-- PHASE: PREP -->
+  <div class="phase">
+    <div class="phase-label">
+      <span class="phase-name">Phase 1 — Preparation</span>
+      <span class="phase-time">5 min</span>
+    </div>
+    <div class="step">
+      <span class="step-id">SET</span>
+      <div class="step-body">
+        <span class="step-key">3 browser tabs open</span>
+        <span class="step-hint"><em>demo-kit.html</em> · <em>achievement chart</em> · <em>training matrix</em> — projector showing Achievement Chart</span>
+      </div>
+    </div>
+    <div class="step">
+      <span class="step-id">TBL</span>
+      <div class="step-body">
+        <span class="step-key"><span class="mk-print">PRINT</span> Attendance + Self-Assess on table</span>
+        <span class="step-hint">Self-assess face-down · pens ready · server powered on</span>
+      </div>
+    </div>
+    <div class="step">
+      <span class="step-id">RPT</span>
+      <div class="step-body">
+        <span class="step-key">Report to REPM</span>
+        <span class="step-hint"><em>"Venue prepared. 9 areas set. Monitoring tools ready. Ready to begin."</em></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- PHASE: INTRO -->
+  <div class="phase">
+    <div class="phase-label">
+      <span class="phase-name">a — Introduction</span>
+      <span class="phase-time">3 min</span>
+    </div>
+    <div class="step">
+      <span class="step-id">ACK</span>
+      <div class="step-body">
+        <span class="step-key">Acknowledge REPM</span>
+        <span class="step-hint">Address each by name/title</span>
+      </div>
+    </div>
+    <div class="step">
+      <span class="step-id">INT</span>
+      <div class="step-body">
+        <span class="step-key">Introduce self</span>
+        <span class="step-hint"><em>"John Micheal Acera · CSS NC II · UC3: Setting-up Computer Servers · Electronics Sector"</em></span>
+      </div>
+    </div>
+    <div class="step">
+      <span class="step-id">OHS</span>
+      <div class="step-body">
+        <span class="step-key">Highlight: OHS compliant · tools complete</span>
+        <span class="step-hint">Ventilation · electrical · CBLM · PCCs · server equipment — all verified</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- PHASE: ORIENTATION -->
+  <div class="phase action">
+    <div class="phase-label">
+      <span class="phase-name">b — Orientation</span>
+      <span class="phase-time">6 min</span>
+    </div>
+    <div class="step">
+      <span class="step-id">PRA</span>
+      <div class="step-body">
+        <span class="step-key">Prayer</span>
+      </div>
+    </div>
+    <div class="step">
+      <span class="step-id">ATT</span>
+      <div class="step-body">
+        <span class="step-key"><span class="mk-print">PRINT</span> Attendance → pass → ink sign → collect → FILE</span>
+        <span class="step-hint">Immediately into training folder — TESDA evidence</span>
+      </div>
+    </div>
+    <div class="step">
+      <span class="step-id">PRE</span>
+      <div class="step-body">
+        <span class="step-key"><span class="mk-print">PRINT</span> Pre-test: Self-Assess Form 1.1</span>
+        <span class="step-hint"><em>"YES if you can · NO if you can't · sign at bottom"</em> → collect → <span class="mk-live">LIVE</span> enter results into Achievement Chart</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- PHASE: MONITORING TOOLS -->
+  <div class="phase">
+    <div class="phase-label">
+      <span class="phase-name">c — Monitoring Tools</span>
+      <span class="phase-time">3 min</span>
+    </div>
+    <div class="step">
+      <span class="step-id">PCT</span>
+      <div class="step-body">
+        <span class="step-key">Progress Chart</span>
+        <span class="step-hint">Per-trainee · per-activity · trainer-maintained</span>
+      </div>
+    </div>
+    <div class="step">
+      <span class="step-id">ACH</span>
+      <div class="step-body">
+        <span class="step-key">Achievement Chart</span>
+        <span class="step-hint"><em>C</em> = Competent · <em>NYC</em> = Not Yet · <em>IP</em> = In Progress · all C's = ready for NA</span>
+      </div>
+    </div>
+    <div class="step">
+      <span class="step-id">MTX</span>
+      <div class="step-body">
+        <span class="step-key">Training Matrix</span>
+        <span class="step-hint">Session-by-session schedule · 21 sessions · LO1 → LO2 → LO3</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- PHASE: CBT PRINCIPLES -->
+  <div class="phase">
+    <div class="phase-label">
+      <span class="phase-name">d — 10 CBT Principles</span>
+      <span class="phase-time">3 min</span>
+    </div>
+    <div class="step">
+      <span class="step-id">3×</span>
+      <div class="step-body">
+        <span class="step-key">Discuss 3 in full</span>
+        <span class="step-hint"><em>1. TR-based</em> · <em>2. Self-paced</em> · <em>3. Work-based tasks</em></span>
+      </div>
+    </div>
+    <div class="step">
+      <span class="step-id">7×</span>
+      <div class="step-body">
+        <span class="step-key">Narrate remaining 7 — advance slides only</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- PHASE: ROLES -->
+  <div class="phase">
+    <div class="phase-label">
+      <span class="phase-name">e — Roles in CBT</span>
+      <span class="phase-time">1 min</span>
+    </div>
+    <div class="step">
+      <span class="step-id">→</span>
+      <div class="step-body">
+        <span class="step-key">Narrate only</span>
+        <span class="step-hint">Trainer = facilitator / resource person &nbsp;·&nbsp; Trainee = self-directed learner</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- PHASE: QUAL OVERVIEW -->
+  <div class="phase action col-break">
+    <div class="phase-label">
+      <span class="phase-name">f — Qualification Overview</span>
+      <span class="phase-time">5 min</span>
+    </div>
+    <div class="step">
+      <span class="step-id">CMP</span>
+      <div class="step-body">
+        <span class="step-key">Basic · Common · Core competencies</span>
+        <span class="step-hint">UC1 · UC2 · <em>UC3 ← this unit</em></span>
+      </div>
+    </div>
+    <div class="step">
+      <span class="step-id">TUR</span>
+      <div class="step-body">
+        <span class="step-key"><span class="mk-walk">🚶</span>Tour 9 learning areas</span>
+        <span class="step-hint">Name each area · NO touching or moving signage</span>
+      </div>
+    </div>
+    <div class="step">
+      <span class="step-id">CBL</span>
+      <div class="step-body">
+        <span class="step-key"><span class="mk-print">PRINT</span> CBLM distribution</span>
+        <span class="step-hint">Borrower's Slip → trainee signs → collect slips</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- PHASE: TOPIC + VIDEO -->
+  <div class="phase action">
+    <div class="phase-label">
+      <span class="phase-name">g–h — Topic + Video</span>
+      <span class="phase-time">2 min</span>
+    </div>
+    <div class="step">
+      <span class="step-id">SLD</span>
+      <div class="step-body">
+        <span class="step-key">Topic slide — one concept</span>
+        <span class="step-hint">e.g. types of user accounts</span>
+      </div>
+    </div>
+    <div class="step">
+      <span class="step-id">VID</span>
+      <div class="step-body">
+        <span class="step-key">Video clip — play or describe</span>
+        <span class="step-hint">Network service configuration demo</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- PHASE: DEMO -->
+  <div class="phase action">
+    <div class="phase-label">
+      <span class="phase-name">i — Demonstration of Skills</span>
+      <span class="phase-time">2 min</span>
+    </div>
+    <div class="step">
+      <span class="step-id">→</span>
+      <div class="step-body">
+        <span class="step-key">Move to server workstation</span>
+        <span class="step-hint">Narrate every single action aloud · Task Sheet 3.1-1: create user account</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- PHASE: COUNTER-DEMO -->
+  <div class="phase action">
+    <div class="phase-label">
+      <span class="phase-name">j — Counter-Demonstration</span>
+      <span class="phase-time">1 min</span>
+    </div>
+    <div class="step">
+      <span class="step-id">→</span>
+      <div class="step-body">
+        <span class="step-key">Trainee performs same task</span>
+        <span class="step-hint"><em>"I will give you enough time to hone and master the skill"</em> · you observe with PCC</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- PHASE: INSTITUTIONAL ASSESSMENT -->
+  <div class="phase assess">
+    <div class="phase-label">
+      <span class="phase-name">k — Institutional Assessment + Feedback</span>
+      <span class="phase-time">2 min</span>
+    </div>
+    <div class="step">
+      <span class="step-id">SAG</span>
+      <div class="step-body">
+        <span class="step-key">Self-Assessment Guide filled + signed</span>
+      </div>
+    </div>
+    <div class="step">
+      <span class="step-id">WRI</span>
+      <div class="step-body">
+        <span class="step-key">Written Exam: 50 items · 75% passing · 60 min</span>
+      </div>
+    </div>
+    <div class="step">
+      <span class="step-id">PCC</span>
+      <div class="step-body">
+        <span class="step-key">Practical — observe with PCC</span>
+      </div>
+    </div>
+    <div class="step">
+      <span class="step-id">FDB</span>
+      <div class="step-body">
+        <span class="step-key">Feedback — both scenarios</span>
+        <div class="fb-box">
+          <div class="fb-col yes">
+            <div class="fb-col-head">✓ Satisfactory</div>
+            <ul>
+              <li>Strengths (specific)</li>
+              <li>"You are Competent"</li>
+              <li>"Proceed to next competency"</li>
+            </ul>
+          </div>
+          <div class="fb-col no">
+            <div class="fb-col-head">✗ Not Yet</div>
+            <ul>
+              <li>Strengths first (specific)</li>
+              <li>Gaps (specific)</li>
+              <li>"Practice these steps"</li>
+              <li>"Advise me when ready"</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PHASE: ENTER RESULTS -->
+  <div class="phase assess">
+    <div class="phase-label">
+      <span class="phase-name">l — Enter Results</span>
+      <span class="phase-time">1 min</span>
+    </div>
+    <div class="step">
+      <span class="step-id">→</span>
+      <div class="step-body">
+        <span class="step-key"><span class="mk-live">LIVE</span> Update Achievement Chart on screen</span>
+        <span class="step-hint">Mark C or NYC — visible to trainees and REPM</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- PHASE: SEGWAY -->
+  <div class="phase assess">
+    <div class="phase-label">
+      <span class="phase-name">m — Segway</span>
+      <span class="phase-time">30 sec</span>
+    </div>
+    <div class="step">
+      <span class="step-id">→</span>
+      <div class="step-body">
+        <span class="step-key">All C's on chart →</span>
+        <span class="step-hint"><em>"Upon checking the monitoring tools — the training is finished."</em></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- PHASE: RECOMMEND NA -->
+  <div class="phase close">
+    <div class="phase-label">
+      <span class="phase-name">n — Recommend National Assessment</span>
+      <span class="phase-time">1 min</span>
+    </div>
+    <div class="step">
+      <span class="step-id">→</span>
+      <div class="step-body">
+        <span class="step-key">"All trainees — undergo National Assessment"</span>
+        <span class="step-hint">Assessment Center → fill Assessment Application Form · COC available per unit</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- PHASE: POST-TEST -->
+  <div class="phase close">
+    <div class="phase-label">
+      <span class="phase-name">o — Post-Test</span>
+      <span class="phase-time">1 min</span>
+    </div>
+    <div class="step">
+      <span class="step-id">→</span>
+      <div class="step-body">
+        <span class="step-key">Parallel to pre-test · compare scores for learning gain</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- PHASE: EVAL FORM -->
+  <div class="phase close">
+    <div class="phase-label">
+      <span class="phase-name">p — Training Evaluation Form</span>
+      <span class="phase-time">1 min</span>
+    </div>
+    <div class="step">
+      <span class="step-id">→</span>
+      <div class="step-body">
+        <span class="step-key"><span class="mk-print">PRINT</span> Distribute · anonymous · collect</span>
+        <span class="step-hint">Not filed with TESDA — trainer use only</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- CLOSE BANNER -->
+  <div class="close-banner">
+    <div class="close-label">Final Report to REPM</div>
+    <div class="close-line">"Respected REPM — I am done with the delivery of Training Sessions."</div>
+  </div>
+
+</div>
+</body>
+</html>

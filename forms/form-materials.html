@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Inventory of Training Resources — CSS NC II UC3</title>
+<style>
+:root{
+  --ground:#1A2332;--surface:#243043;--surf2:#2D3D52;
+  --text:#C8D6E5;--muted:#7A8FA6;--accent:#0079FF;--ok:#00C896;
+  --border:#304258;--danger:#FF6B6B;--warn:#F59E0B;
+  --fd:"Trebuchet MS","Gill Sans MT",sans-serif;
+  --fb:"Segoe UI",system-ui,Arial,sans-serif;
+  --fm:"Consolas","Courier New",monospace;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--ground);color:var(--text);font-family:var(--fb);line-height:1.5}
+.page{max-width:960px;margin:0 auto;padding:2rem 2rem 3rem}
+
+.doc-header{text-align:center;border:2px solid var(--border);border-radius:8px;padding:1.25rem;margin-bottom:1.5rem;background:var(--surface)}
+.doc-header .agency{font-family:var(--fm);font-size:.62rem;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);margin-bottom:.3rem}
+.doc-header h1{font-family:var(--fd);font-size:1.2rem;font-weight:700;color:#fff;margin-bottom:.2rem}
+.doc-header .doc-sub{font-size:.82rem;color:var(--muted)}
+.info-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:.6rem;margin-top:.875rem}
+.info-field{display:flex;flex-direction:column;gap:.2rem}
+.info-field label{font-family:var(--fm);font-size:.58rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.info-field input{background:var(--surf2);border:1px solid var(--border);border-radius:4px;padding:.38rem .7rem;color:var(--text);font-family:var(--fb);font-size:.83rem;outline:none}
+.info-field input:focus{border-color:var(--accent)}
+.info-field.span2{grid-column:span 2}
+
+/* LEGEND */
+.legend{display:flex;gap:.5rem;margin-bottom:1.25rem;flex-wrap:wrap;align-items:center}
+.legend-label{font-family:var(--fm);font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-right:.25rem}
+.badge{display:inline-flex;align-items:center;padding:.25rem .65rem;border-radius:12px;font-size:.75rem;font-weight:600;font-family:var(--fm)}
+.badge-ok{background:rgba(0,200,150,.12);border:1px solid rgba(0,200,150,.3);color:var(--ok)}
+.badge-warn{background:rgba(245,158,11,.10);border:1px solid rgba(245,158,11,.3);color:var(--warn)}
+.badge-no{background:rgba(255,107,107,.10);border:1px solid rgba(255,107,107,.3);color:var(--danger)}
+
+/* CATEGORY HEADING */
+.cat-block{margin-bottom:1.5rem}
+.cat-title-bar{display:flex;align-items:center;gap:.75rem;padding:.65rem 1rem;background:var(--surf2);border:1px solid var(--border);border-radius:7px 7px 0 0}
+.cat-icon{font-size:1rem}
+.cat-title{font-family:var(--fd);font-size:.95rem;font-weight:700;color:#fff}
+.cat-count{margin-left:auto;font-family:var(--fm);font-size:.68rem;color:var(--muted)}
+
+/* RESOURCE TABLE */
+.res-table{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--border);border-top:none;border-radius:0 0 7px 7px;overflow:hidden;margin-bottom:0}
+.res-table thead th{background:rgba(0,121,255,.07);padding:.55rem .9rem;font-family:var(--fm);font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);border-bottom:1px solid var(--border);text-align:left}
+.res-table thead th.center{text-align:center}
+.res-table tbody tr:not(:last-child) td{border-bottom:1px solid var(--border)}
+.res-table tbody td{padding:.6rem .9rem;font-size:.83rem;color:var(--text);vertical-align:middle}
+.res-table tbody tr:hover{background:rgba(255,255,255,.03)}
+.res-table tbody td.center{text-align:center}
+.res-table tbody input[type=text]{width:100%;background:var(--surf2);border:1px solid var(--border);border-radius:4px;padding:.35rem .5rem;color:var(--text);font-family:var(--fb);font-size:.82rem;outline:none}
+.res-table tbody input[type=text]:focus{border-color:var(--accent)}
+.qty{font-family:var(--fm);text-align:center}
+
+/* STATUS CHIP — CLICKABLE */
+.status-chip{display:inline-block;padding:.2rem .6rem;border-radius:12px;font-size:.72rem;font-weight:600;font-family:var(--fm);cursor:pointer;user-select:none;transition:all .15s}
+.s-avail{background:rgba(0,200,150,.12);border:1px solid rgba(0,200,150,.3);color:var(--ok)}
+.s-missing{background:rgba(255,107,107,.10);border:1px solid rgba(255,107,107,.3);color:var(--danger)}
+.s-repair{background:rgba(245,158,11,.10);border:1px solid rgba(245,158,11,.3);color:var(--warn)}
+
+/* SUMMARY BAR */
+.summary-bar{display:grid;grid-template-columns:repeat(3,1fr);gap:.75rem;margin-bottom:1.5rem}
+.sum-card{background:var(--surface);border:1px solid var(--border);border-radius:7px;padding:.875rem 1rem;display:flex;align-items:center;gap:.875rem}
+.sum-num{font-family:var(--fd);font-size:1.75rem;font-weight:700}
+.sum-detail{display:flex;flex-direction:column;gap:.1rem}
+.sum-label{font-family:var(--fm);font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+
+/* SIG */
+.sig-section{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-top:1.25rem}
+.sig-box{border-top:1px solid var(--border);padding-top:.5rem}
+.sig-label{font-family:var(--fm);font-size:.58rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+
+.print-bar{display:flex;justify-content:flex-end;gap:.75rem;margin-bottom:1.5rem}
+.btn-print{padding:.5rem 1.1rem;background:var(--accent);border:none;border-radius:5px;color:#fff;font-family:var(--fd);font-size:.83rem;font-weight:600;cursor:pointer}
+.btn-print:hover{opacity:.88}
+
+@media print{
+  input::placeholder,textarea::placeholder{color:transparent}
+  body{background:#fff;color:#000}
+  .print-bar,.legend,.summary-bar{display:none}
+  .doc-header{background:#fff;border:2px solid #000}
+  .doc-header h1{color:#000}
+  .doc-header .agency,.doc-header .doc-sub,.info-field label,.cat-count,.sig-label{color:#444}
+  .cat-title-bar{background:#f4f4f4;border-color:#ccc}
+  .cat-title{color:#000}
+  .res-table{background:#fff;border-color:#ccc}
+  .res-table thead th{background:#e8e8e8;color:#333;border-color:#ccc}
+  .res-table tbody td{color:#000}
+  .res-table tbody tr:not(:last-child) td{border-color:#ccc}
+  .res-table tbody input[type=text]{background:#fff;border:1px solid #999;color:#000}
+  .status-chip{border:1px solid #999 !important;color:#000 !important;background:#f9f9f9 !important}
+  .info-field input{background:#fff;border:1px solid #999;color:#000}
+  .sig-box{border-top:1px solid #000}
+  .surface{background:#fff}
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="print-bar">
+    <button class="btn-print" onclick="window.print()">Print Checklist</button>
+  </div>
+
+  <div class="doc-header">
+    <div class="agency">Technical Education and Skills Development Authority (TESDA)</div>
+    <h1>Inventory of Training Resources</h1>
+    <div class="doc-sub">Materials Checklist — Pre-Training Setup Verification</div>
+    <div class="info-grid">
+      <div class="info-field span2">
+        <label>Module / Unit of Competency</label>
+        <input type="text" value="UC3: Setting-up Computer Servers — Computer Systems Servicing NC II">
+      </div>
+      <div class="info-field">
+        <label>Date of Inventory</label>
+        <input type="date">
+      </div>
+      <div class="info-field">
+        <label>Trainer</label>
+        <input type="text" value="John Micheal Acera">
+      </div>
+      <div class="info-field">
+        <label>Training Center</label>
+        <input type="text" placeholder="Name of institution">
+      </div>
+      <div class="info-field">
+        <label>Assessed by</label>
+        <input type="text" placeholder="Inventory taker's name">
+      </div>
+    </div>
+  </div>
+
+  <div class="legend">
+    <span class="legend-label">Status:</span>
+    <span class="badge badge-ok">Available</span>
+    <span class="badge badge-warn">For Repair</span>
+    <span class="badge badge-no">Missing</span>
+    <span style="font-size:.78rem;color:var(--muted);margin-left:.5rem">— Click status chips to toggle</span>
+  </div>
+
+  <div class="summary-bar">
+    <div class="sum-card">
+      <div class="sum-num" id="cnt-avail" style="color:var(--ok)">0</div>
+      <div class="sum-detail"><div class="sum-label">Available</div></div>
+    </div>
+    <div class="sum-card">
+      <div class="sum-num" id="cnt-missing" style="color:var(--danger)">0</div>
+      <div class="sum-detail"><div class="sum-label">Missing</div></div>
+    </div>
+    <div class="sum-card">
+      <div class="sum-num" id="cnt-repair" style="color:var(--warn)">0</div>
+      <div class="sum-detail"><div class="sum-label">For Repair</div></div>
+    </div>
+  </div>
+
+  <!-- A. PRINT RESOURCES -->
+  <div class="cat-block">
+    <div class="cat-title-bar">
+      <span class="cat-icon">📄</span>
+      <span class="cat-title">A. Print Resources</span>
+      <span class="cat-count">Session Plan · CBLM · Forms</span>
+    </div>
+    <table class="res-table">
+      <thead>
+        <tr>
+          <th style="width:3%">#</th>
+          <th style="width:40%">Resource / Document</th>
+          <th class="center" style="width:12%">As per Session Plan</th>
+          <th class="center" style="width:12%">Qty on Hand</th>
+          <th class="center" style="width:14%">Status</th>
+          <th style="width:19%">Remarks</th>
+        </tr>
+      </thead>
+      <tbody id="print-tbody"></tbody>
+    </table>
+  </div>
+
+  <!-- B. NON-PRINT / DIGITAL RESOURCES -->
+  <div class="cat-block">
+    <div class="cat-title-bar">
+      <span class="cat-icon">💻</span>
+      <span class="cat-title">B. Non-Print / Digital Resources</span>
+      <span class="cat-count">AV · Software · Presentations</span>
+    </div>
+    <table class="res-table">
+      <thead>
+        <tr>
+          <th style="width:3%">#</th>
+          <th style="width:40%">Resource / Document</th>
+          <th class="center" style="width:12%">Required</th>
+          <th class="center" style="width:12%">Available</th>
+          <th class="center" style="width:14%">Status</th>
+          <th style="width:19%">Remarks</th>
+        </tr>
+      </thead>
+      <tbody id="nonprint-tbody"></tbody>
+    </table>
+  </div>
+
+  <!-- C. EQUIPMENT -->
+  <div class="cat-block">
+    <div class="cat-title-bar">
+      <span class="cat-icon">🖥️</span>
+      <span class="cat-title">C. Equipment and Tools</span>
+      <span class="cat-count">Machines · Hardware · Networking</span>
+    </div>
+    <table class="res-table">
+      <thead>
+        <tr>
+          <th style="width:3%">#</th>
+          <th style="width:40%">Equipment / Tool</th>
+          <th class="center" style="width:12%">Required Qty</th>
+          <th class="center" style="width:12%">On Hand</th>
+          <th class="center" style="width:14%">Status</th>
+          <th style="width:19%">Remarks</th>
+        </tr>
+      </thead>
+      <tbody id="equip-tbody"></tbody>
+    </table>
+  </div>
+
+  <!-- D. SUPPLIES -->
+  <div class="cat-block">
+    <div class="cat-title-bar">
+      <span class="cat-icon">📦</span>
+      <span class="cat-title">D. Supplies and Consumables</span>
+    </div>
+    <table class="res-table">
+      <thead>
+        <tr>
+          <th style="width:3%">#</th>
+          <th style="width:40%">Supply Item</th>
+          <th class="center" style="width:12%">Required Qty</th>
+          <th class="center" style="width:12%">On Hand</th>
+          <th class="center" style="width:14%">Status</th>
+          <th style="width:19%">Remarks</th>
+        </tr>
+      </thead>
+      <tbody id="supplies-tbody"></tbody>
+    </table>
+  </div>
+
+  <!-- SIGNATURES -->
+  <div style="background:var(--surface);border:1px solid var(--border);border-radius:7px;padding:1.1rem;margin-bottom:1.5rem">
+    <div style="font-family:var(--fd);font-size:.85rem;font-weight:700;color:#fff;margin-bottom:.875rem">Certification</div>
+    <p style="font-size:.82rem;color:var(--muted);margin-bottom:1rem">I hereby certify that the above inventory is a true and accurate account of the training resources available for this session.</p>
+    <div class="sig-section">
+      <div class="sig-box">
+        <div style="height:2.75rem"></div>
+        <div class="sig-label">Trainer's Signature over Printed Name</div>
+      </div>
+      <div class="sig-box">
+        <div style="height:2.75rem"></div>
+        <div class="sig-label">Date Verified</div>
+      </div>
+    </div>
+  </div>
+
+  <div style="text-align:center;font-family:var(--fm);font-size:.6rem;letter-spacing:.08em;color:var(--muted)">
+    TESDA TM1 COC 1 · Computer Systems Servicing NC II · UC3: Set-up Computer Servers · Trainer: John Micheal Acera
+  </div>
+
+</div>
+
+<script src="js/demo-store.js"></script>
+<script>
+const printItems = [
+  ['Session Plan (UC3: Setting-up Computer Servers)', '1',''],
+  ['Information Sheet 3.1-1: User Accounts and Access Levels', '1 set',''],
+  ['Information Sheet 3.1-2: Creating User Accounts on Server OS', '1 set',''],
+  ['Information Sheet 3.1-3: Security Checks on User Access', '1 set',''],
+  ['Information Sheet 3.2-1: Server Routine Verification Procedures', '1 set',''],
+  ['Information Sheet 3.2-2: Network Service Configuration', '1 set',''],
+  ['Information Sheet 3.2-3: Testing Network Services', '1 set',''],
+  ['Information Sheet 3.2-4: Troubleshooting Network Events', '1 set',''],
+  ['Information Sheet 3.3-1: Documentation Standards', '1 set',''],
+  ['Information Sheet 3.3-2: Pre-deployment Procedures', '1 set',''],
+  ['Information Sheet 3.3-3: Server Configuration Handover', '1 set',''],
+  ['Self-Check Sheets 3.1-1 to 3.3-3 (11 sheets)', '1 set/trainee',''],
+  ['Answer Keys 3.1-1 to 3.3-3 (11 sheets — Trainer copy only)', '1 set',''],
+  ['Task Sheets 3.1-1, 3.1-2, 3.2-1 to 3.2-3, 3.3-1, 3.3-2 (7 sheets)', '1 set/trainee',''],
+  ['Performance Criteria Checklists (PCCs) — 7 sheets', '1 set/trainee',''],
+  ['Evidence Plan', '1',''],
+  ['Table of Specifications (50-item)', '1',''],
+  ['Data Gathering Instrument (DGI)', '1/trainee',''],
+  ['Self-Assessment Check Form (Form 1.1)', '1/trainee',''],
+  ['Attendance Sheet', '1',''],
+  ['Achievement Chart', '1',''],
+  ['Training Session Evaluation Form', '1/trainee',''],
+];
+
+const nonprintItems = [
+  ['demo-kit.html — Interactive CBT Orientation & Pre-Assessment App', '1 (laptop)', ''],
+  ['Laptop/PC with demo-kit.html loaded (trainer station)', '1', ''],
+  ['LCD Projector or large monitor / smart TV', '1', ''],
+  ['Video: Network Service Configuration Demonstration', '1', ''],
+  ['Windows Server 2019/2022 ISO or installed NOS image', '1', ''],
+  ['Virtual Machine software (VMware / VirtualBox) if no physical server', '1', ''],
+];
+
+const equipItems = [
+  ['Computer with Windows Server NOS (physical or VM)', '1', ''],
+  ['Trainer\'s Laptop / Desktop Computer', '1', ''],
+  ['Network Switch (managed or unmanaged, 8-port or higher)', '1', ''],
+  ['UTP Network Cables (Cat5e / Cat6, patch cables)', '5 pcs', ''],
+  ['LCD Projector / Projector Screen', '1 set', ''],
+  ['Extension cord / power strip', '2', ''],
+  ['Whiteboard and eraser', '1', ''],
+  ['Whiteboard markers (black, blue, red)', '1 set', ''],
+];
+
+const suppliesItems = [
+  ['Bond paper (short/long, for printed forms)', '1 ream', ''],
+  ['Ballpoint pens (one per trainee)', '1/trainee', ''],
+  ['Permanent markers', '2 pcs', ''],
+  ['Stapler and staple wires', '1 set', ''],
+  ['Clear book / portfolio folder (for submissions)', '1', ''],
+  ['Printed forms (DGI, Attendance, Eval, Achievement)', '1 set', ''],
+];
+
+const statuses = ['Available','For Repair','Missing'];
+const statusClass = {'Available':'s-avail','For Repair':'s-repair','Missing':'s-missing'};
+
+function makeRow(idx, item, tbodyId){
+  const [name, req, rem] = item;
+  const tr = document.createElement('tr');
+  tr.innerHTML = `
+    <td class="qty" style="color:var(--muted);font-size:.72rem">${idx}</td>
+    <td>${name}</td>
+    <td class="qty">${req}</td>
+    <td class="qty"><input type="text" style="width:4rem;text-align:center" placeholder="${req}"></td>
+    <td class="center">
+      <span class="status-chip s-avail" data-state="0">Available</span>
+    </td>
+    <td><input type="text" placeholder="${rem}"></td>
+  `;
+  const chip = tr.querySelector('.status-chip');
+  chip.addEventListener('click', () => {
+    const cur = parseInt(chip.dataset.state);
+    const next = (cur + 1) % statuses.length;
+    chip.dataset.state = next;
+    chip.className = 'status-chip ' + statusClass[statuses[next]];
+    chip.textContent = statuses[next];
+    updateSummary();
+  });
+  return tr;
+}
+
+function populateTable(items, tbodyId){
+  const tbody = document.getElementById(tbodyId);
+  items.forEach((item,i) => tbody.appendChild(makeRow(i+1, item, tbodyId)));
+}
+
+function updateSummary(){
+  const all = document.querySelectorAll('.status-chip');
+  let a=0,m=0,r=0;
+  all.forEach(c => {
+    const s = statuses[parseInt(c.dataset.state)];
+    if(s==='Available') a++;
+    else if(s==='Missing') m++;
+    else r++;
+  });
+  document.getElementById('cnt-avail').textContent = a;
+  document.getElementById('cnt-missing').textContent = m;
+  document.getElementById('cnt-repair').textContent = r;
+}
+
+populateTable(printItems, 'print-tbody');
+populateTable(nonprintItems, 'nonprint-tbody');
+populateTable(equipItems, 'equip-tbody');
+populateTable(suppliesItems, 'supplies-tbody');
+updateSummary();
+
+(function persistMaterials(){
+  const KEY = 'materials-custom';
+  function serialize(){
+    return {
+      metaFields: [...document.querySelectorAll('.info-field input')].map(i=>i.value),
+      rows: [...document.querySelectorAll('tbody tr')].map(tr=>{
+        const inputs = tr.querySelectorAll('input');
+        const chip = tr.querySelector('.status-chip');
+        return {
+          qty: inputs[0]?.value || '',
+          remarks: inputs[1]?.value || '',
+          status: chip ? parseInt(chip.dataset.state, 10) : 0
+        };
+      })
+    };
+  }
+  function save(){ DemoStore.set(KEY, serialize()); }
+  const saved = DemoStore.get(KEY);
+  if(saved){
+    if(saved.metaFields){
+      document.querySelectorAll('.info-field input').forEach((inp,i)=>{ if(saved.metaFields[i]!=null) inp.value = saved.metaFields[i]; });
+    }
+    if(Array.isArray(saved.rows)){
+      [...document.querySelectorAll('tbody tr')].forEach((tr,i)=>{
+        const row = saved.rows[i];
+        if(!row) return;
+        const inputs = tr.querySelectorAll('input');
+        if(inputs[0]) inputs[0].value = row.qty || '';
+        if(inputs[1]) inputs[1].value = row.remarks || '';
+        const chip = tr.querySelector('.status-chip');
+        if(chip && row.status != null){
+          chip.dataset.state = row.status;
+          chip.className = 'status-chip ' + statusClass[statuses[row.status]];
+          chip.textContent = statuses[row.status];
+        }
+      });
+      updateSummary();
+    }
+  }
+  document.addEventListener('click', (e)=>{
+    if(e.target.classList.contains('status-chip')) save();
+  });
+  document.addEventListener('input', (e)=>{
+    if(e.target.closest('tbody') || e.target.closest('.info-field')) save();
+  });
+})();
+</script>
+<script src="js/demo-shell.js"></script>
+</body>
+</html>
