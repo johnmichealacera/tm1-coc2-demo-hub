@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="TM1 COC 1 Demo Hub">
+  <defs>
+    <linearGradient id="bg" x1="12" y1="4" x2="56" y2="60" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#1a2433"/>
+      <stop offset="1" stop-color="#121a26"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="18" y1="14" x2="48" y2="50" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0079ff"/>
+      <stop offset="1" stop-color="#00c896"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="url(#bg)"/>
+  <rect x="14" y="12" width="28" height="36" rx="4" fill="#243043" stroke="#304258" stroke-width="2"/>
+  <rect x="20" y="18" width="16" height="3" rx="1.5" fill="#7a8fa6"/>
+  <rect x="20" y="25" width="16" height="3" rx="1.5" fill="#7a8fa6"/>
+  <rect x="20" y="32" width="10" height="3" rx="1.5" fill="#7a8fa6"/>
+  <circle cx="44" cy="44" r="14" fill="url(#accent)"/>
+  <text x="44" y="49" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" fill="#ffffff">1</text>
+</svg>
