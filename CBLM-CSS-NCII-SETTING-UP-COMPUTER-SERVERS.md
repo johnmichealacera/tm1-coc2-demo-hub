@@ -22,7 +22,7 @@ This Competency-Based Learning Material on **Setting-up Computer Servers** would
 
 First and foremost, I am deeply grateful to my family for their unending love, patience, and understanding throughout this journey — for the sacrifices made and the encouragement given whenever the workload felt heavy.
 
-I would also like to express my sincere appreciation to the trainers, administrators, and staff of **Surigao Education Center** for their generous support and for providing a conducive venue for our training.
+I would also like to express my sincere appreciation to the trainers, administrators, and staff of **Bucas Grande Foundation College** for their generous support and for providing a conducive venue for our training.
 
 My heartfelt thanks go to my trainer, for generously sharing knowledge and skills, and for providing the guidance and motivation needed throughout this process.
 

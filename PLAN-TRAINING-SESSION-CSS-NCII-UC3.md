@@ -8,7 +8,7 @@ PLAN TRAINING SESSION
 
 **Unit of Competency:** Set-up Computer Servers (ELC724333)
 
-**Training Center:** Surigao Education Center
+**Training Center:** Bucas Grande Foundation College
 
 **Trainer:** John Micheal Acera
 
@@ -169,6 +169,8 @@ Already built and complete: **`cblm_files/CSS NC II - CBLM.docx`** (and `CBLM-CS
 
 No changes needed — this file is the single source of truth for all instructional content referenced throughout this Plan Training Session document.
 
+> For the external sources (TESDA site, Training Regulation, Microsoft Learn documentation, reference videos) consulted in preparing this CBLM's content, see **`REFERENCES-CSS-NCII-UC3.md`**.
+
 ---
 
 ## 9. Evidence Plan
@@ -229,7 +231,7 @@ Prepared by: **JOHN MICHEAL ACERA**, CSS NC II Trainer
 |---|---|
 | **Candidate name:** | `[Trainee Name]` |
 | **Assessor name:** | John Micheal Acera |
-| **Assessment Center:** | Surigao Education Center |
+| **Assessment Center:** | Bucas Grande Foundation College |
 | **Competency Standard:** | Computer Systems Servicing NC II |
 | **Unit of Competency:** | Set-up Computer Servers |
 | **Instructions for the assessor:** | Given a Windows Server with NOS, a network access policy scenario, and the required tools/equipment, the candidate will be able to set up user access, configure network services, and perform pre-deployment testing and documentation within 4 hours. |
@@ -511,11 +513,17 @@ Two versions, same content, different use:
 
 ## 17. Progress Chart
 
-Already built and in use: **`forms/form-progress.html`** — per-trainee, expandable LO accordion, activity-level tracking.
+Two versions, same purpose:
+
+- **`forms/form-progress-chart.html`** — master grid matching the official TESDA-style layout (one row per trainee, Pre-Test/Post-Test columns, checkmark columns grouped by LO under "Core Competency: Set-up Computer Servers", Remarks column, Prepared/Approved-by signature blocks). This is the version to print/submit.
+- **`forms/form-progress.html`** — the trainer's live digital tracker: per-trainee, expandable LO accordion with activity-level tracking (Self-Study/Videoclips/Demonstration status per Information Sheet and Task Sheet). Useful for day-to-day tracking, but not the submission format.
 
 ## 18. Achievement Chart
 
-Already built and in use: **`forms/form-achievement.html`** — 15-trainee × 10-task interactive grid, per-LO stats.
+Two versions, same purpose:
+
+- **`forms/form-achievement-chart.html`** — master grid matching the official TESDA-style layout (one row per trainee, Pre-Test/Post-Test columns, 20 granular task-level columns grouped by LO under "Core Competency: Set-up Computer Servers", Remarks column, Prepared/Approved-by signature blocks), sourced from the actual PCC criteria in the CBLM. This is the version to print/submit.
+- **`forms/form-achievement.html`** — the trainer's live digital tracker: 15-trainee × 10-task interactive grid with C/NYC/IP status per LO and summary stats. Useful for day-to-day tracking, but not the submission format.
 
 ## 19. Training Program Evaluation Form
 
@@ -527,4 +535,4 @@ Personal document — not fabricated here. Insert the trainer's actual NC II cer
 
 ---
 
-*TESDA · Computer Systems Servicing NC II — UC3: Set-up Computer Servers · Plan Training Session Portfolio · Trainer: John Micheal Acera · Surigao Education Center*
+*TESDA · Computer Systems Servicing NC II — UC3: Set-up Computer Servers · Plan Training Session Portfolio · Trainer: John Micheal Acera · Bucas Grande Foundation College*

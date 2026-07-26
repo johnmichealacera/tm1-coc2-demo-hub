@@ -6,7 +6,7 @@ SUPERVISE WORK-BASED LEARNING
 
 **Qualification Title:** Computer Systems Servicing NC II
 
-**Training Center:** Surigao Education Center
+**Training Center:** Bucas Grande Foundation College
 
 **Trainer:** John Micheal Acera
 
@@ -285,7 +285,7 @@ CSS NC II Trainer
 
 Dear Trainees:
 
-The following questionnaire is designed to evaluate the effectiveness of the Supervised Industry Learning (SIL) or On-the-Job Training (OJT) you had with the Industry Partner of **Surigao Education Center**. Please check the appropriate box corresponding to your rating for each question. The results of this evaluation shall serve as a basis for improving the design and management of the SIL/OJT program to maximize its benefits. Thank you for your cooperation.
+The following questionnaire is designed to evaluate the effectiveness of the Supervised Industry Learning (SIL) or On-the-Job Training (OJT) you had with the Industry Partner of **Bucas Grande Foundation College**. Please check the appropriate box corresponding to your rating for each question. The results of this evaluation shall serve as a basis for improving the design and management of the SIL/OJT program to maximize its benefits. Thank you for your cooperation.
 
 **Legend:** 5 – Outstanding · 4 – Very Good/Very Satisfactory · 3 – Good/Adequate · 2 – Fair/Satisfactory · 1 – Poor/Unsatisfactory · NA – Not Applicable
 
@@ -293,14 +293,14 @@ The following questionnaire is designed to evaluate the effectiveness of the Sup
 
 | Item | Question | 1 | 2 | 3 | 4 | 5 | NA |
 |---|---|:---:|:---:|:---:|:---:|:---:|:---:|
-| 1 | Has Surigao Education Center conducted an orientation about the SIL/OJT program, its requirements, preparations needed, and expectations? | | | | | | |
-| 2 | Has Surigao Education Center provided the necessary assistance, such as referrals or recommendations, in finding a host company for your OJT? | | | | | | |
-| 3 | Has Surigao Education Center shown coordination with the Industry Partner in the design and supervision of your SIL/OJT? | | | | | | |
+| 1 | Has Bucas Grande Foundation College conducted an orientation about the SIL/OJT program, its requirements, preparations needed, and expectations? | | | | | | |
+| 2 | Has Bucas Grande Foundation College provided the necessary assistance, such as referrals or recommendations, in finding a host company for your OJT? | | | | | | |
+| 3 | Has Bucas Grande Foundation College shown coordination with the Industry Partner in the design and supervision of your SIL/OJT? | | | | | | |
 | 4 | Was your in-school training adequate to undertake the Industry Partner assignment and its challenges? | | | | | | |
-| 5 | Has Surigao Education Center monitored your progress in the Industry? | | | | | | |
+| 5 | Has Bucas Grande Foundation College monitored your progress in the Industry? | | | | | | |
 | 6 | Has the supervision been effective in achieving your OJT objectives and providing feedback when necessary? | | | | | | |
-| 7 | Did Surigao Education Center conduct an assessment of your SIL/OJT program upon completion? | | | | | | |
-| 8 | Were you provided with the results of the Industry's and Surigao Education Center's assessment of your OJT? | | | | | | |
+| 7 | Did Bucas Grande Foundation College conduct an assessment of your SIL/OJT program upon completion? | | | | | | |
+| 8 | Were you provided with the results of the Industry's and Bucas Grande Foundation College's assessment of your OJT? | | | | | | |
 
 **Comments/Suggestions:** ___________________________________________________
 
@@ -310,7 +310,7 @@ The following questionnaire is designed to evaluate the effectiveness of the Sup
 |---|---|:---:|:---:|:---:|:---:|:---:|:---:|
 | 1 | Was the Industry Partner appropriate for your type of training required and/or desired? | | | | | | |
 | 2 | Has the Industry Partner designed the training to meet your objectives and expectations? | | | | | | |
-| 3 | Has the Industry Partner shown coordination with Surigao Education Center in the design and supervision of the SIL/OJT? | | | | | | |
+| 3 | Has the Industry Partner shown coordination with Bucas Grande Foundation College in the design and supervision of the SIL/OJT? | | | | | | |
 | 4 | Has the Industry Partner and its staff welcomed you and treated you with respect and understanding? | | | | | | |
 | 5 | Has the Industry Partner facilitated the training, including provision of necessary resources such as facilities and equipment needed to achieve your OJT objectives? | | | | | | |
 | 6 | Has the Industry Partner assigned a supervisor to oversee your work or training? | | | | | | |
@@ -345,4 +345,4 @@ Personal document — not fabricated here. Insert the trainer's actual NC II cer
 
 ---
 
-*TESDA · Computer Systems Servicing NC II · Supervise Work-Based Learning Portfolio · Trainer: John Micheal Acera · Surigao Education Center*
+*TESDA · Computer Systems Servicing NC II · Supervise Work-Based Learning Portfolio · Trainer: John Micheal Acera · Bucas Grande Foundation College*

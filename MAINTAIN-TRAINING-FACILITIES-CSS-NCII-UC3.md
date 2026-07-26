@@ -8,7 +8,7 @@ MAINTAIN TRAINING FACILITIES
 
 **Unit of Competency:** Set-up Computer Servers
 
-**Training Center:** Surigao Education Center
+**Training Center:** Bucas Grande Foundation College
 
 **Trainer:** John Micheal Acera
 
@@ -51,26 +51,26 @@ Technical Education and Skills Development Authority
 
 > Republic of the Philippines
 > Technical Education Skills Development Authority
-> ***SURIGAO EDUCATION CENTER***
+> ***BUCAS GRANDE FOUNDATION COLLEGE***
 
 **VISION**
 
-`[Insert Surigao Education Center's official Vision Statement]`
+`[Insert Bucas Grande Foundation College's official Vision Statement]`
 
 **MISSION**
 
-`[Insert Surigao Education Center's official Mission Statement]`
+`[Insert Bucas Grande Foundation College's official Mission Statement]`
 
 **GOAL**
 
-`[Insert Surigao Education Center's official institutional Goal Statement]`
+`[Insert Bucas Grande Foundation College's official institutional Goal Statement]`
 
 ---
 
 ## 2. Operational Procedure
 
 > Republic of the Philippines · Technical Education Skills Development Authority
-> ***Surigao Education Center***
+> ***Bucas Grande Foundation College***
 
 ### 2.1 — Computer Workstation / Server (Windows Server NOS)
 
@@ -148,11 +148,11 @@ CSS NC II Trainer
 ## 3. Housekeeping Schedule
 
 > Republic of the Philippines · Technical Education Skills Development Authority
-> ***Surigao Education Center***
+> ***Bucas Grande Foundation College***
 
 | **HOUSEKEEPING SCHEDULE** | |
 |---|---|
-| Qualification | Computer Systems Servicing NC II | Station/Bldg | Surigao Education Center |
+| Qualification | Computer Systems Servicing NC II | Station/Bldg | Bucas Grande Foundation College |
 | Area/Section | Computer Laboratory / Practical Work Area | | |
 | In-Charge | John Micheal Acera | | |
 
@@ -176,7 +176,7 @@ Trainer: **JOHN MICHEAL ACERA**
 ## 4. Workshop Housekeeping Schedule
 
 > Republic of the Philippines · Technical Education Skills Development Authority
-> ***Surigao Education Center***
+> ***Bucas Grande Foundation College***
 
 | **WORKSHOP HOUSEKEEPING SCHEDULE** | | |
 |---|:---:|:---:|
@@ -206,7 +206,7 @@ Trainer: **JOHN MICHEAL ACERA**
 ## 5. Equipment Maintenance Schedule
 
 > Republic of the Philippines · Technical Education Skills Development Authority
-> ***Surigao Education Center***
+> ***Bucas Grande Foundation College***
 
 | **EQUIPMENT MAINTENANCE SCHEDULE** | | | | | | | | |
 |---|---|---|:---:|:---:|:---:|:---:|:---:|---|
@@ -236,7 +236,7 @@ CSS NC II Trainer
 ## 6. Workshop Inspection Checklist
 
 > Republic of the Philippines · Technical Education Skills Development Authority
-> ***Surigao Education Center***
+> ***Bucas Grande Foundation College***
 
 | **WORKSHOP INSPECTION CHECKLIST** | | |
 |---|:---:|:---:|
@@ -276,7 +276,7 @@ CSS NC II Trainer
 ## 7. Equipment Maintenance Inspection Checklist
 
 > Republic of the Philippines · Technical Education Skills Development Authority
-> ***Surigao Education Center***
+> ***Bucas Grande Foundation College***
 
 | **EQUIPMENT MAINTENANCE INSPECTION CHECKLIST** | | |
 |---|---|---|
@@ -308,7 +308,7 @@ CSS NC II Trainer
 ## 8. Inspection Report
 
 > Republic of the Philippines · Technical Education Skills Development Authority
-> ***Surigao Education Center***
+> ***Bucas Grande Foundation College***
 
 | **INSPECTION REPORT** | | | |
 |---|---|---|---|
@@ -330,7 +330,7 @@ CSS NC II Trainer
 ## 9. Work Request
 
 > Republic of the Philippines · Technical Education Skills Development Authority
-> ***Surigao Education Center***
+> ***Bucas Grande Foundation College***
 
 **WORK REQUEST**
 
@@ -353,7 +353,7 @@ CSS NC II Trainer
 ## 10. Danger/Caution Tag-Out Index and Record Audits
 
 > Republic of the Philippines · Technical Education Skills Development Authority
-> ***Surigao Education Center***
+> ***Bucas Grande Foundation College***
 
 **TAG-OUT BILL**
 
@@ -376,7 +376,7 @@ Trainer Supervisor
 ## 11. Waste Segregation List
 
 > Republic of the Philippines · Technical Education Skills Development Authority
-> ***Surigao Education Center***
+> ***Bucas Grande Foundation College***
 
 | **WASTE SEGREGATION LIST** | | | |
 |---|:---:|:---:|:---:|
@@ -397,7 +397,7 @@ Trainer Supervisor
 ## 12. Salvage Report
 
 > Republic of the Philippines · Technical Education Skills Development Authority
-> ***Surigao Education Center***
+> ***Bucas Grande Foundation College***
 
 **SALVAGE REPORT**
 
@@ -418,7 +418,7 @@ Signature over Printed Name
 ## 13. Breakdown/Repair Report
 
 > Republic of the Philippines · Technical Education Skills Development Authority
-> ***Surigao Education Center***
+> ***Bucas Grande Foundation College***
 
 | **BREAKDOWN/REPAIR REPORT** | |
 |---|---|
@@ -443,7 +443,7 @@ Signature over Printed Name
 ## 14. Purchase Request
 
 > Republic of the Philippines · Technical Education Skills Development Authority
-> ***Surigao Education Center***
+> ***Bucas Grande Foundation College***
 
 **PURCHASE REQUEST**
 
@@ -473,14 +473,14 @@ CSS NC II Trainer
 ## 15. Justification Letter
 
 > Republic of the Philippines · Technical Education Skills Development Authority
-> ***Surigao Education Center***
+> ***Bucas Grande Foundation College***
 
 **JUSTIFICATION LETTER**
 
 `[Date]`
 
 `[Program Coordinator / Supervisor Name]`
-Surigao Education Center Coordinator
+Bucas Grande Foundation College Coordinator
 `[Address]`
 
 Dear `[Sir/Madam]`,
@@ -503,7 +503,7 @@ CSS NC II Trainer
 ## 16. Waste Disposal Management
 
 > Republic of the Philippines · Technical Education Skills Development Authority
-> ***Surigao Education Center***
+> ***Bucas Grande Foundation College***
 
 **WASTE DISPOSAL MANAGEMENT**
 
@@ -511,7 +511,7 @@ CSS NC II Trainer
 
 | SECTOR: **Electronics** | | | |
 |---|---|---|---|
-| Training Center: **Surigao Education Center** | | | |
+| Training Center: **Bucas Grande Foundation College** | | | |
 | Area: Computer Laboratory | | | |
 | **Type of Waste** | **Items** | **Waste Category** | **Disposal Method** |
 | Paper Waste | Printed CBLM pages, forms, cartons | Recyclable | Collected and sent to recycling |
@@ -538,7 +538,7 @@ CSS NC II Trainer
 ## 18. The 5S System
 
 > Republic of the Philippines · Technical Education Skills Development Authority
-> ***Surigao Education Center***
+> ***Bucas Grande Foundation College***
 
 ***5S SYSTEM***
 
@@ -578,7 +578,7 @@ CSS NC II Trainer
 ## 19. The 5S Application
 
 > Republic of the Philippines · Technical Education Skills Development Authority
-> ***Surigao Education Center***
+> ***Bucas Grande Foundation College***
 
 **The 5S Applications**
 
@@ -615,4 +615,4 @@ CSS NC II Trainer
 
 ---
 
-*TESDA · Computer Systems Servicing NC II — UC3: Set-up Computer Servers · Maintain Training Facilities Portfolio · Trainer: John Micheal Acera · Surigao Education Center*
+*TESDA · Computer Systems Servicing NC II — UC3: Set-up Computer Servers · Maintain Training Facilities Portfolio · Trainer: John Micheal Acera · Bucas Grande Foundation College*

@@ -3,7 +3,7 @@
 ### Computer Systems Servicing NC II — UC3: Set-up Computer Servers
 
 **Trainer:** John Micheal Acera
-**Training Center:** Surigao Education Center (TESDA-accredited)
+**Training Center:** Bucas Grande Foundation College (TESDA-accredited)
 **Sector:** Electronics
 **Qualification:** Computer Systems Servicing NC II
 **Unit of Competency Covered:** Set-up Computer Servers (33 hours — LO1 9.5h, LO2 12h, LO3 11.5h)
@@ -27,8 +27,8 @@ Please take your seat.
 
 **Trainer:** *(Welcome the Trainees with School Background)*
 
-So welcome to **Surigao Education Center**.
-Surigao Education Center is a TESDA-accredited training center that provides quality technical education and skills development. Here, we ensure that all learnings can be attained together with TESDA.
+So welcome to **Bucas Grande Foundation College**.
+Bucas Grande Foundation College is a TESDA-accredited training center that provides quality technical education and skills development. Here, we ensure that all learnings can be attained together with TESDA.
 
 ---
 
@@ -281,4 +281,4 @@ Goodbye and God bless!
 
 ---
 
-*TESDA TM1 COC 1 · Trainer: John Micheal Acera · CSS NC II UC3: Set-up Computer Servers · Surigao Education Center*
+*TESDA TM1 COC 1 · Trainer: John Micheal Acera · CSS NC II UC3: Set-up Computer Servers · Bucas Grande Foundation College*

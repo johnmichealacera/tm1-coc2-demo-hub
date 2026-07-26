@@ -440,4 +440,4 @@ Also watch: Assessor Script (COC 2) — https://www.youtube.com/watch?v=1s-KNKDL
 
 ---
 
-*TESDA TM1 COC 1 · Trainer Script Video · CSS NC II UC3: Set-up Computer Servers · Surigao Education Center*
+*TESDA TM1 COC 1 · Trainer Script Video · CSS NC II UC3: Set-up Computer Servers · Bucas Grande Foundation College*

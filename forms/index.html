@@ -323,7 +323,7 @@ body {
     </div>
   </section>
 
-  <div class="foot">TESDA TM1 COC 1 · Surigao Education Center · CSS NC II UC3: Set-up Computer Servers · Trainer: John Micheal Acera</div>
+  <div class="foot">TESDA TM1 COC 1 · Bucas Grande Foundation College · CSS NC II UC3: Set-up Computer Servers · Trainer: John Micheal Acera</div>
 </div>
 
 <div class="toast" id="toast"></div>
@@ -339,18 +339,32 @@ const FORMS = [
     badgeLabel: "Slides",
   },
   {
-    title: "Achievement Chart",
-    desc: "Master C / NYC / IP grid across all LO tasks. Primary projected monitoring tool.",
+    title: "Achievement Chart — Live Tracker",
+    desc: "Master C / NYC / IP grid across all LO tasks. Primary projected monitoring tool during the demo.",
     href: "form-achievement.html",
     badge: "live",
     badgeLabel: "Live edit",
   },
   {
-    title: "Progress Chart",
+    title: "Achievement Chart — Official",
+    desc: "TESDA print-format master grid: Pre/Post-Test + 20 PCC-level criteria columns grouped by LO, signature blocks. This is the version to print/submit.",
+    href: "form-achievement-chart.html",
+    badge: "print",
+    badgeLabel: "Print + Submit",
+  },
+  {
+    title: "Progress Chart — Live Tracker",
     desc: "Per-trainee activity tracker for self-study, video, and demonstration.",
     href: "form-progress.html",
     badge: "live",
     badgeLabel: "Live edit",
+  },
+  {
+    title: "Progress Chart — Official",
+    desc: "TESDA print-format master grid: Pre/Post-Test + Assessment-Criteria columns grouped by LO, signature blocks. This is the version to print/submit.",
+    href: "form-progress-chart.html",
+    badge: "print",
+    badgeLabel: "Print + Submit",
   },
   {
     title: "Training Activity Matrix",
@@ -446,7 +460,7 @@ document.getElementById("btn-seed").addEventListener("click", () => {
       "Computer Systems Servicing NC II",
       "UC3: Set-up Computer Servers",
       "John Micheal Acera",
-      "Surigao Education Center",
+      "Bucas Grande Foundation College",
       new Date().toLocaleDateString(),
     ],
   });

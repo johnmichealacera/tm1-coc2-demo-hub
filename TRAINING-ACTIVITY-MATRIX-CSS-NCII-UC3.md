@@ -1,6 +1,6 @@
 Republic of the Philippines
 Technical Education Skills Development Authority
-**SURIGAO EDUCATION CENTER**
+**BUCAS GRANDE FOUNDATION COLLEGE**
 
 ---
 
@@ -21,4 +21,4 @@ CSS NC II Trainer
 
 ---
 
-*TESDA · Computer Systems Servicing NC II — UC3: Set-up Computer Servers · Training Activity Matrix · Surigao Education Center*
+*TESDA · Computer Systems Servicing NC II — UC3: Set-up Computer Servers · Training Activity Matrix · Bucas Grande Foundation College*
