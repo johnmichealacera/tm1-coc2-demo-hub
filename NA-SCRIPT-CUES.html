@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<title>NA Script Cues — TM1 COC 1</title>
+<style>
+  :root {
+    --ink: #e7eef6;
+    --muted: #93a4b8;
+    --faint: #6d8096;
+    --ground: #101820;
+    --panel: #172433;
+    --line: #2c3d52;
+    --morning: #4c8dff;
+    --afternoon: #14b8a6;
+    --assess: #e2a31a;
+    --close: #e36b73;
+    --serif: Georgia, "Iowan Old Style", "Palatino Linotype", Palatino, serif;
+    --sans: "Segoe UI", system-ui, sans-serif;
+  }
+
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body {
+    margin: 0;
+    background: var(--ground);
+    color: var(--ink);
+    font-family: var(--sans);
+  }
+
+  button, a { font: inherit; color: inherit; }
+  button {
+    background: transparent;
+    border: 0;
+    cursor: pointer;
+  }
+  button:focus-visible, a:focus-visible {
+    outline: 2px solid var(--morning);
+    outline-offset: 3px;
+  }
+
+  .deck {
+    min-height: 100%;
+    display: grid;
+    grid-template-rows: 4px 1fr auto;
+  }
+
+  .meter { background: #243246; }
+  .meter > span {
+    display: block;
+    height: 100%;
+    width: 0;
+    background: var(--tone, var(--morning));
+  }
+
+  .stage {
+    display: grid;
+    grid-template-columns: 4.5rem 1fr;
+    min-height: 0;
+  }
+
+  .rail {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: color-mix(in srgb, var(--tone, var(--morning)) 18%, #0c141e);
+    border-right: 1px solid var(--line);
+  }
+  .rail span {
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    font-size: 0.78rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--tone, var(--morning));
+  }
+
+  .slide {
+    min-height: 0;
+    overflow: auto;
+    padding: clamp(1.25rem, 3vw, 2.75rem) clamp(1.25rem, 4vw, 3.5rem) 1.5rem;
+  }
+
+  .kicker {
+    margin: 0 0 0.65rem;
+    color: var(--tone, var(--morning));
+    font-size: 0.92rem;
+  }
+  h1 {
+    margin: 0;
+    max-width: 18ch;
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: clamp(2.1rem, 5vw, 3.6rem);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+  }
+  .say {
+    margin: 1.35rem 0 0;
+    max-width: 38rem;
+    padding-left: 1rem;
+    border-left: 3px solid var(--tone, var(--morning));
+    font-family: var(--serif);
+    font-size: clamp(1.25rem, 2.4vw, 1.7rem);
+    line-height: 1.35;
+  }
+  .points {
+    margin: 1.35rem 0 0;
+    padding: 0;
+    list-style: none;
+    max-width: 46rem;
+    display: grid;
+    gap: 0.45rem;
+  }
+  .points li {
+    display: grid;
+    grid-template-columns: 1.6rem 1fr;
+    gap: 0.35rem;
+    color: var(--ink);
+    font-size: 1.05rem;
+    line-height: 1.35;
+  }
+  .points li::before {
+    content: counter(cue, decimal-leading-zero);
+    counter-increment: cue;
+    color: var(--faint);
+    font-variant-numeric: tabular-nums;
+    padding-top: 0.12rem;
+  }
+  .points { counter-reset: cue; }
+  .points.plain li { grid-template-columns: 1fr; }
+  .points.plain li::before { content: none; }
+  .points.grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 0.35rem 1.5rem;
+  }
+  .action {
+    margin-top: 1.25rem;
+    color: var(--muted);
+    font-size: 0.98rem;
+  }
+  .action strong { color: var(--ink); font-weight: 600; }
+
+  .map {
+    margin-top: 1.25rem;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25rem 1.5rem;
+  }
+  .map h2 {
+    margin: 0 0 0.45rem;
+    font-size: 0.85rem;
+    font-weight: 650;
+    color: var(--tone-local);
+  }
+  .map ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .map button {
+    display: block;
+    width: 100%;
+    text-align: left;
+    padding: 0.28rem 0;
+    color: var(--ink);
+  }
+  .map button:hover { color: var(--morning); }
+  .map .n {
+    color: var(--faint);
+    font-variant-numeric: tabular-nums;
+    margin-right: 0.4rem;
+  }
+
+  .cover-lead {
+    margin-top: 1rem;
+    max-width: 36rem;
+    color: var(--muted);
+    font-size: 1.12rem;
+    line-height: 1.45;
+  }
+  .days {
+    margin-top: 1.75rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+  .days span {
+    border: 1px solid var(--line);
+    padding: 0.45rem 0.7rem;
+    color: var(--muted);
+  }
+  .days b { color: var(--ink); font-weight: 650; }
+
+  .bar {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.7rem 1rem 0.85rem 1.15rem;
+    border-top: 1px solid var(--line);
+    color: var(--faint);
+  }
+  .bar .grow { flex: 1; }
+  .bar button, .keys kbd {
+    border: 1px solid var(--line);
+    background: var(--panel);
+    padding: 0.35rem 0.7rem;
+    color: var(--ink);
+  }
+  .bar button[disabled] { opacity: 0.35; cursor: default; }
+  .keys { font-size: 0.85rem; }
+  kbd { font-family: inherit; }
+
+  .tone-morning { --tone: var(--morning); }
+  .tone-afternoon { --tone: var(--afternoon); }
+  .tone-assess { --tone: var(--assess); }
+  .tone-close { --tone: var(--close); }
+
+  @media (max-width: 800px) {
+    .stage { grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
+    .rail { min-height: 2.2rem; border-right: 0; border-bottom: 1px solid var(--line); }
+    .rail span { writing-mode: horizontal-tb; transform: none; letter-spacing: 0.08em; }
+    .map, .points.grid { grid-template-columns: 1fr; }
+    .keys { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .meter > span { transition: none; }
+  }
+</style>
+</head>
+<body>
+<div class="deck tone-morning" id="deck">
+  <div class="meter" aria-hidden="true"><span id="meter"></span></div>
+  <div class="stage">
+    <div class="rail"><span id="rail">Start</span></div>
+    <main class="slide" id="slide" aria-live="polite"></main>
+  </div>
+  <footer class="bar">
+    <button type="button" id="prev">Back</button>
+    <button type="button" id="next">Next</button>
+    <span class="grow" id="count"></span>
+    <span class="keys"><kbd>←</kbd> <kbd>→</kbd> &nbsp; M map</span>
+    <button type="button" id="map">Map</button>
+  </footer>
+</div>
+<script>
+const slides = [
+  {
+    tone: "morning",
+    rail: "Start",
+    kicker: "TM1 · COC 1 · Facilitate Learning Sessions",
+    title: "Say the beat. Then the next one.",
+    kind: "cover",
+    lead: "Cue cards for the national assessment demo. Each scene shows the line to open with, the points you must hit, and what you do with your hands. Arrow keys move you.",
+    days: [
+      ["Day 1 morning", "Prayer through the nine areas"],
+      ["Day 1 afternoon", "Qualification, topic, both demos"],
+      ["Day 2", "Institutional assessment to close"]
+    ]
+  },
+  { tone: "morning", rail: "Map", kicker: "Whole flow", title: "Jump to a scene", kind: "map" },
+
+  {
+    tone: "morning", rail: "Day 1 · Morning",
+    kicker: "Day 1 · Morning",
+    title: "Greetings and prayer",
+    say: "Good morning. May I request everyone to please stand.",
+    points: [
+      "In the name of the Father, the Son, and the Holy Spirit. Amen.",
+      "Please take your seat."
+    ]
+  },
+  {
+    tone: "morning", rail: "Day 1 · Morning",
+    kicker: "Day 1 · Morning",
+    title: "Welcome the center",
+    say: "Welcome to Surigao Education Center.",
+    points: [
+      "TESDA-accredited training center.",
+      "Quality technical education and skills development.",
+      "Learnings are attained together with TESDA."
+    ]
+  },
+  {
+    tone: "morning", rail: "Day 1 · Morning",
+    kicker: "Day 1 · Morning",
+    title: "Attendance",
+    say: "Please sign the attendance sheet with your name and signature.",
+    action: "Pass the printed attendance sheet. Collect it once everyone has signed."
+  },
+  {
+    tone: "morning", rail: "Day 1 · Morning",
+    kicker: "Day 1 · Morning",
+    title: "Data gathering",
+    say: "I have a structured questionnaire for you to fill out.",
+    points: [
+      "It shows profile, characteristics, and learning styles.",
+      "It guides how you prepare their learning activities.",
+      "Give them 10 minutes.",
+      "Both are college graduates and physically fit.",
+      "Maria is a visual learner.",
+      "Jose is an activist — he learns by having a go."
+    ],
+    action: "Distribute the data gathering form. Collect it: “May I have your papers? Thank you. Thank you.”"
+  },
+  {
+    tone: "morning", rail: "Day 1 · Morning",
+    kicker: "Day 1 · Morning",
+    title: "Pre-test",
+    say: "This written test checks your underpinning knowledge on Setting-up Computer Servers.",
+    points: [
+      "It sets their baseline and preparedness for this unit.",
+      "Give them 30 minutes."
+    ],
+    action: "Time’s up. Collect the papers. Thank them twice."
+  },
+  {
+    tone: "morning", rail: "Day 1 · Morning",
+    kicker: "Day 1 · Morning",
+    title: "What CBT is",
+    say: "Competency-Based Training focuses on the competency the learner can show.",
+    points: [
+      "It is a delivery approach, not a lecture.",
+      "It emphasizes what the learner can do.",
+      "We use it so training keeps pace with technology and customer requirements.",
+      "Stop and ask: Do you have any questions on this?"
+    ]
+  },
+  {
+    tone: "morning", rail: "Day 1 · Morning",
+    kicker: "Day 1 · Morning · lock these ten",
+    title: "Ten principles",
+    say: "The training is based on curriculum developed from competency standards.",
+    grid: true,
+    points: [
+      "Based on curriculum from competency standards",
+      "Modular in structure",
+      "Competency-based, or outcome-based",
+      "Individualized and self-paced",
+      "Based on work that must be performed",
+      "Materials match the standards and the modules",
+      "Assessment collects evidence to the industry standard",
+      "On-the-job and off-the-job",
+      "Recognizes prior learning and current competencies",
+      "Registered with UTPRAS"
+    ],
+    action: "After the list: Do you have any questions?"
+  },
+  {
+    tone: "morning", rail: "Day 1 · Morning",
+    kicker: "Day 1 · Morning · walk with them",
+    title: "Nine learning areas",
+    say: "Please stand and follow me.",
+    points: [
+      "Contextual learning laboratory — science, math, and communication behind the technology",
+      "Trainer’s resource center — materials, training regulations, curriculum exemplars",
+      "Learning resource area — knowledge requirements of the modules",
+      "Computer laboratory — internet and IT applications",
+      "Distance learning — print and non-print, away from the center",
+      "Practical work area — the server workstation for this unit",
+      "Institutional assessment — Recognition of Prior Learning and completion of competencies",
+      "Quality control — tests, calibration, in-process checks",
+      "Support service — tools, materials, and equipment"
+    ],
+    action: "End in the contextual learning laboratory. It is 11:58. Lunch now. Back at exactly 1:00."
+  },
+
+  {
+    tone: "afternoon", rail: "Day 1 · Afternoon",
+    kicker: "Day 1 · Afternoon",
+    title: "Greetings and prayer",
+    say: "Good afternoon. May I request everyone to please stand.",
+    points: [
+      "Same prayer: Father, Son, Holy Spirit. Amen.",
+      "Please take your seat."
+    ]
+  },
+  {
+    tone: "afternoon", rail: "Day 1 · Afternoon",
+    kicker: "Day 1 · Afternoon",
+    title: "The qualification",
+    say: "Your unit is Set-up Computer Servers, under Computer Systems Servicing NC II.",
+    points: [
+      "9.5 hours — set up user access",
+      "12 hours — configure network services",
+      "11.5 hours — testing, documentation, and pre-deployment",
+      "33 hours total, in a local area network",
+      "A competent person can work as a server administrator or network technician",
+      "Activity Training Matrix is the guide",
+      "Progress Chart and Achievement Chart are the monitoring tools"
+    ]
+  },
+  {
+    tone: "afternoon", rail: "Day 1 · Afternoon",
+    kicker: "Day 1 · Afternoon · LO1 · 1.2",
+    title: "Today’s topic",
+    say: "Creation and configuration of user accounts and permissions.",
+    points: [
+      "Learning Outcome 1 — Set-up User Access.",
+      "Do it with the Network Operating System features and the network access policy.",
+      "Play the 3-minute multimedia.",
+      "They prepare materials, tools, and equipment.",
+      "Create accounts, assign groups, create user and shared folders, set access permissions.",
+      "Stay inside the deviations the policy allows.",
+      "Task Sheet 3.1-1 and Performance Criteria Checklist 3.1-1."
+    ]
+  },
+  {
+    tone: "afternoon", rail: "Day 1 · Afternoon",
+    kicker: "Day 1 · Afternoon · you perform",
+    title: "Your demonstration",
+    say: "Please proceed to the practical work area.",
+    points: [
+      "Prepare materials, tools, and equipment",
+      "Open Server Manager",
+      "Go to Active Directory Users and Computers",
+      "Create the security groups and the user accounts",
+      "Assign group membership",
+      "Create the home folder and the shared folders",
+      "Set NTFS permissions and share permissions to the network access policy"
+    ]
+  },
+  {
+    tone: "afternoon", rail: "Day 1 · Afternoon",
+    kicker: "Day 1 · Afternoon · they perform",
+    title: "Their demonstration",
+    say: "I am assessing you with Task Sheet 3.1-1 and the Performance Criteria Checklist.",
+    points: [
+      "Watch the trainee demonstration. Do not reteach it.",
+      "Then send them to the contextual learning laboratory.",
+      "Update the Progress Chart and the Achievement Chart.",
+      "Close the day: everyone is ready for the institutional assessment tomorrow."
+    ]
+  },
+
+  {
+    tone: "assess", rail: "Day 2",
+    kicker: "Day 2 · Institutional assessment",
+    title: "Open the assessment",
+    say: "You will undergo a written test, a demonstration, and an oral interview.",
+    points: [
+      "Morning prayer first. Same lines as Day 1.",
+      "Everyone proceeds to the institutional assessment area.",
+      "Written test: 30 minutes. Collect the papers.",
+      "Demonstration and interview are one trainee at a time."
+    ]
+  },
+  {
+    tone: "assess", rail: "Day 2 · Maria",
+    kicker: "Day 2 · Santos, Maria A.",
+    title: "Call Maria",
+    say: "May I call Santos, Maria A. Please proceed to the institutional assessment area.",
+    points: [
+      "Demonstration is 30 minutes, then the interview.",
+      "Say: Your time starts now.",
+      "Rate the demo with Performance Criteria Checklist 3.1-1 and the evidence plan.",
+      "Interview with the questioning tool — four dimensions of competency."
+    ]
+  },
+  {
+    tone: "assess", rail: "Day 2 · Maria",
+    kicker: "Day 2 · Maria · she should pass these",
+    title: "Maria’s questions",
+    say: "Time’s up. Here are your questions.",
+    points: [
+      "Four user-account types in a Network Operating System: Local, Domain, Built-in, Service.",
+      "When NTFS and Share permissions conflict: the most restrictive effective permission applies."
+    ]
+  },
+  {
+    tone: "assess", rail: "Day 2 · Maria",
+    kicker: "Day 2 · Maria · Competent",
+    title: "Feedback — competent",
+    say: "Congratulations. Job well done. I find you competent.",
+    points: [
+      "She performed the demonstration well.",
+      "She answered the questions correctly.",
+      "The rating comes from the evidence you hold.",
+      "Suggest the National Assessment at any accredited center for CSS NC II.",
+      "Bring 2 pieces of 1×1 ID photos, white background.",
+      "Assessment fee follows the current TESDA schedule. Do not invent an amount.",
+      "Send her to the contextual learning laboratory and update the monitoring tools."
+    ]
+  },
+  {
+    tone: "assess", rail: "Day 2 · Jose",
+    kicker: "Day 2 · Reyes, Jose B.",
+    title: "Call Jose",
+    say: "Reyes, Jose B., please proceed to the institutional assessment area.",
+    points: [
+      "Same shape: 30-minute demonstration, then the interview.",
+      "Your time starts now.",
+      "Time’s up. Here are your questions."
+    ]
+  },
+  {
+    tone: "assess", rail: "Day 2 · Jose",
+    kicker: "Day 2 · Jose · he misses these",
+    title: "Jose’s questions",
+    say: "If Share and NTFS differ, the most restrictive combined permission applies for network access.",
+    points: [
+      "Full Control can change permissions and take ownership.",
+      "Modify can edit and delete. It cannot change permissions.",
+      "Disable the built-in Guest account: it is generic, hard to account for, and it breaks least privilege."
+    ]
+  },
+  {
+    tone: "assess", rail: "Day 2 · Jose",
+    kicker: "Day 2 · Jose · Not Yet Competent",
+    title: "Feedback — not yet",
+    say: "You performed the demonstration well. You did not answer the questions correctly.",
+    points: [
+      "On the evidence: Not Yet Competent.",
+      "Advise a review of Information Sheet 3.1-1 and 3.1-2 before re-assessment.",
+      "Send him to the contextual learning laboratory."
+    ]
+  },
+  {
+    tone: "close", rail: "Day 2 · Close",
+    kicker: "Day 2 · Close",
+    title: "Post-test",
+    say: "This measures the achievement and effectiveness of the training you went through.",
+    points: ["Give them 30 minutes."],
+    action: "Collect the papers. Thank them twice."
+  },
+  {
+    tone: "close", rail: "Day 2 · Close",
+    kicker: "Day 2 · Close",
+    title: "Session evaluation",
+    say: "Rate the trainer, the facilities, and the methodologies.",
+    points: [
+      "The result is used to improve the program.",
+      "Ask for an honest rating. They check the cell that matches their response.",
+      "Give them 10 minutes."
+    ],
+    action: "Collect the evaluation forms. Thank them twice."
+  },
+  {
+    tone: "close", rail: "Day 2 · Close",
+    kicker: "Day 2 · Close",
+    title: "Dismiss",
+    say: "Thank you for your time, everyone. Goodbye and God bless.",
+    points: [
+      "Attendance",
+      "Data gathering",
+      "Pre-test",
+      "Training Activity Matrix — mentioned with the qualification",
+      "Task Sheet 3.1-1 and PCC 3.1-1",
+      "Progress Chart and Achievement Chart — after the demo, and after each rating",
+      "Written test, then the oral questions",
+      "Post-test",
+      "Training session evaluation"
+    ],
+    action: "That is the form order. Maria is Competent. Jose is Not Yet Competent because the oral answers failed, not the hands-on task."
+  }
+];
+
+const deck = document.getElementById("deck");
+const slideEl = document.getElementById("slide");
+const railEl = document.getElementById("rail");
+const meterEl = document.getElementById("meter");
+const countEl = document.getElementById("count");
+const prevBtn = document.getElementById("prev");
+const nextBtn = document.getElementById("next");
+let index = 0;
+
+function esc(value) {
+  return String(value)
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;");
+}
+
+function sceneSlides() {
+  return slides
+    .map((slide, i) => ({ slide, i }))
+    .filter((item) => item.slide.kind !== "cover" && item.slide.kind !== "map");
+}
+
+function renderMap() {
+  const groups = [
+    { label: "Day 1 morning", tone: "var(--morning)", match: (k) => k.includes("Morning") },
+    { label: "Day 1 afternoon", tone: "var(--afternoon)", match: (k) => k.includes("Afternoon") },
+    { label: "Day 2", tone: "var(--assess)", match: (k) => k.startsWith("Day 2") }
+  ];
+  const scenes = sceneSlides();
+  return `<div class="map">${groups.map((group) => {
+    const items = scenes.filter((item) => group.match(item.slide.kicker));
+    return `<section><h2 style="--tone-local:${group.tone}">${group.label}</h2><ol>${items.map((item) => {
+      const n = scenes.indexOf(item) + 1;
+      return `<li><button type="button" data-go="${item.i}"><span class="n">${String(n).padStart(2, "0")}</span>${esc(item.slide.title)}</button></li>`;
+    }).join("")}</ol></section>`;
+  }).join("")}</div>`;
+}
+
+function render() {
+  const slide = slides[index];
+  deck.className = `deck tone-${slide.tone}`;
+  railEl.textContent = slide.rail;
+  let body = `<p class="kicker">${esc(slide.kicker)}</p><h1>${esc(slide.title)}</h1>`;
+  if (slide.kind === "cover") {
+    body += `<p class="cover-lead">${esc(slide.lead)}</p><div class="days">${slide.days.map(([name, note]) => `<span><b>${esc(name)}</b> — ${esc(note)}</span>`).join("")}</div>`;
+  } else if (slide.kind === "map") {
+    body += renderMap();
+  } else {
+    if (slide.say) body += `<p class="say">${esc(slide.say)}</p>`;
+    if (slide.points) {
+      const cls = slide.grid ? "points grid" : "points";
+      body += `<ol class="${cls}">${slide.points.map((point) => `<li>${esc(point)}</li>`).join("")}</ol>`;
+    }
+    if (slide.action) body += `<p class="action">${esc(slide.action)}</p>`;
+  }
+  slideEl.innerHTML = body;
+  const scenes = sceneSlides();
+  const scenePos = scenes.findIndex((item) => item.i === index);
+  countEl.textContent = scenePos >= 0 ? `${scenePos + 1} of ${scenes.length}` : slide.kind === "map" ? "Map" : "Start";
+  meterEl.style.width = `${((index + 1) / slides.length) * 100}%`;
+  prevBtn.disabled = index === 0;
+  nextBtn.disabled = index === slides.length - 1;
+  slideEl.querySelectorAll("[data-go]").forEach((button) => {
+    button.addEventListener("click", () => go(Number(button.dataset.go)));
+  });
+}
+
+function go(next) {
+  index = Math.max(0, Math.min(slides.length - 1, next));
+  render();
+}
+
+prevBtn.addEventListener("click", () => go(index - 1));
+nextBtn.addEventListener("click", () => go(index + 1));
+document.getElementById("map").addEventListener("click", () => go(1));
+
+document.addEventListener("keydown", (event) => {
+  if (event.key === "ArrowRight" || event.key === " " || event.key === "PageDown") {
+    event.preventDefault();
+    go(index + 1);
+  } else if (event.key === "ArrowLeft" || event.key === "PageUp") {
+    event.preventDefault();
+    go(index - 1);
+  } else if (event.key === "Home") {
+    go(0);
+  } else if (event.key === "End") {
+    go(slides.length - 1);
+  } else if (event.key === "m" || event.key === "M") {
+    go(1);
+  }
+});
+
+let touchX = null;
+slideEl.addEventListener("touchstart", (event) => {
+  touchX = event.changedTouches[0].clientX;
+}, { passive: true });
+slideEl.addEventListener("touchend", (event) => {
+  if (touchX == null) return;
+  const delta = event.changedTouches[0].clientX - touchX;
+  if (Math.abs(delta) > 50) go(index + (delta < 0 ? 1 : -1));
+  touchX = null;
+}, { passive: true });
+
+render();
+</script>
+</body>
+</html>

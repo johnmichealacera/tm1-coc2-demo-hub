@@ -4,329 +4,209 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
-<title>Achievement Chart — CSS NC II UC3</title>
+<title>Achievement Chart — Computer Systems Servicing NC II</title>
 <style>
-:root{
-  --ground:#1A2332;--surface:#243043;--surf2:#2D3D52;--surf3:#364961;
-  --text:#C8D6E5;--muted:#7A8FA6;--accent:#0079FF;--ok:#00C896;
-  --border:#304258;--danger:#FF6B6B;--warn:#F59E0B;
-  --fd:"Trebuchet MS","Gill Sans MT",sans-serif;
-  --fb:"Segoe UI",system-ui,Arial,sans-serif;
-  --fm:"Consolas","Courier New",monospace;
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;padding:0;background:#e9eef2;color:#111;font-family:Arial,Helvetica,sans-serif}
+.sheet{background:#fff;margin:12px;padding:10px 12px 16px;overflow-x:auto}
+table.grid{border-collapse:collapse;width:max-content;background:#fff}
+table.grid th,table.grid td{border:1px solid #222;padding:0}
+th.name-h{
+  width:210px;min-width:210px;background:#fff;color:#111;
+  font-size:11px;font-weight:700;letter-spacing:.02em;text-align:center;
+  vertical-align:middle;padding:6px
 }
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--ground);color:var(--text);font-family:var(--fb);line-height:1.5}
-.page{max-width:1400px;margin:0 auto;padding:2rem 2rem 3rem}
+th.task,th.remarks{
+  background:#1f8f3a;color:#fff;width:28px;min-width:28px;max-width:28px;
+  height:248px;vertical-align:bottom;text-align:center;padding:6px 0 4px
+}
+th.task span,th.remarks span{
+  writing-mode:vertical-rl;transform:rotate(180deg);
+  display:inline-block;white-space:nowrap;
+  font-size:8px;font-weight:700;line-height:1.05;letter-spacing:.01em
+}
+td.name{height:22px;width:210px;min-width:210px;padding:0}
+td.name .inner{display:flex;align-items:center;gap:6px;height:22px;padding:0 4px}
+td.name .no{width:18px;flex:none;font-size:11px;text-align:right}
+td.name input,td.remarks input{
+  width:100%;border:0;background:transparent;font:11px Arial,Helvetica,sans-serif;
+  color:#111;outline:none;padding:0 2px
+}
+td.mark,td.remarks{height:22px;text-align:center;vertical-align:middle}
+button.mark{
+  width:100%;height:20px;border:0;background:transparent;cursor:pointer;
+  font:700 10px Arial,Helvetica,sans-serif;color:#111;padding:0
+}
+button.mark.nyc{font-size:8px}
+td.remarks{width:28px;min-width:28px}
+td.remarks input{text-align:center;font-size:9px}
 
-.print-bar{display:flex;justify-content:flex-end;gap:.75rem;margin-bottom:1.5rem}
-.btn-print{padding:.5rem 1.1rem;background:var(--accent);border:none;border-radius:5px;color:#fff;font-family:var(--fd);font-size:.83rem;font-weight:600;cursor:pointer}
-.btn-print:hover{opacity:.88}
-.btn-add{padding:.5rem 1rem;background:none;border:1px dashed var(--border);border-radius:5px;color:var(--muted);font-family:var(--fd);font-size:.83rem;cursor:pointer}
-.btn-add:hover{border-color:var(--accent);color:var(--accent)}
+.foot{margin-top:14px;display:grid;grid-template-columns:380px minmax(720px,1fr) 170px;gap:28px;align-items:start;font-size:12px;line-height:1.4;width:max-content;min-width:100%}
+.foot .label{font-weight:700}
+.foot .qual{font-weight:700;letter-spacing:.03em;margin-top:2px;white-space:nowrap}
+.coc{display:grid;grid-template-columns:minmax(300px,1fr) minmax(380px,1fr);gap:2px 24px}
+.coc div{padding:1px 0}
+.legend .row{display:flex;gap:8px}
+.legend b{display:inline-block;width:36px}
 
-.doc-header{text-align:center;border:2px solid var(--border);border-radius:8px;padding:1.25rem 1.25rem 1rem;margin-bottom:1.5rem;background:var(--surface)}
-.doc-header .agency{font-family:var(--fm);font-size:.62rem;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);margin-bottom:.35rem}
-.doc-header .center-name{font-family:var(--fd);font-size:1.05rem;font-weight:700;color:#fff;text-transform:uppercase;letter-spacing:.03em}
-.doc-header .center-addr{font-size:.72rem;color:var(--muted);margin-bottom:.5rem}
-.doc-header h1{font-family:var(--fd);font-size:1.3rem;font-weight:700;color:var(--accent);letter-spacing:.25em;margin:.4rem 0 .15rem}
-.doc-header .doc-sub{font-size:.82rem;color:var(--muted);margin-bottom:.75rem}
-.info-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:.6rem;margin-top:.5rem;text-align:left}
-.info-field{display:flex;flex-direction:column;gap:.2rem}
-.info-field label{font-family:var(--fm);font-size:.58rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
-.info-field input{background:var(--surf2);border:1px solid var(--border);border-radius:4px;padding:.38rem .7rem;color:var(--text);font-family:var(--fb);font-size:.83rem;outline:none}
-.info-field input:focus{border-color:var(--accent)}
-.info-field.span2{grid-column:span 2}
-
-.toolbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;flex-wrap:wrap;gap:.75rem}
-.legend{display:flex;gap:1rem;flex-wrap:wrap;align-items:center;font-family:var(--fm);font-size:.68rem;color:var(--muted)}
-.legend .chip{display:inline-flex;align-items:center;justify-content:center;width:1.1rem;height:1.1rem;border-radius:3px;border:1px solid var(--border);margin-right:.3rem;vertical-align:middle}
-
-.matrix-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:8px;background:var(--surface)}
-table.ac{border-collapse:collapse;width:100%;min-width:2100px}
-table.ac th, table.ac td{border:1px solid var(--border);padding:.4rem .5rem;text-align:center;vertical-align:middle}
-table.ac thead th{background:var(--surf2);font-family:var(--fd);font-size:.72rem;font-weight:700;color:#fff}
-table.ac thead th.group-core{background:rgba(0,121,255,.14);color:var(--accent);letter-spacing:.08em;text-transform:uppercase;font-size:.78rem}
-table.ac thead th.group-lo{background:rgba(0,121,255,.07);font-size:.68rem;text-transform:none}
-table.ac thead th.pretest,table.ac thead th.posttest{background:#F4E04D;color:#3a3300}
-table.ac thead th .rot{writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap;font-family:var(--fb);font-size:.68rem;font-weight:400;color:var(--text);letter-spacing:.01em;padding:.3rem 0}
-table.ac thead th.group-core,table.ac thead th.group-lo{white-space:nowrap}
-table.ac tbody th.rownum{background:var(--surf2);font-family:var(--fm);font-size:.7rem;color:var(--muted);width:2rem}
-table.ac tbody td.name{text-align:left;font-size:.82rem;white-space:nowrap;min-width:11rem}
-table.ac tbody td.name input{width:100%;background:transparent;border:none;color:var(--text);font-family:var(--fb);font-size:.82rem;outline:none;padding:.15rem}
-table.ac tbody td.name input:focus{background:rgba(0,121,255,.08);border-radius:3px}
-table.ac tbody td.remarks{text-align:left;min-width:12rem}
-table.ac tbody td.remarks input{width:100%;background:transparent;border:none;color:var(--text);font-family:var(--fb);font-size:.78rem;outline:none;padding:.15rem}
-table.ac tbody td.remarks input:focus{background:rgba(0,121,255,.08);border-radius:3px}
-table.ac tbody tr:hover td{background:rgba(255,255,255,.02)}
-
-.chk{display:inline-flex;align-items:center;justify-content:center;width:1.35rem;height:1.35rem;border-radius:4px;border:1px solid var(--border);background:rgba(255,255,255,.03);cursor:pointer;user-select:none;font-size:.85rem;color:var(--ok)}
-.chk:hover{border-color:var(--accent)}
-.chk.on{background:rgba(0,200,150,.16);border-color:rgba(0,200,150,.45)}
-
-.sig-section{display:grid;grid-template-columns:1fr 1fr;gap:2rem;margin-top:2rem;padding:0 .5rem}
-.sig-box{text-align:center}
-.sig-line{border-top:1px solid var(--border);margin-top:2.5rem;padding-top:.4rem;font-family:var(--fd);font-size:.85rem;font-weight:700;color:#fff}
-.sig-role{font-size:.72rem;color:var(--muted)}
-.sig-caption{font-family:var(--fm);font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:.25rem}
-
-@page{size:landscape;margin:8mm}
 @media print{
-  body{background:#fff;color:#000}
-  .page{max-width:none;padding:0}
-  .print-bar,.toolbar .btn-add{display:none}
-  .doc-header{background:#fff;border:2px solid #000;padding:.6rem .75rem .5rem}
-  .doc-header .center-name,.doc-header h1{color:#000}
-  .doc-header .agency,.doc-header .center-addr,.doc-header .doc-sub,.info-field label{color:#333}
-  .info-field input{background:#fff;border:1px solid #999;color:#000}
-  .matrix-wrap{background:#fff;border:1px solid #000;overflow:visible}
-  table.ac{min-width:0;width:100%;table-layout:auto}
-  table.ac th,table.ac td{border:1px solid #666;color:#000;padding:.2rem .25rem}
-  table.ac thead th{background:#eee;color:#000}
-  table.ac thead th.pretest,table.ac thead th.posttest{background:#fdf0a0;color:#000}
-  table.ac thead th .rot{color:#000;font-size:.56rem;max-height:none;white-space:normal}
-  table.ac thead th.group-core{font-size:.7rem;white-space:nowrap}
-  table.ac thead th.group-lo{font-size:.6rem;white-space:normal}
-  table.ac tbody th.rownum{background:#f4f4f4;color:#000}
-  table.ac tbody td.name,table.ac tbody td.remarks{white-space:normal}
-  table.ac tbody td.name input,table.ac tbody td.remarks input{color:#000;font-size:.72rem}
-  .chk{border:1px solid #000;background:#fff;color:#000;width:1rem;height:1rem;font-size:.68rem}
-  .chk.on{background:#dff5cf;border-color:#2a7a12}
-  .legend{display:none}
-  .sig-line{border-top:1px solid #000;color:#000}
-  .sig-section{page-break-inside:avoid}
-  table.ac thead{display:table-header-group}
-  table.ac tbody tr{page-break-inside:avoid}
+  html,body{background:#fff}
+  .sheet{margin:0;padding:0;overflow:visible}
+  button.mark{cursor:default}
+  @page{size:A3 landscape;margin:8mm}
 }
 </style>
 </head>
 <body>
-<div class="page">
-
-  <div class="print-bar">
-    <button class="btn-print" onclick="window.print()">Print Chart</button>
-  </div>
-
-  <div class="doc-header">
-    <div class="agency">Republic of the Philippines · Technical Education and Skills Development Authority</div>
-    <div class="center-name" id="center-name-display">Bucas Grande Foundation College</div>
-    <div class="center-addr">Qualification: Computer Systems Servicing NC II — UC3: Set-up Computer Servers</div>
-    <h1>ACHIEVEMENT CHART</h1>
-    <div class="doc-sub" id="duration-display">Training Duration: <span id="duration-text">[Start Date] to [End Date] (Except weekends)</span></div>
-    <div class="info-grid">
-      <div class="info-field span2">
-        <label>Training Center</label>
-        <input type="text" id="in-center" value="Bucas Grande Foundation College">
-      </div>
-      <div class="info-field">
-        <label>Trainer</label>
-        <input type="text" value="John Micheal Acera">
-      </div>
-      <div class="info-field span2">
-        <label>Training Duration</label>
-        <input type="text" id="in-duration" placeholder="e.g. November 17, 2025 to January 7, 2026 (Except weekends)">
-      </div>
-      <div class="info-field">
-        <label>Date Updated</label>
-        <input type="date">
-      </div>
+<div class="sheet">
+  <table class="grid" id="chart"></table>
+  <div class="foot">
+    <div>
+      <div>Trainer:</div>
+      <div class="qual">JOHN MICHEAL M. ACERA</div>
+      <div class="qual">COMPUTER SYSTEMS SERVICING NC II</div>
     </div>
-  </div>
-
-  <div class="toolbar">
+    <div class="coc" id="coc"></div>
     <div class="legend">
-      <span><span class="chip" style="background:rgba(0,200,150,.16);border-color:rgba(0,200,150,.45)"></span>Achieved</span>
-      <span><span class="chip" style="background:#F4E04D"></span>Pre-/Post-Test</span>
-      <span style="color:var(--muted)">— Click a cell to mark ✓ complete</span>
-    </div>
-    <button class="btn-add" onclick="addTrainee()">+ Add Trainee</button>
-  </div>
-
-  <div class="matrix-wrap">
-    <table class="ac" id="ac-table"></table>
-  </div>
-
-  <div class="sig-section">
-    <div class="sig-box">
-      <div class="sig-caption">Prepared by</div>
-      <div class="sig-line">JOHN MICHEAL ACERA</div>
-      <div class="sig-role">CSS NC II Trainer</div>
-    </div>
-    <div class="sig-box">
-      <div class="sig-caption">Approved by</div>
-      <div class="sig-line">GRETCHEN BOHOL</div>
-      <div class="sig-role">Center Administrator</div>
+      <div class="label">Legend:</div>
+      <div class="row"><b>C</b><span>Competent</span></div>
+      <div class="row"><b>NYC</b><span>Not Yet Competent</span></div>
     </div>
   </div>
-
-  <div style="text-align:center;font-family:var(--fm);font-size:.6rem;letter-spacing:.08em;color:var(--muted);margin-top:2rem">
-    TESDA TM1 COC 1 · Computer Systems Servicing NC II · UC3: Set-up Computer Servers · Trainer: John Micheal Acera
-  </div>
-
 </div>
 <script src="js/demo-store.js"></script>
 <script>
-// Granular task-level columns, two representative items per Learning Content
-// sub-topic (matching SESSION-PLAN-CSS-NCII-UC3.md), sourced from the actual
-// PCC 3.1-1/3.1-2, 3.2-1/3.2-2/3.2-3, 3.3-1/3.3-2 criteria and Information Sheets.
-const LO_GROUPS = [
-  {
-    id:'lo1', title:'LO1 SET-UP USER ACCESS',
-    cols:[
-      'Identify user account types and access levels (Local, Domain, Built-in, Service).',
-      'Distinguish NTFS permissions from Share permissions and apply the most-restrictive rule.',
-      'Create user accounts and groups with correct naming convention.',
-      'Configure NTFS and share permissions on user/shared folders per policy.',
-      'Verify password policy settings meet the required minimums.',
-      'Perform a permission audit on shared folders against the access policy.',
-    ]
-  },
-  {
-    id:'lo2', title:'LO2 CONFIGURE NETWORK SERVICES',
-    cols:[
-      'Verify normal server functions before configuring services.',
-      'Install required server roles/add-ons successfully.',
-      'Configure DNS zone and records correctly.',
-      'Configure and activate the DHCP scope.',
-      'Run baseline operational tests on all configured services.',
-      'Determine the root cause of a simulated service failure.',
-      'Log an unplanned network incident with date, time, and symptoms.',
-      'Resolve or properly escalate the incident and document the resolution.',
-    ]
-  },
-  {
-    id:'lo3', title:'LO3 PERFORM TESTING, DOCUMENTATION AND PRE-DEPLOYMENT PRACTICES',
-    cols:[
-      'Apply documentation standards (accuracy, version control, no plain-text credentials).',
-      'Prepare all required server configuration report sections.',
-      'Perform all pre-deployment operational verification tests.',
-      'Perform all pre-deployment security verification checks.',
-      'Complete the Server Configuration Report in full.',
-      'Obtain the acceptance signature on the technical handover.',
-    ]
-  }
-];
-const ALL_COLS = LO_GROUPS.flatMap(g => g.cols.map(label => ({label, group:g.id})));
-
-let trainees = [
-  {name:'Santos, Maria A.', pre:1, post:1, marks:ALL_COLS.map(()=>1), remarks:'FOR NATIONAL ASSESSMENT'},
-  {name:'Reyes, Jose B.', pre:1, post:0, marks:ALL_COLS.map((c,i)=>i<12?1:0), remarks:'REVIEW LO3 BEFORE ENDORSEMENT'},
-  {name:'Cruz, Ana C.', pre:1, post:1, marks:ALL_COLS.map(()=>1), remarks:'FOR NATIONAL ASSESSMENT'},
-  {name:'Lim, Pedro D.', pre:1, post:0, marks:ALL_COLS.map(()=>0), remarks:''},
-  {name:'Bautista, Rosa E.', pre:1, post:1, marks:ALL_COLS.map(()=>1), remarks:'FOR NATIONAL ASSESSMENT'},
+const COLS = [
+  "Obtain and convey workplace information",
+  "Participate in workplace meetings",
+  "Identify team role and responsibility",
+  "Work as a team member",
+  "Participate in team meetings",
+  "Complete work-related documents",
+  "Integrate personal objectives with goals",
+  "Set and meet work priorities",
+  "Maintain professional growth",
+  "Identify hazards and risks",
+  "Evaluate hazards and risks",
+  "Control hazards and risks",
+  "Maintain OHS awareness",
+  "Assess quality of received materials",
+  "Assess own work",
+  "Engage in quality improvement",
+  "Plan and prepare the computer task",
+  "Input data into the computer",
+  "Access information using a computer",
+  "Produce output using the computer",
+  "Maintain computer equipment",
+  "Assemble computer hardware",
+  "Prepare the installer",
+  "Install operating system and drivers",
+  "Install application software",
+  "Test and document the installation",
+  "Set network configuration",
+  "Set router, access point, or repeater",
+  "Inspect and test the network",
+  "Set up user access",
+  "Configure network services",
+  "Test, document, and pre-deploy",
+  "Plan and prepare for maintenance",
+  "Maintain systems and networks",
+  "Diagnose faults of systems",
+  "Repair systems and networks",
+  "Inspect and test the repair"
 ];
 
-function buildHeader(){
-  const thead = document.createElement('thead');
+const COCS = [
+  "Basic — Participate in Workplace Communication",
+  "COC 1 — Install and Configure Computer Systems",
+  "Basic — Work in a Team Environment",
+  "COC 2 — Set-up Computer Networks",
+  "Basic — Practice Career Professionalism",
+  "COC 3 — Set-up Computer Servers",
+  "Basic — Practice Occupational Health and Safety Procedures",
+  "COC 4 — Maintain and Repair Computer Systems and Networks",
+  "Common — Apply Quality Standards",
+  "",
+  "Common — Perform Computer Operations",
+  ""
+];
 
-  const row1 = document.createElement('tr');
-  row1.innerHTML = `
-    <th rowspan="3" style="width:2rem">#</th>
-    <th rowspan="3" style="min-width:11rem;text-align:left">TRAINEES</th>
-    <th rowspan="3" class="pretest"><span class="rot">PRE-TEST</span></th>
-    <th class="group-core" colspan="${ALL_COLS.length}">CORE COMPETENCY: SET-UP COMPUTER SERVERS</th>
-    <th rowspan="3" class="posttest"><span class="rot">POST-TEST</span></th>
-    <th rowspan="3" style="min-width:12rem">REMARKS</th>
-  `;
+const ROWS = 25;
+const blank = () => ({name:"", marks:COLS.map(()=>""), remarks:""});
+let trainees = Array.from({length:ROWS}, blank);
 
-  const row2 = document.createElement('tr');
-  row2.innerHTML = LO_GROUPS.map(g => `<th class="group-lo" colspan="${g.cols.length}">${g.title}</th>`).join('');
+function build(){
+  const table = document.getElementById("chart");
+  const head = document.createElement("thead");
+  const hr = document.createElement("tr");
+  hr.innerHTML = `<th class="name-h">NAME OF TRAINEE</th>`
+    + COLS.map(c => `<th class="task"><span>${c}</span></th>`).join("")
+    + `<th class="remarks"><span>REMARKS</span></th>`;
+  head.appendChild(hr);
 
-  const row3 = document.createElement('tr');
-  row3.innerHTML = ALL_COLS.map(c => `<th><span class="rot">${c.label}</span></th>`).join('');
-
-  thead.appendChild(row1);
-  thead.appendChild(row2);
-  thead.appendChild(row3);
-  return thead;
-}
-
-function buildBody(){
-  const tbody = document.createElement('tbody');
-  trainees.forEach((t,ri) => {
-    const tr = document.createElement('tr');
-    tr.innerHTML = `
-      <th class="rownum">${ri+1}</th>
-      <td class="name"><input type="text" value="${t.name}" data-ti="${ri}" data-field="name"></td>
-      <td>${chk(t.pre, ri, 'pre')}</td>
-      ${ALL_COLS.map((c,ci) => `<td>${chk(t.marks[ci], ri, 'mark', ci)}</td>`).join('')}
-      <td>${chk(t.post, ri, 'post')}</td>
-      <td class="remarks"><input type="text" value="${t.remarks}" data-ti="${ri}" data-field="remarks" placeholder="e.g. FOR NATIONAL ASSESSMENT"></td>
-    `;
-    tbody.appendChild(tr);
+  const body = document.createElement("tbody");
+  trainees.forEach((t, ri) => {
+    const tr = document.createElement("tr");
+    const name = document.createElement("td");
+    name.className = "name";
+    name.innerHTML = `<div class="inner"><span class="no">${ri + 1}</span><input type="text" value="${esc(t.name)}" data-ri="${ri}" data-field="name" aria-label="Trainee ${ri + 1}"></div>`;
+    tr.appendChild(name);
+    t.marks.forEach((mark, ci) => {
+      const td = document.createElement("td");
+      td.className = "mark";
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "mark" + (mark === "NYC" ? " nyc" : "");
+      btn.textContent = mark;
+      btn.title = COLS[ci];
+      btn.addEventListener("click", () => {
+        const order = ["", "C", "NYC"];
+        trainees[ri].marks[ci] = order[(order.indexOf(trainees[ri].marks[ci]) + 1) % order.length];
+        build();
+        save();
+      });
+      td.appendChild(btn);
+      tr.appendChild(td);
+    });
+    const rem = document.createElement("td");
+    rem.className = "remarks";
+    rem.innerHTML = `<input type="text" value="${esc(t.remarks)}" data-ri="${ri}" data-field="remarks" aria-label="Remarks ${ri + 1}">`;
+    tr.appendChild(rem);
+    body.appendChild(tr);
   });
-  return tbody;
-}
-
-function chk(val, ri, field, ci){
-  return `<span class="chk ${val?'on':''}" onclick="toggle(${ri},'${field}'${ci!==undefined?','+ci:''})">${val?'✓':''}</span>`;
-}
-
-function toggle(ri, field, ci){
-  if(field==='mark'){
-    trainees[ri].marks[ci] = trainees[ri].marks[ci] ? 0 : 1;
-  } else {
-    trainees[ri][field] = trainees[ri][field] ? 0 : 1;
-  }
-  render();
-  save();
-}
-
-function render(){
-  const table = document.getElementById('ac-table');
-  table.innerHTML = '';
-  table.appendChild(buildHeader());
-  const tbody = buildBody();
-  table.appendChild(tbody);
-
-  table.querySelectorAll('td.name input, td.remarks input').forEach(inp => {
-    inp.addEventListener('input', () => {
-      trainees[inp.dataset.ti][inp.dataset.field] = inp.value;
+  table.replaceChildren(head, body);
+  table.querySelectorAll("input").forEach(inp => {
+    inp.addEventListener("input", () => {
+      trainees[inp.dataset.ri][inp.dataset.field] = inp.value;
       save();
     });
   });
 }
 
-function addTrainee(){
-  const name = prompt('Enter trainee name (Last, First M.I.):');
-  if(!name || !name.trim()) return;
-  trainees.push({name:name.trim(), pre:0, post:0, marks:ALL_COLS.map(()=>0), remarks:''});
-  render();
-  save();
+function esc(s){
+  return String(s || "").replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;");
 }
 
 function save(){
-  DemoStore.set('achievement-chart-master', {
-    trainees,
-    duration: document.getElementById('in-duration').value,
-    center: document.getElementById('in-center').value
-  });
+  DemoStore.set("achievement-chart-qualification", {trainees});
 }
 
-document.getElementById('in-duration').addEventListener('input', e => {
-  document.getElementById('duration-text').textContent = e.target.value || '[Start Date] to [End Date] (Except weekends)';
-  save();
-});
-document.getElementById('in-center').addEventListener('input', e => {
-  document.getElementById('center-name-display').textContent = e.target.value || 'Training Center';
-  save();
-});
+document.getElementById("coc").innerHTML = COCS.map(line => `<div>${line}</div>`).join("");
 
 (function restore(){
-  const saved = DemoStore.get('achievement-chart-master');
-  if(saved?.trainees?.length){
-    trainees = saved.trainees;
-    if(saved.duration){
-      document.getElementById('in-duration').value = saved.duration;
-      document.getElementById('duration-text').textContent = saved.duration;
-    }
-    if(saved.center){
-      document.getElementById('in-center').value = saved.center;
-      document.getElementById('center-name-display').textContent = saved.center;
-    }
-  }
+  const saved = DemoStore.get("achievement-chart-qualification");
+  if (!saved?.trainees?.length) return;
+  trainees = Array.from({length:ROWS}, (_, i) => {
+    const row = saved.trainees[i] || blank();
+    const marks = COLS.map((_, ci) => {
+      const v = row.marks?.[ci];
+      return v === "C" || v === "NYC" ? v : "";
+    });
+    return {name: row.name || "", marks, remarks: row.remarks || ""};
+  });
 })();
 
-render();
+build();
 </script>
 <script src="js/demo-shell.js"></script>
 </body>

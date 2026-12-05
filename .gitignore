@@ -1,0 +1,8 @@
+# Office lock files
+~$*
+# Windows download markers
+*:Zone.Identifier
+# Dependencies / OS noise
+node_modules/
+.DS_Store
+Thumbs.db

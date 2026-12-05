@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<title>Institutional Assessment — CSS NC II</title>
+<style>
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap");
+
+:root {
+  --ink: #14201c;
+  --muted: #5a6b64;
+  --line: #c9d5cf;
+  --paper: #f7faf8;
+  --sheet: #ffffff;
+  --teal: #0f766e;
+  --teal-deep: #115e59;
+  --teal-soft: #d8f3ef;
+  --gold: #b45309;
+  --gold-soft: #fef3c7;
+  --red: #b91c1c;
+  --red-soft: #fee2e2;
+  --green: #166534;
+  --green-soft: #dcfce7;
+  --coc1: #0f766e;
+  --coc2: #1d4ed8;
+  --coc3: #a16207;
+  --coc4: #9f1239;
+  --fd: "Fraunces", Georgia, serif;
+  --fb: "DM Sans", system-ui, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  min-height: 100%;
+  background:
+    radial-gradient(900px 420px at 8% -8%, rgba(15, 118, 110, 0.10), transparent 55%),
+    radial-gradient(700px 380px at 100% 0%, rgba(180, 83, 9, 0.08), transparent 50%),
+    var(--paper);
+  color: var(--ink);
+  font-family: var(--fb);
+}
+
+.toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 1.1rem;
+  background: rgba(247, 250, 248, 0.92);
+  border-bottom: 1px solid var(--line);
+  backdrop-filter: blur(10px);
+}
+
+.toolbar-left, .toolbar-right {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.toolbar .title-mini {
+  font-family: var(--fd);
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--teal-deep);
+  margin-right: 0.4rem;
+}
+
+.btn {
+  appearance: none;
+  border: 1px solid var(--line);
+  background: var(--sheet);
+  color: var(--ink);
+  font: 600 0.78rem/1 var(--fb);
+  letter-spacing: 0.02em;
+  padding: 0.55rem 0.85rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, transform 0.1s;
+}
+
+.btn:hover { background: var(--teal-soft); border-color: var(--teal); }
+.btn:active { transform: translateY(1px); }
+.btn.primary {
+  background: var(--teal);
+  border-color: var(--teal-deep);
+  color: #fff;
+}
+.btn.primary:hover { background: var(--teal-deep); }
+.btn.danger { color: var(--red); }
+.btn.danger:hover { background: var(--red-soft); border-color: var(--red); }
+
+.wrap {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 1.1rem 1rem 2.5rem;
+}
+
+.sheet {
+  background: var(--sheet);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 1.1rem 1.15rem 1.35rem;
+  box-shadow: 0 10px 30px rgba(20, 32, 28, 0.05);
+  overflow-x: auto;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 0.9rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 2px solid var(--teal);
+}
+
+.header .agency {
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 0.2rem;
+}
+
+.header .school {
+  font-family: var(--fd);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.header .addr {
+  font-size: 0.75rem;
+  color: var(--muted);
+  margin-bottom: 0.45rem;
+}
+
+.header h1 {
+  font-family: var(--fd);
+  font-size: clamp(1.35rem, 2.4vw, 1.85rem);
+  font-weight: 700;
+  color: var(--teal-deep);
+  letter-spacing: 0.04em;
+}
+
+.header .sub {
+  font-size: 0.82rem;
+  color: var(--muted);
+  margin-top: 0.15rem;
+}
+
+.meta-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.65rem;
+  margin: 0.85rem 0 1rem;
+}
+
+.meta-field label {
+  display: block;
+  font-size: 0.62rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 0.25rem;
+}
+
+.meta-field input {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  padding: 0.45rem 0.6rem;
+  font: 500 0.86rem/1.2 var(--fb);
+  color: var(--ink);
+  background: #fcfffe;
+  outline: none;
+}
+
+.meta-field input:focus {
+  border-color: var(--teal);
+  box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.12);
+}
+
+table.grid {
+  border-collapse: collapse;
+  width: 100%;
+  min-width: 1080px;
+  background: #fff;
+}
+
+table.grid th, table.grid td {
+  border: 1px solid #2a3b36;
+  vertical-align: middle;
+}
+
+th.coc {
+  color: #fff;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 0.45rem 0.35rem;
+  text-align: center;
+}
+
+th.coc.coc1 { background: var(--coc1); }
+th.coc.coc2 { background: var(--coc2); }
+th.coc.coc3 { background: var(--coc3); }
+th.coc.coc4 { background: var(--coc4); }
+
+th.task {
+  background: #f0f5f3;
+  color: var(--ink);
+  font-size: 0.68rem;
+  font-weight: 600;
+  line-height: 1.2;
+  padding: 0.4rem 0.3rem;
+  text-align: center;
+  min-width: 78px;
+  max-width: 110px;
+}
+
+th.name-h, th.actions-h, th.remarks-h {
+  background: var(--ink);
+  color: #fff;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-align: center;
+  padding: 0.45rem 0.4rem;
+}
+
+th.name-h { min-width: 210px; width: 220px; }
+th.remarks-h { min-width: 120px; }
+th.actions-h { width: 78px; }
+
+td.num {
+  width: 34px;
+  text-align: center;
+  font-size: 0.75rem;
+  color: var(--muted);
+  background: #f7faf8;
+  font-weight: 600;
+}
+
+td.name { padding: 0; }
+td.name input, td.remarks input {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  outline: none;
+  font: 500 0.84rem/1.2 var(--fb);
+  color: var(--ink);
+  padding: 0.45rem 0.5rem;
+}
+
+td.remarks { padding: 0; min-width: 120px; }
+td.remarks input { font-size: 0.76rem; color: var(--muted); }
+
+td.mark {
+  text-align: center;
+  padding: 0.15rem;
+  min-width: 78px;
+}
+
+button.mark {
+  width: 100%;
+  min-height: 32px;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  cursor: pointer;
+  font: 700 0.78rem/1 var(--fb);
+  color: var(--ink);
+  padding: 0.3rem 0.15rem;
+}
+
+button.mark:hover { background: rgba(15, 118, 110, 0.08); }
+button.mark.c { background: var(--green-soft); color: var(--green); }
+button.mark.nyc { background: var(--red-soft); color: var(--red); font-size: 0.68rem; }
+button.mark.ip { background: var(--gold-soft); color: var(--gold); }
+
+td.actions {
+  text-align: center;
+  padding: 0.2rem;
+  white-space: nowrap;
+}
+
+.icon-btn {
+  border: 1px solid var(--line);
+  background: #fff;
+  border-radius: 6px;
+  width: 28px;
+  height: 28px;
+  cursor: pointer;
+  font-size: 0.78rem;
+  line-height: 1;
+  color: var(--muted);
+}
+
+.icon-btn:hover { background: var(--red-soft); color: var(--red); border-color: var(--red); }
+
+.foot {
+  margin-top: 1rem;
+  display: grid;
+  grid-template-columns: 1.1fr 1.4fr 0.9fr;
+  gap: 1rem;
+  align-items: start;
+  font-size: 0.8rem;
+}
+
+.foot .label { font-weight: 700; margin-bottom: 0.2rem; }
+.foot .qual {
+  font-family: var(--fd);
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--teal-deep);
+}
+
+.legend .row {
+  display: flex;
+  gap: 0.45rem;
+  align-items: center;
+  margin: 0.15rem 0;
+}
+
+.legend b {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.2rem;
+  height: 1.35rem;
+  border-radius: 4px;
+  font-size: 0.7rem;
+}
+
+.legend b.c { background: var(--green-soft); color: var(--green); }
+.legend b.nyc { background: var(--red-soft); color: var(--red); }
+.legend b.ip { background: var(--gold-soft); color: var(--gold); }
+
+.coc-key {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.2rem 0.9rem;
+  font-size: 0.74rem;
+  color: var(--muted);
+}
+
+.coc-key strong { color: var(--ink); }
+
+.hint {
+  margin-top: 0.7rem;
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+
+.empty-row td {
+  text-align: center;
+  padding: 1rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+@media print {
+  @page { size: A4 landscape; margin: 7mm; }
+
+  html, body { background: #fff; }
+  .toolbar { display: none !important; }
+  .wrap { max-width: none; margin: 0; padding: 0; }
+  .sheet {
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    padding: 0;
+    overflow: visible;
+  }
+  .meta-field input {
+    border: 0;
+    border-bottom: 1px solid #999;
+    border-radius: 0;
+    padding: 0.1rem 0;
+    background: transparent;
+  }
+  table.grid { min-width: 0; width: 100%; }
+  th.actions-h, td.actions { display: none; }
+  button.mark { cursor: default; }
+  button.mark:hover { background: transparent; }
+  button.mark.c { background: var(--green-soft); }
+  button.mark.nyc { background: var(--red-soft); }
+  button.mark.ip { background: var(--gold-soft); }
+  .hint { display: none; }
+  .foot { page-break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+  <div class="toolbar">
+    <div class="toolbar-left">
+      <div class="title-mini">Institutional Assessment</div>
+      <button class="btn primary" type="button" id="btn-add">+ Add Trainee</button>
+      <button class="btn" type="button" id="btn-clear-marks">Clear Marks</button>
+    </div>
+    <div class="toolbar-right">
+      <button class="btn" type="button" id="btn-reset">Reset Sample</button>
+      <button class="btn" type="button" id="btn-save-txt">Save Text</button>
+      <button class="btn" type="button" id="btn-save-word">Save Word</button>
+      <button class="btn primary" type="button" id="btn-print">Print</button>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="sheet">
+      <div class="header">
+        <div class="agency">Republic of the Philippines · Technical Education and Skills Development Authority</div>
+        <div class="school">Bucas Grande Foundation College</div>
+        <div class="addr">Albino Taruc, Socorro, Surigao del Norte</div>
+        <h1>INSTITUTIONAL ASSESSMENT CHART</h1>
+        <div class="sub">Computer Systems Servicing NC II · Certificates of Competency (COC 1–4)</div>
+      </div>
+
+      <div class="meta-row">
+        <div class="meta-field">
+          <label>Trainer</label>
+          <input id="meta-trainer" type="text" value="John Micheal M. Acera" autocomplete="off">
+        </div>
+        <div class="meta-field">
+          <label>Batch / Section</label>
+          <input id="meta-batch" type="text" value="" placeholder="e.g. Batch 2026-A" autocomplete="off">
+        </div>
+        <div class="meta-field">
+          <label>Date of Assessment</label>
+          <input id="meta-date" type="text" value="" placeholder="e.g. November 25, 2026" autocomplete="off">
+        </div>
+      </div>
+
+      <table class="grid" id="chart" aria-label="Institutional assessment chart"></table>
+
+      <div class="foot">
+        <div>
+          <div class="label">Trainer</div>
+          <div class="qual" id="foot-trainer">John Micheal M. Acera</div>
+          <div>Computer Systems Servicing NC II</div>
+        </div>
+        <div class="coc-key">
+          <div><strong>COC 1</strong> Install computer system</div>
+          <div><strong>COC 2</strong> Connect server & client</div>
+          <div><strong>COC 3</strong> Configure server</div>
+          <div><strong>COC 4</strong> Troubleshoot / backup / print</div>
+        </div>
+        <div class="legend">
+          <div class="label">Legend</div>
+          <div class="row"><b class="c">C</b><span>Competent</span></div>
+          <div class="row"><b class="nyc">NYC</b><span>Not Yet Competent</span></div>
+          <div class="row"><b class="ip">IP</b><span>In Progress</span></div>
+        </div>
+      </div>
+
+      <p class="hint">Click a mark cell to cycle blank → C → NYC → IP. Names and remarks are editable. Data autosaves in this browser. Use <b>Save Word</b> (.doc) or <b>Save Text</b> (.txt) to download results.</p>
+    </div>
+  </div>
+
+<script>
+const STORAGE_KEY = "css-nc2-institutional-assessment-v2";
+
+const COCS = [
+  {
+    id: "coc1",
+    title: "COC 1 — Install Computer System",
+    tasks: [
+      { id: "t0", label: "Task 0\nAssemble &\nDisassemble" },
+      { id: "t1", label: "Task 1\nCreate\nBootable Drive" },
+      { id: "t2", label: "Task 2\nInstall\nWindows Server" },
+    ],
+  },
+  {
+    id: "coc2",
+    title: "COC 2 — Connect Server & Client",
+    tasks: [
+      { id: "t1", label: "Task 1\nStatic\nConnection" },
+      { id: "t2", label: "Task 2\nDynamic\nConnection" },
+    ],
+  },
+  {
+    id: "coc3",
+    title: "COC 3 — Configure Server",
+    tasks: [
+      { id: "t1", label: "Task 1\nRedirection" },
+      { id: "t2", label: "Task 2\nRemote Desktop\nManagement" },
+    ],
+  },
+  {
+    id: "coc4",
+    title: "COC 4 — Troubleshooting, Backup & Printing",
+    tasks: [
+      { id: "t1", label: "Task 1\nBackup &\nRestore" },
+      { id: "t2", label: "Task 2\nPrinting" },
+    ],
+  },
+];
+
+const COLS = COCS.flatMap(coc => coc.tasks.map(task => ({
+  key: `${coc.id}:${task.id}`,
+  coc: coc.id,
+  label: task.label,
+})));
+
+const MARK_ORDER = ["", "C", "NYC", "IP"];
+
+function blankTrainee() {
+  return {
+    id: crypto.randomUUID(),
+    name: "",
+    remarks: "",
+    marks: Object.fromEntries(COLS.map(c => [c.key, ""])),
+  };
+}
+
+function defaultState() {
+  return {
+    trainer: "John Micheal M. Acera",
+    batch: "",
+    date: "",
+    trainees: [],
+  };
+}
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return defaultState();
+    const parsed = JSON.parse(raw);
+    if (!parsed || !Array.isArray(parsed.trainees)) return defaultState();
+    parsed.trainees = parsed.trainees.map(t => ({
+      ...blankTrainee(),
+      ...t,
+      marks: { ...Object.fromEntries(COLS.map(c => [c.key, ""])), ...(t.marks || {}) },
+    }));
+    return { ...defaultState(), ...parsed };
+  } catch {
+    return defaultState();
+  }
+}
+
+let state = loadState();
+
+function save() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+}
+
+function esc(s) {
+  return String(s || "")
+    .replace(/&/g, "&amp;")
+    .replace(/"/g, "&quot;")
+    .replace(/</g, "&lt;");
+}
+
+function markClass(mark) {
+  if (mark === "C") return "c";
+  if (mark === "NYC") return "nyc";
+  if (mark === "IP") return "ip";
+  return "";
+}
+
+function build() {
+  const table = document.getElementById("chart");
+  const thead = document.createElement("thead");
+
+  const rowCoc = document.createElement("tr");
+  rowCoc.innerHTML = `<th class="name-h" rowspan="2">#</th><th class="name-h" rowspan="2">NAME OF TRAINEE</th>`;
+  COCS.forEach(coc => {
+    const th = document.createElement("th");
+    th.className = `coc ${coc.id}`;
+    th.colSpan = coc.tasks.length;
+    th.textContent = coc.title;
+    rowCoc.appendChild(th);
+  });
+  rowCoc.innerHTML += `<th class="remarks-h" rowspan="2">REMARKS</th><th class="actions-h" rowspan="2">EDIT</th>`;
+  thead.appendChild(rowCoc);
+
+  const rowTask = document.createElement("tr");
+  COLS.forEach(col => {
+    const th = document.createElement("th");
+    th.className = "task";
+    th.innerHTML = esc(col.label).replace(/\n/g, "<br>");
+    rowTask.appendChild(th);
+  });
+  thead.appendChild(rowTask);
+
+  const tbody = document.createElement("tbody");
+
+  if (!state.trainees.length) {
+    const tr = document.createElement("tr");
+    tr.className = "empty-row";
+    tr.innerHTML = `<td colspan="${2 + COLS.length + 2}">No trainees yet. Click “Add Trainee” to begin.</td>`;
+    tbody.appendChild(tr);
+  } else {
+    state.trainees.forEach((trainee, ri) => {
+      const tr = document.createElement("tr");
+
+      const tdNum = document.createElement("td");
+      tdNum.className = "num";
+      tdNum.textContent = String(ri + 1);
+      tr.appendChild(tdNum);
+
+      const tdName = document.createElement("td");
+      tdName.className = "name";
+      tdName.innerHTML = `<input type="text" value="${esc(trainee.name)}" data-ri="${ri}" data-field="name" placeholder="Trainee name" aria-label="Trainee ${ri + 1}">`;
+      tr.appendChild(tdName);
+
+      COLS.forEach(col => {
+        const mark = trainee.marks[col.key] || "";
+        const td = document.createElement("td");
+        td.className = "mark";
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `mark ${markClass(mark)}`;
+        btn.textContent = mark;
+        btn.title = col.label.replace(/\n/g, " ");
+        btn.addEventListener("click", () => {
+          const cur = state.trainees[ri].marks[col.key] || "";
+          const next = MARK_ORDER[(MARK_ORDER.indexOf(cur) + 1) % MARK_ORDER.length];
+          state.trainees[ri].marks[col.key] = next;
+          save();
+          build();
+        });
+        td.appendChild(btn);
+        tr.appendChild(td);
+      });
+
+      const tdRem = document.createElement("td");
+      tdRem.className = "remarks";
+      tdRem.innerHTML = `<input type="text" value="${esc(trainee.remarks)}" data-ri="${ri}" data-field="remarks" placeholder="Notes" aria-label="Remarks ${ri + 1}">`;
+      tr.appendChild(tdRem);
+
+      const tdAct = document.createElement("td");
+      tdAct.className = "actions";
+      const del = document.createElement("button");
+      del.type = "button";
+      del.className = "icon-btn";
+      del.title = "Delete trainee";
+      del.setAttribute("aria-label", `Delete trainee ${ri + 1}`);
+      del.textContent = "✕";
+      del.addEventListener("click", () => {
+        const name = state.trainees[ri].name || `Trainee ${ri + 1}`;
+        if (!confirm(`Delete ${name}?`)) return;
+        state.trainees.splice(ri, 1);
+        save();
+        build();
+      });
+      tdAct.appendChild(del);
+      tr.appendChild(tdAct);
+
+      tbody.appendChild(tr);
+    });
+  }
+
+  table.replaceChildren(thead, tbody);
+
+  table.querySelectorAll("input").forEach(inp => {
+    inp.addEventListener("input", () => {
+      const ri = Number(inp.dataset.ri);
+      const field = inp.dataset.field;
+      state.trainees[ri][field] = inp.value;
+      save();
+      if (field === "name") {
+        document.getElementById("foot-trainer");
+      }
+    });
+  });
+
+  document.getElementById("foot-trainer").textContent = state.trainer || "—";
+}
+
+function bindMeta() {
+  const map = {
+    "meta-trainer": "trainer",
+    "meta-batch": "batch",
+    "meta-date": "date",
+  };
+  Object.entries(map).forEach(([id, key]) => {
+    const el = document.getElementById(id);
+    el.value = state[key] || "";
+    el.addEventListener("input", () => {
+      state[key] = el.value;
+      save();
+      if (key === "trainer") {
+        document.getElementById("foot-trainer").textContent = state.trainer || "—";
+      }
+    });
+  });
+}
+
+document.getElementById("btn-add").addEventListener("click", () => {
+  state.trainees.push(blankTrainee());
+  save();
+  build();
+  const inputs = document.querySelectorAll('td.name input');
+  const last = inputs[inputs.length - 1];
+  if (last) last.focus();
+});
+
+document.getElementById("btn-clear-marks").addEventListener("click", () => {
+  if (!confirm("Clear all competency marks? Names will be kept.")) return;
+  state.trainees.forEach(t => {
+    COLS.forEach(c => { t.marks[c.key] = ""; });
+  });
+  save();
+  build();
+});
+
+document.getElementById("btn-reset").addEventListener("click", () => {
+  if (!confirm("Clear all trainees and saved assessment data?")) return;
+  state = defaultState();
+  save();
+  bindMeta();
+  build();
+});
+
+document.getElementById("btn-print").addEventListener("click", () => window.print());
+
+function stamp() {
+  const d = new Date();
+  const p = n => String(n).padStart(2, "0");
+  return `${d.getFullYear()}${p(d.getMonth() + 1)}${p(d.getDate())}-${p(d.getHours())}${p(d.getMinutes())}`;
+}
+
+function downloadBlob(filename, blob) {
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1500);
+}
+
+function flatLabel(label) {
+  return String(label || "").replace(/\n/g, " ").replace(/\s+/g, " ").trim();
+}
+
+function buildTextReport() {
+  const lines = [];
+  lines.push("INSTITUTIONAL ASSESSMENT RESULTS");
+  lines.push("Computer Systems Servicing NC II — COC 1 to COC 4");
+  lines.push("Bucas Grande Foundation College");
+  lines.push("Albino Taruc, Socorro, Surigao del Norte");
+  lines.push("=".repeat(72));
+  lines.push(`Trainer            : ${state.trainer || "—"}`);
+  lines.push(`Batch / Section    : ${state.batch || "—"}`);
+  lines.push(`Date of Assessment : ${state.date || "—"}`);
+  lines.push(`Exported           : ${new Date().toLocaleString()}`);
+  lines.push("=".repeat(72));
+  lines.push("");
+  lines.push("Legend: C = Competent | NYC = Not Yet Competent | IP = In Progress | blank = Not started");
+  lines.push("");
+
+  if (!state.trainees.length) {
+    lines.push("No trainees recorded.");
+    return lines.join("\n");
+  }
+
+  state.trainees.forEach((trainee, i) => {
+    const name = trainee.name || `(Unnamed trainee ${i + 1})`;
+    lines.push("-".repeat(72));
+    lines.push(`${i + 1}. ${name}`);
+    if (trainee.remarks) lines.push(`   Remarks: ${trainee.remarks}`);
+    lines.push("");
+
+    COCS.forEach(coc => {
+      lines.push(`   ${coc.title}`);
+      coc.tasks.forEach(task => {
+        const key = `${coc.id}:${task.id}`;
+        const mark = trainee.marks[key] || "—";
+        lines.push(`      - ${flatLabel(task.label).padEnd(36, " ")} ${mark}`);
+      });
+      lines.push("");
+    });
+
+    const allMarks = COLS.map(c => trainee.marks[c.key] || "");
+    const done = allMarks.filter(m => m === "C").length;
+    const nyc = allMarks.filter(m => m === "NYC").length;
+    const ip = allMarks.filter(m => m === "IP").length;
+    const blank = allMarks.filter(m => !m).length;
+    lines.push(`   Summary: C=${done}  NYC=${nyc}  IP=${ip}  Blank=${blank}  Total tasks=${COLS.length}`);
+    lines.push("");
+  });
+
+  lines.push("=".repeat(72));
+  lines.push("End of report");
+  return lines.join("\n");
+}
+
+function buildWordHtml() {
+  const taskHeaders = COLS.map(c =>
+    `<th style="border:1px solid #222;background:#f0f5f3;font-size:9pt;padding:4px;text-align:center;">${esc(flatLabel(c.label))}</th>`
+  ).join("");
+
+  const cocHeaders = COCS.map(coc => {
+    const colors = { coc1: "#0f766e", coc2: "#1d4ed8", coc3: "#a16207", coc4: "#9f1239" };
+    return `<th colspan="${coc.tasks.length}" style="border:1px solid #222;background:${colors[coc.id]};color:#fff;font-size:9pt;padding:6px;text-align:center;">${esc(coc.title)}</th>`;
+  }).join("");
+
+  const bodyRows = state.trainees.length
+    ? state.trainees.map((t, i) => {
+        const marks = COLS.map(c => {
+          const m = t.marks[c.key] || "";
+          let bg = "#fff";
+          if (m === "C") bg = "#dcfce7";
+          else if (m === "NYC") bg = "#fee2e2";
+          else if (m === "IP") bg = "#fef3c7";
+          return `<td style="border:1px solid #222;text-align:center;font-weight:700;background:${bg};padding:4px;">${esc(m)}</td>`;
+        }).join("");
+        return `<tr>
+          <td style="border:1px solid #222;text-align:center;padding:4px;">${i + 1}</td>
+          <td style="border:1px solid #222;padding:4px;">${esc(t.name || "")}</td>
+          ${marks}
+          <td style="border:1px solid #222;padding:4px;font-size:9pt;">${esc(t.remarks || "")}</td>
+        </tr>`;
+      }).join("")
+    : `<tr><td colspan="${2 + COLS.length + 1}" style="border:1px solid #222;padding:10px;text-align:center;">No trainees recorded.</td></tr>`;
+
+  return `<!DOCTYPE html>
+<html xmlns:o="urn:schemas-microsoft-com:office:office"
+      xmlns:w="urn:schemas-microsoft-com:office:word"
+      xmlns="http://www.w3.org/TR/REC-html40">
+<head>
+<meta charset="utf-8">
+<title>Institutional Assessment — CSS NC II</title>
+<!--[if gte mso 9]><xml>
+ <w:WordDocument>
+  <w:View>Print</w:View>
+  <w:Zoom>100</w:Zoom>
+  <w:Orientation>Landscape</w:Orientation>
+ </w:WordDocument>
+</xml><![endif]-->
+<style>
+  @page { size: A4 landscape; margin: 1.2cm; }
+  body { font-family: Arial, Helvetica, sans-serif; color: #14201c; }
+  h1 { font-size: 16pt; color: #115e59; margin: 4px 0; }
+  .sub { font-size: 10pt; color: #5a6b64; margin-bottom: 10px; }
+  .meta { font-size: 10pt; margin-bottom: 12px; }
+  table { border-collapse: collapse; width: 100%; }
+</style>
+</head>
+<body>
+  <div style="text-align:center;">
+    <div style="font-size:9pt;letter-spacing:1px;text-transform:uppercase;color:#5a6b64;">
+      Republic of the Philippines · Technical Education and Skills Development Authority
+    </div>
+    <div style="font-size:13pt;font-weight:700;">Bucas Grande Foundation College</div>
+    <div style="font-size:9pt;color:#5a6b64;">Albino Taruc, Socorro, Surigao del Norte</div>
+    <h1>INSTITUTIONAL ASSESSMENT CHART</h1>
+    <div class="sub">Computer Systems Servicing NC II · Certificates of Competency (COC 1–4)</div>
+  </div>
+
+  <div class="meta">
+    <div><b>Trainer:</b> ${esc(state.trainer || "—")}</div>
+    <div><b>Batch / Section:</b> ${esc(state.batch || "—")}</div>
+    <div><b>Date of Assessment:</b> ${esc(state.date || "—")}</div>
+    <div><b>Exported:</b> ${esc(new Date().toLocaleString())}</div>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th rowspan="2" style="border:1px solid #222;background:#14201c;color:#fff;padding:6px;">#</th>
+        <th rowspan="2" style="border:1px solid #222;background:#14201c;color:#fff;padding:6px;">NAME OF TRAINEE</th>
+        ${cocHeaders}
+        <th rowspan="2" style="border:1px solid #222;background:#14201c;color:#fff;padding:6px;">REMARKS</th>
+      </tr>
+      <tr>${taskHeaders}</tr>
+    </thead>
+    <tbody>
+      ${bodyRows}
+    </tbody>
+  </table>
+
+  <p style="margin-top:12px;font-size:9pt;">
+    <b>Legend:</b> C = Competent &nbsp;|&nbsp; NYC = Not Yet Competent &nbsp;|&nbsp; IP = In Progress &nbsp;|&nbsp; blank = Not started
+  </p>
+  <p style="font-size:9pt;"><b>Trainer:</b> ${esc(state.trainer || "—")} &nbsp;&nbsp; Computer Systems Servicing NC II</p>
+</body>
+</html>`;
+}
+
+document.getElementById("btn-save-txt").addEventListener("click", () => {
+  const text = buildTextReport();
+  const blob = new Blob([text], { type: "text/plain;charset=utf-8" });
+  downloadBlob(`CSS-NCII-Institutional-Assessment-${stamp()}.txt`, blob);
+});
+
+document.getElementById("btn-save-word").addEventListener("click", () => {
+  const html = buildWordHtml();
+  // Word-compatible HTML document (.doc opens cleanly offline)
+  const blob = new Blob(["\ufeff", html], { type: "application/msword;charset=utf-8" });
+  downloadBlob(`CSS-NCII-Institutional-Assessment-${stamp()}.doc`, blob);
+});
+
+bindMeta();
+build();
+</script>
+</body>
+</html>
